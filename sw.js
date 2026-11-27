@@ -1,4 +1,4 @@
-const CACHE_NAME = "eat-pwa-v1";
+const CACHE_NAME = "eat-pwa-v2";
 const ASSETS = [
   "./",
   "./index.html",
@@ -27,6 +27,9 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  // Never intercept external API calls (e.g. Gemini Vision API)
+  if (!event.request.url.startsWith(self.location.origin)) return;
+
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;

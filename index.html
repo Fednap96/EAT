@@ -60,7 +60,7 @@
   .bottom-nav {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
     background: #111827; border-top: 1px solid var(--border);
-    display: grid; grid-template-columns: repeat(4, 1fr);
+    display: grid; grid-template-columns: repeat(5, 1fr);
     padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px)) 4px;
   }
   .nav-btn {
@@ -252,6 +252,56 @@
     body { background: #fff; color: #000; }
     .card, .sub-box, .radar-wrap { background: #fff; border-color: #ccc; color: #000; }
   }
+
+  /* Scan Mode UI */
+  .scan-drop {
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+    background: #0f172a;
+    margin-bottom: 12px;
+  }
+  .scan-preview-wrap {
+    position: relative;
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  .scan-preview-img {
+    max-width: 100%;
+    max-height: 290px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    cursor: zoom-in;
+  }
+  .scan-preview-img.zoomed {
+    max-height: none;
+    width: 100%;
+    cursor: zoom-out;
+  }
+  .scan-status {
+    padding: 10px 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .scan-status.info { background: rgba(37, 99, 235, 0.18); color: #bfdbfe; border: 1px solid rgba(37, 99, 235, 0.4); }
+  .scan-status.ok { background: rgba(22, 163, 74, 0.18); color: #bbf7d0; border: 1px solid rgba(22, 163, 74, 0.4); }
+  .scan-status.err { background: rgba(220, 38, 38, 0.18); color: #fecaca; border: 1px solid rgba(220, 38, 38, 0.4); }
+  .spinner {
+    display: inline-block; width: 14px; height: 14px;
+    border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff;
+    border-radius: 50%; animation: spin 0.7s linear infinite;
+    vertical-align: -2px; margin-right: 6px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
 </style>
 </head>
 <body>
@@ -362,6 +412,176 @@
       <div class="tbl-wrap" id="table-render"></div>
     </div>
   </section>
+
+  <!-- ================= VIEW 5: SCAN-MODUS ================= -->
+  <section id="view-scan" class="hidden">
+    <div style="margin-bottom:10px;">
+      <div style="font-weight:700; font-size:16px;">Scan-Modus (Wertungsblätter)</div>
+      <div class="muted">Handschriftlichen Protokollbogen fotografieren, auslesen &amp; übernehmen</div>
+    </div>
+
+    <!-- API Key Setup (collapsible) -->
+    <div class="card" style="padding:11px 13px;">
+      <details id="scan-api-details">
+        <summary style="cursor:pointer; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:space-between;">
+          <span>KI-Handschrifterkennung (Gemini API-Key)</span>
+          <span id="api-key-status-badge" class="badge lvl-0" style="font-size:10.5px;">Nicht hinterlegt</span>
+        </summary>
+        <div class="muted mt-8" style="line-height:1.45;">
+          Für automatische Handschrifterkennung wird ein kostenloser <strong>Google AI Studio API-Key</strong> benötigt (bleibt lokal auf deinem Gerät gespeichert). Ohne Key kannst du das Foto oben anzeigen und die Werte direkt darunter abtippen.
+        </div>
+        <div style="display:flex; gap:6px; margin-top:8px;">
+          <input type="password" id="gemini-api-key" placeholder="AIzaSy..." autocomplete="off">
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveApiKey()">Speichern</button>
+        </div>
+        <div class="muted mt-8" style="font-size:11.5px;">
+          Kostenlosen Key erstellen: <strong>aistudio.google.com/apikey</strong>
+        </div>
+      </details>
+    </div>
+
+    <!-- Capture / Upload Controls -->
+    <div class="card">
+      <div class="scan-drop">
+        <div style="font-weight:700; font-size:14.5px; margin-bottom:4px;">Wertungsblatt aufnehmen</div>
+        <div class="muted" style="margin-bottom:12px;">Blatt möglichst flach, gerade und gut beleuchtet fotografieren</div>
+        <div class="form-grid">
+          <button type="button" class="btn btn-primary" onclick="document.getElementById('scan-cam-input').click()">
+            📷 Kamera öffnen
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="document.getElementById('scan-gal-input').click()">
+            🖼️ Aus Galerie
+          </button>
+        </div>
+        <input type="file" id="scan-cam-input" accept="image/*" capture="environment" class="hidden" onchange="handleScanFile(event)">
+        <input type="file" id="scan-gal-input" accept="image/*" class="hidden" onchange="handleScanFile(event)">
+      </div>
+
+      <!-- Image Preview -->
+      <div id="scan-preview-area" class="hidden">
+        <div class="scan-preview-wrap">
+          <img id="scan-preview-img" class="scan-preview-img" alt="Vorschau Wertungsblatt" onclick="this.classList.toggle('zoomed')">
+        </div>
+        <div class="muted" style="text-align:center; font-size:11.5px; margin-bottom:10px;">Tipp: Bild antippen zum Vergrößern / Verkleinern</div>
+
+        <div id="scan-status-box" class="scan-status info hidden"></div>
+
+        <div class="form-grid">
+          <button type="button" id="btn-run-ai-scan" class="btn btn-primary" onclick="runAiScan()">✨ Automatisch auslesen</button>
+          <button type="button" class="btn btn-secondary" onclick="openManualFromPhoto()">Manuell abtippen</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Review & Confirm Form -->
+    <div id="scan-review-card" class="card hidden">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Erkannte Daten prüfen</div>
+          <div class="muted">Bitte Zahlen kurz kontrollieren &amp; ggf. korrigieren</div>
+        </div>
+        <div class="score-box">
+          <div class="score-val" id="sc-live-score">0</div>
+          <div class="score-max">/ 24 Pkt</div>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom:10px;">
+        <label>Ziel in der App</label>
+        <select id="sc-target-athlete" onchange="onScanTargetChange()">
+          <option value="NEW">+ Als neuen Athleten anlegen</option>
+        </select>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Dienstgrad</label>
+          <input type="text" id="sc-rank" placeholder="z.B. OFw">
+        </div>
+        <div class="form-group">
+          <label>Geschlecht</label>
+          <select id="sc-sex" onchange="updateScanLiveScore()">
+            <option value="m">Männlich</option>
+            <option value="f">Weiblich</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Vorname *</label>
+          <input type="text" id="sc-first" placeholder="Vorname">
+        </div>
+        <div class="form-group">
+          <label>Nachname *</label>
+          <input type="text" id="sc-last" placeholder="Nachname">
+        </div>
+        <div class="form-group">
+          <label>Alter *</label>
+          <input type="number" inputmode="numeric" id="sc-age" value="28" oninput="updateScanLiveScore()">
+        </div>
+        <div class="form-group">
+          <label>Altersklasse</label>
+          <input type="text" id="sc-ageclass" value="25–29" readonly style="color:#fca5a5; font-weight:700;">
+        </div>
+      </div>
+
+      <!-- Strength -->
+      <div class="sub-box mt-12">
+        <div class="sub-box-head">
+          <span>1. STRENGTH (3RM Max je Übung in kg)</span>
+          <span id="sc-lvl-str" class="badge lvl-0">L0</span>
+        </div>
+        <div class="lift-row">
+          <div>
+            <label style="font-size:10.5px;">Schulterdr.</label>
+            <input type="number" inputmode="decimal" step="0.5" id="sc-press" placeholder="kg" oninput="updateScanLiveScore()">
+          </div>
+          <div>
+            <label style="font-size:10.5px;">Kniebeuge</label>
+            <input type="number" inputmode="decimal" step="0.5" id="sc-squat" placeholder="kg" oninput="updateScanLiveScore()">
+          </div>
+          <div>
+            <label style="font-size:10.5px;">Kreuzheben</label>
+            <input type="number" inputmode="decimal" step="0.5" id="sc-dead" placeholder="kg" oninput="updateScanLiveScore()">
+          </div>
+        </div>
+      </div>
+
+      <!-- Speed -->
+      <div class="sub-box">
+        <div class="sub-box-head">
+          <span>2. SPEED (5.000 m Laufzeit)</span>
+          <span id="sc-lvl-spd" class="badge lvl-0">L0</span>
+        </div>
+        <div class="form-grid" style="margin-top:6px;">
+          <input type="number" inputmode="numeric" id="sc-sp-min" placeholder="Minuten (MM)" oninput="updateScanLiveScore()">
+          <input type="number" inputmode="numeric" id="sc-sp-sec" placeholder="Sekunden (SS)" oninput="updateScanLiveScore()">
+        </div>
+      </div>
+
+      <!-- Power -->
+      <div class="sub-box">
+        <div class="sub-box-head">
+          <span>3. POWER (AMRAP 3 Min Reps)</span>
+          <span id="sc-lvl-pwr" class="badge lvl-0">L0</span>
+        </div>
+        <input type="number" inputmode="numeric" id="sc-power" placeholder="Gesamtwiederholungen" style="margin-top:6px;" oninput="updateScanLiveScore()">
+      </div>
+
+      <!-- Endurance -->
+      <div class="sub-box">
+        <div class="sub-box-head">
+          <span>4. ENDURANCE (Schlechteste Minute in Cal)</span>
+          <span id="sc-lvl-end" class="badge lvl-0">L0</span>
+        </div>
+        <input type="number" inputmode="numeric" id="sc-end-worst" placeholder="z.B. 10 (× 30 = 300 Pkt)" style="margin-top:6px;" oninput="updateScanLiveScore()">
+        <div class="muted mt-8" id="sc-end-pts-info" style="font-size:11.5px;">0 Punkte</div>
+      </div>
+
+      <div class="mt-12" style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-primary btn-block" onclick="commitScannedAthlete()">✓ Daten übernehmen &amp; speichern</button>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <!-- Bottom Navigation -->
@@ -372,7 +592,11 @@
   </button>
   <button class="nav-btn" id="nav-event" onclick="switchView('event')">
     <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-    <span>Event-Modus</span>
+    <span>Event</span>
+  </button>
+  <button class="nav-btn" id="nav-scan" onclick="switchView('scan')">
+    <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+    <span>Scan</span>
   </button>
   <button class="nav-btn" id="nav-results" onclick="switchView('results')">
     <svg viewBox="0 0 24 24"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
@@ -767,7 +991,7 @@ function buildRadarSVG(scores) {
 // =========================================================
 function switchView(view) {
   currentView = view;
-  ["athletes", "event", "results", "tables"].forEach(v => {
+  ["athletes", "event", "scan", "results", "tables"].forEach(v => {
     document.getElementById("view-" + v).classList.toggle("hidden", v !== view);
     document.getElementById("nav-" + v).classList.toggle("active", v === view);
   });
@@ -778,6 +1002,8 @@ function switchView(view) {
     renderEventView();
   } else if (view === "results") {
     renderResults();
+  } else if (view === "scan") {
+    initScanView();
   } else if (view === "tables") {
     renderReferenceTable();
   }
@@ -1531,6 +1757,352 @@ function downloadFile(content, filename, mime) {
 
 function escapeHtml(str) {
   return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+
+// =========================================================
+// 10. SCAN-MODUS (KAMERA + GEMINI VISION + OFFLINE FALLBACK)
+// =========================================================
+const API_KEY_STORAGE = "eat_gemini_api_key_v1";
+let currentScanBase64 = null;
+let currentScanMime = "image/jpeg";
+
+function initScanView() {
+  const savedKey = localStorage.getItem(API_KEY_STORAGE) || "";
+  const inp = document.getElementById("gemini-api-key");
+  if (inp) inp.value = savedKey;
+  updateApiKeyBadge(savedKey);
+  populateScanTargetSelect();
+}
+
+function updateApiKeyBadge(key) {
+  const b = document.getElementById("api-key-status-badge");
+  if (!b) return;
+  if (key && key.trim().length > 10) {
+    b.className = "badge lvl-4";
+    b.textContent = "Aktiv";
+  } else {
+    b.className = "badge lvl-0";
+    b.textContent = "Nicht hinterlegt";
+  }
+}
+
+function saveApiKey() {
+  const val = document.getElementById("gemini-api-key").value.trim();
+  localStorage.setItem(API_KEY_STORAGE, val);
+  updateApiKeyBadge(val);
+  showToast(val ? "API-Key gespeichert" : "API-Key entfernt");
+  document.getElementById("scan-api-details").open = false;
+}
+
+function populateScanTargetSelect() {
+  const sel = document.getElementById("sc-target-athlete");
+  if (!sel) return;
+  const cur = sel.value;
+  let opts = `<option value="NEW">+ Als neuen Athleten anlegen (${fmtNum(state.nextNum)})</option>`;
+  state.athletes.forEach(a => {
+    const label = `${fmtNum(a.num)} – ${a.rank ? a.rank + ' ' : ''}${a.firstName} ${a.lastName} (${getAgeClass(a.age)})`;
+    opts += `<option value="${a.id}">Aktualisieren: ${escapeHtml(label)}</option>`;
+  });
+  sel.innerHTML = opts;
+  if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+}
+
+function onScanTargetChange() {
+  const val = document.getElementById("sc-target-athlete").value;
+  if (val !== "NEW") {
+    const a = state.athletes.find(x => x.id === val);
+    if (a) {
+      document.getElementById("sc-rank").value = a.rank || "";
+      document.getElementById("sc-first").value = a.firstName || "";
+      document.getElementById("sc-last").value = a.lastName || "";
+      document.getElementById("sc-sex").value = a.sex || "m";
+      document.getElementById("sc-age").value = a.age || 28;
+      updateScanLiveScore();
+    }
+  }
+}
+
+function setScanStatus(type, htmlMsg) {
+  const box = document.getElementById("scan-status-box");
+  if (!htmlMsg) { box.classList.add("hidden"); return; }
+  box.className = "scan-status " + type;
+  box.innerHTML = htmlMsg;
+  box.classList.remove("hidden");
+}
+
+function handleScanFile(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      // Resize to max 1600px width/height for fast & reliable OCR
+      const MAX_DIM = 1600;
+      let w = img.width, h = img.height;
+      if (w > MAX_DIM || h > MAX_DIM) {
+        if (w >= h) { h = Math.round(h * (MAX_DIM / w)); w = MAX_DIM; }
+        else { w = Math.round(w * (MAX_DIM / h)); h = MAX_DIM; }
+      }
+      const canvas = document.createElement("canvas");
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, w, h);
+      const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+      currentScanBase64 = dataUrl.split(",")[1];
+      currentScanMime = "image/jpeg";
+
+      const prevImg = document.getElementById("scan-preview-img");
+      prevImg.src = dataUrl;
+      prevImg.classList.remove("zoomed");
+      document.getElementById("scan-preview-area").classList.remove("hidden");
+      setScanStatus(null, "");
+
+      // Auto-trigger AI scan if API key is present
+      const key = (localStorage.getItem(API_KEY_STORAGE) || "").trim();
+      if (key.length > 10 && navigator.onLine) {
+        runAiScan();
+      } else if (!key) {
+        setScanStatus("info", "Kein Gemini API-Key hinterlegt. Tippe auf <strong>Manuell abtippen</strong> oder hinterlege oben deinen kostenlosen Key für automatisches Auslesen.");
+      } else {
+        setScanStatus("info", "Offline erkannt. Tippe auf <strong>Manuell abtippen</strong> oder scanne später mit Internetverbindung.");
+      }
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsText ? reader.readAsDataURL(file) : null;
+  e.target.value = "";
+}
+
+function openManualFromPhoto() {
+  populateScanTargetSelect();
+  document.getElementById("scan-review-card").classList.remove("hidden");
+  updateScanLiveScore();
+  document.getElementById("scan-review-card").scrollIntoView({ behavior: "smooth" });
+}
+
+async function runAiScan() {
+  const apiKey = (localStorage.getItem(API_KEY_STORAGE) || "").trim();
+  if (!apiKey) {
+    document.getElementById("scan-api-details").open = true;
+    setScanStatus("err", "Bitte zuerst oben deinen kostenlosen Gemini API-Key eingeben und speichern.");
+    return;
+  }
+  if (!currentScanBase64) {
+    setScanStatus("err", "Bitte zuerst ein Foto vom Wertungsblatt aufnehmen.");
+    return;
+  }
+  if (!navigator.onLine) {
+    setScanStatus("err", "Keine Internetverbindung für den KI-Scan. Nutze „Manuell abtippen“ oder scanne das Foto später im WLAN.");
+    return;
+  }
+
+  const btn = document.getElementById("btn-run-ai-scan");
+  btn.disabled = true;
+  setScanStatus("info", '<span class="spinner"></span>Handschriftliches Wertungsblatt wird analysiert...');
+
+  const promptText = `Du liest ein handschriftlich ausgefülltes Wertungsblatt des "Eller Athletik Test (EAT)" aus.
+Extrahiere alle lesbaren Werte und gib AUSSCHLIESSLICH ein gültiges JSON-Objekt mit exakt diesen Schlüsseln zurück (wenn ein Feld leer oder unleserlich ist, nutze null):
+{
+  "rank": string oder null (Dienstgrad),
+  "firstName": string oder null (Vorname),
+  "lastName": string oder null (Nachname),
+  "age": number oder null (Alter in Jahren),
+  "sex": "m" oder "f" oder null (falls aus Vorname/Kontext erkennbar, sonst null),
+  "press_max_kg": number oder null (höchster gültiger Versuch Schulterdrücken in kg),
+  "squat_max_kg": number oder null (höchster gültiger Versuch Kniebeuge in kg),
+  "deadlift_max_kg": number oder null (höchster gültiger Versuch Kreuzheben in kg),
+  "speed_min": number oder null (Minuten beim 5.000m Lauf),
+  "speed_sec": number oder null (Sekunden beim 5.000m Lauf),
+  "power_reps": number oder null (Gesamtwiederholungen beim AMRAP 3 Min Power-Test),
+  "endurance_worst_min": number oder null (Schlechteste absolvierte Minute in Kalorien beim 40 Min EMOM; falls nicht direkt eingetragen, nimm die kleinste eingetragene Kalorienzahl aus den 10 Runden)
+}`;
+
+  const body = {
+    contents: [{
+      parts: [
+        { text: promptText },
+        { inline_data: { mime_type: currentScanMime, data: currentScanBase64 } }
+      ]
+    }],
+    generationConfig: {
+      temperature: 0.1,
+      responseMimeType: "application/json"
+    }
+  };
+
+  const models = ["gemini-2.5-flash", "gemini-2.0-flash"];
+  let resultJson = null;
+  let lastErr = "";
+
+  for (const model of models) {
+    try {
+      const resp = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        }
+      );
+      const data = await resp.json();
+      if (!resp.ok) {
+        lastErr = (data.error && data.error.message) ? data.error.message : `HTTP ${resp.status}`;
+        continue;
+      }
+      const txt = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      const cleaned = txt.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+      resultJson = JSON.parse(cleaned);
+      break;
+    } catch (err) {
+      lastErr = err.message || "Netzwerkfehler";
+    }
+  }
+
+  btn.disabled = false;
+
+  if (!resultJson) {
+    setScanStatus("err", `Scan fehlgeschlagen: ${escapeHtml(lastErr)}. Du kannst den Key prüfen oder „Manuell abtippen“ nutzen.`);
+    return;
+  }
+
+  fillScanForm(resultJson);
+  setScanStatus("ok", "✓ Wertungsblatt ausgelesen! Bitte erkannte Werte unten kurz prüfen und speichern.");
+  document.getElementById("scan-review-card").scrollIntoView({ behavior: "smooth" });
+}
+
+function fillScanForm(d) {
+  populateScanTargetSelect();
+  document.getElementById("scan-review-card").classList.remove("hidden");
+
+  document.getElementById("sc-rank").value = d.rank || "";
+  document.getElementById("sc-first").value = d.firstName || "";
+  document.getElementById("sc-last").value = d.lastName || "";
+  document.getElementById("sc-sex").value = (d.sex === "f") ? "f" : "m";
+  document.getElementById("sc-age").value = d.age || 28;
+
+  document.getElementById("sc-press").value = (d.press_max_kg != null) ? d.press_max_kg : "";
+  document.getElementById("sc-squat").value = (d.squat_max_kg != null) ? d.squat_max_kg : "";
+  document.getElementById("sc-dead").value = (d.deadlift_max_kg != null) ? d.deadlift_max_kg : "";
+
+  document.getElementById("sc-sp-min").value = (d.speed_min != null) ? d.speed_min : "";
+  document.getElementById("sc-sp-sec").value = (d.speed_sec != null) ? d.speed_sec : "";
+
+  document.getElementById("sc-power").value = (d.power_reps != null) ? d.power_reps : "";
+  document.getElementById("sc-end-worst").value = (d.endurance_worst_min != null) ? d.endurance_worst_min : "";
+
+  // Auto-match existing athlete by lastName + firstName if found
+  if (d.lastName) {
+    const match = state.athletes.find(a =>
+      a.lastName.toLowerCase() === String(d.lastName).toLowerCase() &&
+      (!d.firstName || a.firstName.toLowerCase() === String(d.firstName).toLowerCase())
+    );
+    document.getElementById("sc-target-athlete").value = match ? match.id : "NEW";
+  } else {
+    document.getElementById("sc-target-athlete").value = "NEW";
+  }
+
+  updateScanLiveScore();
+}
+
+function updateScanLiveScore() {
+  const sex = document.getElementById("sc-sex").value;
+  const age = parseInt(document.getElementById("sc-age").value, 10) || 28;
+  document.getElementById("sc-ageclass").value = getAgeClass(age);
+
+  const press = parseFloat(document.getElementById("sc-press").value) || 0;
+  const squat = parseFloat(document.getElementById("sc-squat").value) || 0;
+  const dead = parseFloat(document.getElementById("sc-dead").value) || 0;
+  const strTotal = Math.round((press + squat + dead) * 10) / 10;
+  const strLvl = calcHigherLevel("strength", sex, age, strTotal);
+
+  const spMin = parseInt(document.getElementById("sc-sp-min").value, 10);
+  const spSec = parseInt(document.getElementById("sc-sp-sec").value, 10) || 0;
+  const speedSec = (!isNaN(spMin) && spMin > 0) ? (spMin * 60 + spSec) : 0;
+  const spdLvl = calcSpeedLevel(sex, age, speedSec);
+
+  const pwrReps = parseInt(document.getElementById("sc-power").value, 10) || 0;
+  const pwrLvl = calcHigherLevel("power", sex, age, pwrReps);
+
+  const worst = parseFloat(document.getElementById("sc-end-worst").value) || 0;
+  const endPts = worst > 0 ? Math.round(worst * 30) : 0;
+  const endLvl = calcHigherLevel("endurance", sex, age, endPts);
+
+  const total = strLvl + spdLvl + pwrLvl + endLvl;
+
+  document.getElementById("sc-live-score").textContent = total;
+  const setB = (id, l) => { const e = document.getElementById(id); e.className = `badge lvl-${l}`; e.textContent = `L${l}`; };
+  setB("sc-lvl-str", strLvl);
+  setB("sc-lvl-spd", spdLvl);
+  setB("sc-lvl-pwr", pwrLvl);
+  setB("sc-lvl-end", endLvl);
+  document.getElementById("sc-end-pts-info").textContent = `${endPts} Punkte (${strTotal} kg Gesamt-Strength)`;
+}
+
+function commitScannedAthlete() {
+  const target = document.getElementById("sc-target-athlete").value;
+  const rank = document.getElementById("sc-rank").value.trim();
+  const firstName = document.getElementById("sc-first").value.trim();
+  const lastName = document.getElementById("sc-last").value.trim();
+  const sex = document.getElementById("sc-sex").value;
+  const age = parseInt(document.getElementById("sc-age").value, 10) || 28;
+
+  if (!firstName && !lastName) {
+    alert("Bitte mindestens Vor- oder Nachname eintragen.");
+    return;
+  }
+
+  const press = document.getElementById("sc-press").value.trim();
+  const squat = document.getElementById("sc-squat").value.trim();
+  const dead = document.getElementById("sc-dead").value.trim();
+  const spMin = document.getElementById("sc-sp-min").value.trim();
+  const spSec = document.getElementById("sc-sp-sec").value.trim();
+  const pwr = document.getElementById("sc-power").value.trim();
+  const endW = document.getElementById("sc-end-worst").value.trim();
+
+  let ath = null;
+  if (target === "NEW") {
+    ath = {
+      id: "ath_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+      num: state.nextNum++,
+      rank,
+      firstName: firstName || "–",
+      lastName: lastName || "–",
+      sex,
+      age,
+      data: createEmptyTestData()
+    };
+    state.athletes.push(ath);
+  } else {
+    ath = state.athletes.find(x => x.id === target);
+    if (!ath) return;
+    if (rank) ath.rank = rank;
+    if (firstName) ath.firstName = firstName;
+    if (lastName) ath.lastName = lastName;
+    ath.sex = sex;
+    ath.age = age;
+  }
+
+  if (press !== "") ath.data.strength.press[0] = press;
+  if (squat !== "") ath.data.strength.squat[0] = squat;
+  if (dead !== "") ath.data.strength.deadlift[0] = dead;
+  if (spMin !== "") ath.data.speed.min = spMin;
+  if (spSec !== "") ath.data.speed.sec = spSec;
+  if (pwr !== "") ath.data.power.reps = pwr;
+  if (endW !== "") ath.data.endurance.worstMin = endW;
+
+  saveState(true);
+  showToast("Wertungsblatt gespeichert!");
+
+  // Reset scan view & open athlete detail directly
+  document.getElementById("scan-review-card").classList.add("hidden");
+  document.getElementById("scan-preview-area").classList.add("hidden");
+  currentScanBase64 = null;
+
+  switchView("athletes");
+  openAthleteDetail(ath.id);
 }
 
 // Init
