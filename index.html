@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#111827">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Eller Athletik Test">
+<title>Eller Athletik Test</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #273549;
+    --border: #334155;
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent: #dc2626;
+    --accent-dark: #b91c1c;
+    --accent-soft: rgba(220, 38, 38, 0.16);
+    --green: #16a34a;
+    --amber: #d97706;
+    --blue: #2563eb;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 15px; line-height: 1.4;
+    overscroll-behavior-y: none;
+  }
+  /* Header */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: #111827;
+    border-bottom: 2px solid var(--accent);
+    padding: 12px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-badge {
+    background: var(--accent); color: #fff; font-weight: 800;
+    padding: 4px 9px; border-radius: 7px; font-size: 14px; letter-spacing: 0.8px;
+  }
+  .brand-title { font-weight: 700; font-size: 16px; letter-spacing: 0.3px; }
+  .brand-sub { font-size: 11px; color: var(--text-muted); display: block; margin-top: -2px; }
+  .topbar-actions { display: flex; gap: 8px; }
+
+  /* Main Container */
+  .main { padding: 14px 14px 86px 14px; max-width: 780px; margin: 0 auto; }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+    background: #111827; border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px)) 4px;
+  }
+  .nav-btn {
+    background: none; border: none; color: var(--text-muted);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 3px; padding: 6px 2px; font-size: 11px; font-weight: 600; cursor: pointer;
+    border-radius: 8px; transition: color 0.15s, background 0.15s;
+  }
+  .nav-btn.active { color: #fff; background: var(--accent-soft); }
+  .nav-btn.active svg { stroke: #ef4444; }
+  .nav-btn svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Cards & Layout */
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
+  }
+  .card-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 10px; gap: 8px;
+  }
+  .card-title { font-size: 15px; font-weight: 700; margin: 0; }
+  .muted { color: var(--text-muted); font-size: 12.5px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: none; border-radius: 9px; padding: 10px 14px;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    transition: opacity 0.15s, transform 0.08s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  .btn-danger { background: rgba(220, 38, 38, 0.15); color: #fca5a5; border: 1px solid rgba(220,38,38,0.4); }
+  .btn-sm { padding: 6px 10px; font-size: 12.5px; border-radius: 7px; }
+  .btn-block { width: 100%; }
+
+  /* Inputs */
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .form-group { display: flex; flex-direction: column; gap: 4px; }
+  .form-group.full { grid-column: 1 / -1; }
+  label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+  input, select {
+    width: 100%; background: #0f172a; color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px 11px; font-size: 15px; outline: none;
+  }
+  input:focus, select:focus { border-color: var(--accent); }
+  input[type="number"] { -moz-appearance: textfield; }
+
+  /* Pills / Badges */
+  .badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 3px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+  }
+  .badge-num { background: var(--accent-soft); color: #fca5a5; border: 1px solid rgba(220,38,38,0.35); }
+  .badge-lvl { background: var(--surface-2); color: #fff; min-width: 54px; }
+  .lvl-0 { background: #334155; color: #94a3b8; }
+  .lvl-1 { background: #7f1d1d; color: #fecaca; }
+  .lvl-2 { background: #9a3412; color: #fed7aa; }
+  .lvl-3 { background: #854d0e; color: #fef08a; }
+  .lvl-4 { background: #166534; color: #bbf7d0; }
+  .lvl-5 { background: #1d4ed8; color: #bfdbfe; }
+  .lvl-6 { background: #6d28d9; color: #ede9fe; border: 1px solid #a78bfa; }
+
+  /* Athlete List Item */
+  .athlete-item {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 12px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    margin-bottom: 9px; cursor: pointer;
+  }
+  .athlete-item:active { background: var(--surface-2); }
+  .athlete-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .athlete-num {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: var(--accent-soft); border: 1px solid rgba(220,38,38,0.4);
+    color: #fca5a5; font-weight: 800; font-size: 14px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .athlete-name { font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .athlete-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .mini-levels { display: flex; gap: 4px; margin-top: 5px; flex-wrap: wrap; }
+  .mini-pill {
+    font-size: 10.5px; font-weight: 700; padding: 2px 6px;
+    border-radius: 5px; background: #0f172a; color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+  .mini-pill.done { color: #fff; border-color: #475569; }
+  .score-box {
+    text-align: right; flex-shrink: 0;
+    background: #0f172a; border: 1px solid var(--border);
+    padding: 6px 10px; border-radius: 9px; min-width: 66px;
+  }
+  .score-val { font-size: 18px; font-weight: 800; color: #fff; line-height: 1.1; }
+  .score-max { font-size: 10.5px; color: var(--text-muted); }
+
+  /* Tabs / Segmented Control */
+  .seg-bar {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+    background: #111827; padding: 5px; border-radius: 10px;
+    border: 1px solid var(--border); margin-bottom: 12px;
+  }
+  .seg-btn {
+    background: none; border: none; color: var(--text-muted);
+    padding: 8px 4px; font-size: 12px; font-weight: 700;
+    border-radius: 7px; cursor: pointer;
+  }
+  .seg-btn.active { background: var(--accent); color: #fff; }
+
+  .seg-2 { grid-template-columns: 1fr 1fr; }
+
+  /* Exercise sub-blocks */
+  .lift-row {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 6px;
+  }
+  .lift-row input { text-align: center; padding: 8px 6px; font-size: 14px; }
+  .sub-box {
+    background: #0f172a; border: 1px solid var(--border);
+    border-radius: 9px; padding: 10px; margin-bottom: 9px;
+  }
+  .sub-box-head {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; font-weight: 700; margin-bottom: 4px;
+  }
+
+  /* Quick Power Buttons */
+  .quick-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .quick-btn {
+    background: var(--surface-2); color: #fff; border: 1px solid var(--border);
+    border-radius: 7px; padding: 6px 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .quick-btn:active { background: var(--accent); border-color: var(--accent); }
+
+  /* EMOM Grid */
+  .emom-grid {
+    display: grid; grid-template-columns: 34px 1fr 1fr 1fr; gap: 5px;
+    align-items: center; margin-top: 8px;
+  }
+  .emom-grid input { padding: 6px 4px; text-align: center; font-size: 13px; }
+  .emom-hdr { font-size: 10.5px; font-weight: 700; color: var(--text-muted); text-align: center; }
+
+  /* Tables */
+  .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 520px; }
+  th, td { padding: 7px 6px; text-align: center; border-bottom: 1px solid var(--border); }
+  th { background: #0f172a; color: #fff; font-weight: 700; position: sticky; top: 0; }
+  tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+  tr.ref-row td { background: rgba(220, 38, 38, 0.12); font-weight: 700; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(0, 0, 0, 0.72);
+    display: none; align-items: flex-end; justify-content: center;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--surface); border-top: 2px solid var(--accent);
+    border-radius: 16px 16px 0 0; width: 100%; max-width: 600px;
+    max-height: 90vh; overflow-y: auto; padding: 18px 16px 24px 16px;
+  }
+
+  /* Radar SVG wrapper */
+  .radar-wrap {
+    display: flex; justify-content: center; align-items: center;
+    background: #0f172a; border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px; margin: 10px 0;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed; top: 68px; left: 50%; transform: translateX(-50%);
+    background: #16a34a; color: #fff; padding: 9px 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 700; z-index: 200; opacity: 0; pointer-events: none;
+    transition: opacity 0.2s; box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+  }
+  .toast.show { opacity: 1; }
+
+  .hidden { display: none !important; }
+  .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .mt-8 { margin-top: 8px; }
+  .mt-12 { margin-top: 12px; }
+  .empty-state { text-align: center; padding: 36px 16px; color: var(--text-muted); }
+
+  @media print {
+    .topbar, .bottom-nav, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    .card, .sub-box, .radar-wrap { background: #fff; border-color: #ccc; color: #000; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-badge">EAT</div>
+    <div>
+      <span class="brand-title">Eller Athletik Test</span>
+      <span class="brand-sub">EAT · Leistungs- &amp; Auswertungs-App</span>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <button class="btn btn-primary btn-sm" onclick="openAddModal()">+ Athlet</button>
+  </div>
+</header>
+
+<div id="toast" class="toast">Gespeichert</div>
+
+<main class="main">
+  <!-- ================= VIEW 1: ATHLETEN (EINZEL-MODUS) ================= -->
+  <section id="view-athletes">
+    <div id="athletes-list-container">
+      <div class="row-between" style="margin-bottom:10px;">
+        <div>
+          <div style="font-weight:700; font-size:16px;">Einzel-Modus</div>
+          <div class="muted">Athlet antippen für komplette Testmaske</div>
+        </div>
+        <span id="athlete-count-badge" class="badge badge-num">0 Athleten</span>
+      </div>
+      <div id="athlete-list"></div>
+      <div id="empty-athletes" class="card empty-state hidden">
+        <div style="font-size:15px; font-weight:700; color:#fff; margin-bottom:6px;">Noch keine Athleten angelegt</div>
+        <div class="muted" style="margin-bottom:14px;">Lege deinen ersten Athleten an oder lade Beispieldaten zum Testen.</div>
+        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="openAddModal()">+ Ersten Athleten anlegen</button>
+          <button class="btn btn-secondary" onclick="loadDemoData()">Demo-Daten laden</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Single Athlete Detail / Test Mask -->
+    <div id="athlete-detail-container" class="hidden"></div>
+  </section>
+
+  <!-- ================= VIEW 2: EVENT-MODUS ================= -->
+  <section id="view-event" class="hidden">
+    <div style="margin-bottom:10px;">
+      <div style="font-weight:700; font-size:16px;">Event-Modus (Stationsweise)</div>
+      <div class="muted">Disziplin wählen und alle Athleten nacheinander bewerten</div>
+    </div>
+    <div class="seg-bar">
+      <button class="seg-btn active" id="ev-btn-strength" onclick="setEventTab('strength')">Strength</button>
+      <button class="seg-btn" id="ev-btn-speed" onclick="setEventTab('speed')">Speed</button>
+      <button class="seg-btn" id="ev-btn-power" onclick="setEventTab('power')">Power</button>
+      <button class="seg-btn" id="ev-btn-endurance" onclick="setEventTab('endurance')">Endurance</button>
+    </div>
+    <div id="event-station-info" class="card" style="padding:10px 12px; font-size:12.5px; color:var(--text-muted);"></div>
+    <div id="event-list"></div>
+  </section>
+
+  <!-- ================= VIEW 3: AUSWERTUNG ================= -->
+  <section id="view-results" class="hidden">
+    <div class="row-between" style="margin-bottom:10px;">
+      <div>
+        <div style="font-weight:700; font-size:16px;">Auswertung &amp; Rangliste</div>
+        <div class="muted">Gesamtscore = Summe aller 4 Level (max. 24)</div>
+      </div>
+      <select id="sort-select" style="width:auto; padding:6px 10px; font-size:12.5px;" onchange="renderResults()">
+        <option value="score">Nach Score</option>
+        <option value="num">Nach Nr.</option>
+        <option value="name">Nach Name</option>
+      </select>
+    </div>
+    <div id="results-list"></div>
+
+    <div class="card mt-12 no-print">
+      <div class="card-title" style="margin-bottom:10px;">Export &amp; Datensicherung</div>
+      <div class="form-grid">
+        <button class="btn btn-primary btn-sm" onclick="exportCSV()">CSV / Excel Export</button>
+        <button class="btn btn-secondary btn-sm" onclick="exportJSON()">JSON Backup</button>
+        <button class="btn btn-secondary btn-sm" onclick="document.getElementById('import-file').click()">Backup laden</button>
+        <button class="btn btn-danger btn-sm" onclick="clearAllData()">Alle Daten löschen</button>
+      </div>
+      <input type="file" id="import-file" accept=".json" class="hidden" onchange="importJSON(event)">
+    </div>
+  </section>
+
+  <!-- ================= VIEW 4: TABELLEN ================= -->
+  <section id="view-tables" class="hidden">
+    <div style="margin-bottom:10px;">
+      <div style="font-weight:700; font-size:16px;">Wertungstabellen (Vers. 02)</div>
+      <div class="muted">Korrigierte, lückenlose Altersklassen-Tabellen (U25 – 60+)</div>
+    </div>
+    <div class="seg-bar seg-2">
+      <button class="seg-btn active" id="tbl-sex-m" onclick="setTableSex('m')">Männer</button>
+      <button class="seg-btn" id="tbl-sex-f" onclick="setTableSex('f')">Frauen</button>
+    </div>
+    <div class="seg-bar">
+      <button class="seg-btn active" id="tbl-disc-strength" onclick="setTableDisc('strength')">Strength</button>
+      <button class="seg-btn" id="tbl-disc-speed" onclick="setTableDisc('speed')">Speed</button>
+      <button class="seg-btn" id="tbl-disc-power" onclick="setTableDisc('power')">Power</button>
+      <button class="seg-btn" id="tbl-disc-endurance" onclick="setTableDisc('endurance')">Endurance</button>
+    </div>
+    <div class="card">
+      <div id="table-title" class="card-title" style="margin-bottom:4px;"></div>
+      <div id="table-desc" class="muted" style="margin-bottom:10px;"></div>
+      <div class="tbl-wrap" id="table-render"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" id="nav-athletes" onclick="switchView('athletes')">
+    <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    <span>Athleten</span>
+  </button>
+  <button class="nav-btn" id="nav-event" onclick="switchView('event')">
+    <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+    <span>Event-Modus</span>
+  </button>
+  <button class="nav-btn" id="nav-results" onclick="switchView('results')">
+    <svg viewBox="0 0 24 24"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+    <span>Auswertung</span>
+  </button>
+  <button class="nav-btn" id="nav-tables" onclick="switchView('tables')">
+    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+    <span>Tabellen</span>
+  </button>
+</nav>
+
+<!-- Add / Edit Athlete Modal -->
+<div id="athlete-modal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+  <div class="modal">
+    <div class="card-header">
+      <h3 class="card-title" id="modal-title">Neuen Athleten anlegen</h3>
+      <button class="btn btn-secondary btn-sm" onclick="closeModal()">✕</button>
+    </div>
+    <form id="athlete-form" onsubmit="saveAthleteForm(event)">
+      <input type="hidden" id="edit-id">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="f-rank">Dienstgrad (optional)</label>
+          <input type="text" id="f-rank" placeholder="z.B. OFw / HG">
+        </div>
+        <div class="form-group">
+          <label for="f-sex">Geschlecht *</label>
+          <select id="f-sex" required>
+            <option value="m">Männlich</option>
+            <option value="f">Weiblich</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="f-first">Vorname *</label>
+          <input type="text" id="f-first" placeholder="Max" required>
+        </div>
+        <div class="form-group">
+          <label for="f-last">Nachname *</label>
+          <input type="text" id="f-last" placeholder="Mustermann" required>
+        </div>
+        <div class="form-group">
+          <label for="f-age">Alter (Jahre) *</label>
+          <input type="number" id="f-age" min="14" max="99" value="28" required oninput="updateAgeClassPreview()">
+        </div>
+        <div class="form-group">
+          <label>Altersklasse (auto)</label>
+          <input type="text" id="f-ageclass-preview" value="25–29" readonly style="color:#fca5a5; font-weight:700;">
+        </div>
+      </div>
+      <div class="mt-12" style="display:flex; gap:8px;">
+        <button type="submit" class="btn btn-primary btn-block">Speichern</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+// =========================================================
+// 1. VERIFIED SCORING TABLES (VERS. 02 — CORR. & GAP-FREE)
+// =========================================================
+const AGE_CLASSES = ["U25", "25–29", "30–34", "35–39", "40–44", "45–49", "50–54", "55–59", "60+"];
+
+function getAgeClass(age) {
+  const a = parseInt(age, 10);
+  if (isNaN(a) || a < 25) return "U25";
+  if (a <= 29) return "25–29";
+  if (a <= 34) return "30–34";
+  if (a <= 39) return "35–39";
+  if (a <= 44) return "40–44";
+  if (a <= 49) return "45–49";
+  if (a <= 54) return "50–54";
+  if (a <= 59) return "55–59";
+  return "60+";
+}
+
+// Each array stores the MINIMUM threshold for [L1, L2, L3, L4, L5, L6]
+// (For higher-is-better: Strength kg, Power reps, Endurance pts)
+const TABLES_HIGHER = {
+  strength: {
+    factors: { "U25":"0,98", "25–29":"1,00", "30–34":"1,01", "35–39":"1,03", "40–44":"1,06", "45–49":"1,10", "50–54":"1,15", "55–59":"1,21", "60+":"1,28" },
+    m: {
+      "U25":   [153, 195, 246, 297, 348, 399],
+      "25–29": [150, 191, 241, 291, 341, 391],
+      "30–34": [149, 189, 239, 288, 338, 387],
+      "35–39": [146, 185, 234, 283, 331, 380],
+      "40–44": [142, 180, 227, 275, 322, 369],
+      "45–49": [136, 174, 219, 265, 310, 355],
+      "50–54": [130, 166, 210, 253, 297, 340],
+      "55–59": [124, 158, 199, 241, 282, 323],
+      "60+":   [117, 149, 188, 227, 266, 305]
+    },
+    f: {
+      "U25":   [92, 118, 149, 180, 210, 241],
+      "25–29": [90, 116, 146, 176, 206, 236],
+      "30–34": [89, 115, 145, 174, 204, 234],
+      "35–39": [87, 113, 142, 171, 200, 229],
+      "40–44": [85, 109, 138, 166, 194, 223],
+      "45–49": [82, 105, 133, 160, 187, 215],
+      "50–54": [78, 101, 127, 153, 179, 205],
+      "55–59": [74, 96,  121, 145, 170, 195],
+      "60+":   [70, 91,  114, 138, 161, 184]
+    }
+  },
+  power: {
+    factors: { "U25":"0,97", "25–29":"1,00", "30–34":"1,02", "35–39":"1,05", "40–44":"1,10", "45–49":"1,16", "50–54":"1,23", "55–59":"1,31", "60+":"1,40" },
+    m: {
+      "U25":   [31, 38, 47, 57, 66, 75],
+      "25–29": [30, 37, 46, 55, 64, 73],
+      "30–34": [29, 36, 45, 54, 63, 72],
+      "35–39": [29, 35, 44, 52, 61, 70],
+      "40–44": [27, 34, 42, 50, 58, 66],
+      "45–49": [26, 32, 40, 47, 55, 63],
+      "50–54": [24, 30, 37, 45, 52, 59],
+      "55–59": [23, 28, 35, 42, 49, 56],
+      "60+":   [21, 26, 33, 39, 46, 52]
+    },
+    f: {
+      "U25":   [25, 31, 39, 47, 57, 65],
+      "25–29": [24, 30, 38, 46, 55, 63],
+      "30–34": [24, 29, 37, 45, 54, 62],
+      "35–39": [23, 29, 36, 44, 52, 60],
+      "40–44": [22, 27, 35, 42, 50, 57],
+      "45–49": [21, 26, 33, 40, 47, 54],
+      "50–54": [20, 24, 31, 37, 45, 51],
+      "55–59": [18, 23, 29, 35, 42, 48],
+      "60+":   [17, 21, 27, 33, 39, 45]
+    }
+  },
+  endurance: {
+    factors: { "U25":"0,97", "25–29":"1,00", "30–34":"1,02", "35–39":"1,05", "40–44":"1,10", "45–49":"1,16", "50–54":"1,23", "55–59":"1,31", "60+":"1,40" },
+    m: {
+      "U25":   [186, 216, 247, 278, 309, 340],
+      "25–29": [180, 210, 240, 270, 300, 330],
+      "30–34": [176, 206, 235, 265, 294, 324],
+      "35–39": [171, 200, 229, 257, 286, 314],
+      "40–44": [164, 191, 218, 245, 273, 300],
+      "45–49": [155, 181, 207, 233, 259, 284],
+      "50–54": [146, 171, 195, 220, 244, 268],
+      "55–59": [137, 160, 183, 206, 229, 252],
+      "60+":   [129, 150, 171, 193, 214, 236]
+    },
+    f: {
+      "U25":   [155, 186, 216, 247, 278, 309],
+      "25–29": [150, 180, 210, 240, 270, 300],
+      "30–34": [147, 176, 206, 235, 265, 294],
+      "35–39": [143, 171, 200, 229, 257, 286],
+      "40–44": [136, 164, 191, 218, 245, 273],
+      "45–49": [129, 155, 181, 207, 233, 259],
+      "50–54": [122, 146, 171, 195, 220, 244],
+      "55–59": [115, 137, 160, 183, 206, 229],
+      "60+":   [107, 129, 150, 171, 193, 214]
+    }
+  }
+};
+
+// Speed: lower is better. Store MAX allowed seconds for [L1, L2, L3, L4, L5], and L6 is strictly < L5_min (i.e. <= L6_max)
+function mmssToSec(str) {
+  const [m, s] = str.split(":").map(Number);
+  return m * 60 + s;
+}
+function secToMmss(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+
+// [L1_max, L2_max, L3_max, L4_max, L5_max, L6_strictly_under]
+const SPEED_TABLE = {
+  factors: { "U25":"0,98", "25–29":"1,00", "30–34":"1,02", "35–39":"1,05", "40–44":"1,09", "45–49":"1,14", "50–54":"1,20", "55–59":"1,27", "60+":"1,35" },
+  m: {
+    "U25":   ["39:11","34:16","29:21","25:29","22:32","20:24"],
+    "25–29": ["40:00","34:59","29:59","25:59","22:59","20:50"],
+    "30–34": ["40:48","35:41","30:35","26:30","23:26","21:15"],
+    "35–39": ["42:00","36:44","31:29","27:17","24:08","21:52"],
+    "40–44": ["43:36","38:08","32:41","28:19","25:03","22:42"],
+    "45–49": ["45:36","39:53","34:11","29:37","26:12","23:45"],
+    "50–54": ["48:00","41:59","35:59","31:11","27:35","25:00"],
+    "55–59": ["50:48","44:26","38:05","33:00","29:12","26:27"],
+    "60+":   ["54:00","47:14","40:29","35:05","31:02","28:07"]
+  },
+  f: {
+    "U25":   ["44:06","38:12","33:18","28:24","24:29","22:33"],
+    "25–29": ["45:00","38:59","33:59","28:59","24:59","23:00"],
+    "30–34": ["45:54","39:45","34:39","29:33","25:29","23:27"],
+    "35–39": ["47:15","40:56","35:41","30:26","26:14","24:09"],
+    "40–44": ["49:03","42:29","37:02","31:35","27:14","25:04"],
+    "45–49": ["51:18","44:26","38:44","33:02","28:29","26:13"],
+    "50–54": ["54:00","46:47","40:47","34:47","29:59","27:36"],
+    "55–59": ["57:09","49:30","43:10","36:49","31:44","29:13"],
+    "60+":   ["60:45","52:38","45:53","39:08","33:44","31:03"]
+  }
+};
+
+function calcHigherLevel(disc, sex, age, val) {
+  if (val === null || val === undefined || isNaN(val) || val <= 0) return 0;
+  const cls = getAgeClass(age);
+  const arr = TABLES_HIGHER[disc][sex][cls];
+  let lvl = 0;
+  for (let i = 0; i < arr.length; i++) {
+    if (val >= arr[i]) lvl = i + 1;
+  }
+  return lvl;
+}
+
+function calcSpeedLevel(sex, age, totalSec) {
+  if (!totalSec || totalSec <= 0) return 0;
+  const cls = getAgeClass(age);
+  const arr = SPEED_TABLE[sex][cls].map(mmssToSec);
+  // arr[5] is "< XX:XX" for L6
+  if (totalSec < arr[5]) return 6;
+  if (totalSec <= arr[4]) return 5;
+  if (totalSec <= arr[3]) return 4;
+  if (totalSec <= arr[2]) return 3;
+  if (totalSec <= arr[1]) return 2;
+  if (totalSec <= arr[0]) return 1;
+  return 0;
+}
+
+// =========================================================
+// 2. STATE & STORAGE
+// =========================================================
+const STORAGE_KEY = "eat_app_data_v2";
+let state = {
+  athletes: [],
+  nextNum: 1
+};
+let currentView = "athletes";
+let selectedAthleteId = null;
+let currentEventTab = "strength";
+let tableSex = "m";
+let tableDisc = "strength";
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.athletes)) {
+        state = parsed;
+      }
+    }
+  } catch (e) { console.error(e); }
+}
+
+function saveState(showMsg = false) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  if (showMsg) showToast("Gespeichert");
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove("show"), 1600);
+}
+
+function createEmptyTestData() {
+  return {
+    strength: {
+      press: ["", "", ""],
+      squat: ["", "", ""],
+      deadlift: ["", "", ""]
+    },
+    speed: { min: "", sec: "" },
+    power: { reps: "" },
+    endurance: {
+      worstMin: "",
+      rounds: Array.from({ length: 10 }, () => ["", "", ""])
+    }
+  };
+}
+
+// =========================================================
+// 3. CALCULATIONS FOR AN ATHLETE
+// =========================================================
+function getLiftMax(arr) {
+  let m = 0;
+  for (const v of arr) {
+    const n = parseFloat(v);
+    if (!isNaN(n) && n > m) m = n;
+  }
+  return m;
+}
+
+function computeAthleteScores(a) {
+  const d = a.data || createEmptyTestData();
+
+  // Strength
+  const pressMax = getLiftMax(d.strength.press);
+  const squatMax = getLiftMax(d.strength.squat);
+  const deadMax = getLiftMax(d.strength.deadlift);
+  const strengthTotal = Math.round((pressMax + squatMax + deadMax) * 10) / 10;
+  const strengthLvl = calcHigherLevel("strength", a.sex, a.age, strengthTotal);
+
+  // Speed
+  const spMin = parseInt(d.speed.min, 10);
+  const spSec = parseInt(d.speed.sec, 10) || 0;
+  const speedSec = (!isNaN(spMin) && spMin > 0) ? (spMin * 60 + spSec) : 0;
+  const speedLvl = calcSpeedLevel(a.sex, a.age, speedSec);
+
+  // Power
+  const powerReps = parseInt(d.power.reps, 10) || 0;
+  const powerLvl = calcHigherLevel("power", a.sex, a.age, powerReps);
+
+  // Endurance
+  let worstMin = parseFloat(d.endurance.worstMin);
+  if (isNaN(worstMin) || worstMin <= 0) {
+    // Check if rounds were filled
+    const vals = [];
+    for (const r of d.endurance.rounds) {
+      for (const c of r) {
+        const n = parseFloat(c);
+        if (!isNaN(n) && n > 0) vals.push(n);
+      }
+    }
+    worstMin = vals.length > 0 ? Math.min(...vals) : 0;
+  }
+  const endurancePts = worstMin > 0 ? Math.round(worstMin * 30) : 0;
+  const enduranceLvl = calcHigherLevel("endurance", a.sex, a.age, endurancePts);
+
+  const totalScore = strengthLvl + speedLvl + powerLvl + enduranceLvl;
+
+  return {
+    pressMax, squatMax, deadMax, strengthTotal, strengthLvl,
+    speedSec, speedLvl,
+    powerReps, powerLvl,
+    worstMin, endurancePts, enduranceLvl,
+    totalScore
+  };
+}
+
+// =========================================================
+// 4. SVG RADAR CHART (6-LEVEL DIAMOND)
+// =========================================================
+function buildRadarSVG(scores) {
+  const cx = 160, cy = 145, step = 18;
+  const maxR = step * 6; // 108
+
+  // Grid diamonds
+  let rings = "";
+  for (let r = 1; r <= 6; r++) {
+    const rad = r * step;
+    const pts = `${cx},${cy - rad} ${cx + rad},${cy} ${cx},${cy + rad} ${cx - rad},${cy}`;
+    rings += `<polygon points="${pts}" fill="none" stroke="${r === 6 ? '#94a3b8' : '#334155'}" stroke-width="${r === 6 ? 1.6 : 1}"/>`;
+  }
+
+  // Axes
+  const axes = `
+    <line x1="${cx}" y1="${cy - maxR}" x2="${cx}" y2="${cy + maxR}" stroke="#334155" stroke-dasharray="3,3"/>
+    <line x1="${cx - maxR}" y1="${cy}" x2="${cx + maxR}" y2="${cy}" stroke="#334155" stroke-dasharray="3,3"/>
+  `;
+
+  // Athlete polygon: Top=Endurance, Right=Speed, Bottom=Strength, Left=Power
+  const eR = scores.enduranceLvl * step;
+  const spR = scores.speedLvl * step;
+  const stR = scores.strengthLvl * step;
+  const pR = scores.powerLvl * step;
+
+  const dataPts = `${cx},${cy - eR} ${cx + spR},${cy} ${cx},${cy + stR} ${cx - pR},${cy}`;
+  const dataPoly = `
+    <polygon points="${dataPts}" fill="rgba(220, 38, 38, 0.35)" stroke="#ef4444" stroke-width="2.5"/>
+    <circle cx="${cx}" cy="${cy - eR}" r="4.5" fill="#ef4444"/>
+    <circle cx="${cx + spR}" cy="${cy}" r="4.5" fill="#ef4444"/>
+    <circle cx="${cx}" cy="${cy + stR}" r="4.5" fill="#ef4444"/>
+    <circle cx="${cx - pR}" cy="${cy}" r="4.5" fill="#ef4444"/>
+  `;
+
+  // Scale labels (1..6 on top axis)
+  let nums = "";
+  for (let r = 1; r <= 6; r++) {
+    nums += `<text x="${cx + 5}" y="${cy - r * step + 4}" fill="#64748b" font-size="9" font-weight="700">${r}</text>`;
+  }
+
+  return `
+  <svg viewBox="0 0 320 290" width="100%" style="max-width:320px; height:auto;">
+    ${axes}
+    ${rings}
+    ${nums}
+    ${dataPoly}
+    <text x="${cx}" y="18" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="800">ENDURANCE (L${scores.enduranceLvl})</text>
+    <text x="${cx}" y="278" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="800">STRENGTH (L${scores.strengthLvl})</text>
+    <text x="314" y="${cy + 4}" text-anchor="end" fill="#f8fafc" font-size="10.5" font-weight="800">SPEED</text>
+    <text x="314" y="${cy + 17}" text-anchor="end" fill="#fca5a5" font-size="10" font-weight="700">(L${scores.speedLvl})</text>
+    <text x="6" y="${cy + 4}" text-anchor="start" fill="#f8fafc" font-size="10.5" font-weight="800">POWER</text>
+    <text x="6" y="${cy + 17}" text-anchor="start" fill="#fca5a5" font-size="10" font-weight="700">(L${scores.powerLvl})</text>
+  </svg>`;
+}
+
+// =========================================================
+// 5. NAVIGATION & RENDERING
+// =========================================================
+function switchView(view) {
+  currentView = view;
+  ["athletes", "event", "results", "tables"].forEach(v => {
+    document.getElementById("view-" + v).classList.toggle("hidden", v !== view);
+    document.getElementById("nav-" + v).classList.toggle("active", v === view);
+  });
+  if (view === "athletes") {
+    selectedAthleteId = null;
+    renderAthletesList();
+  } else if (view === "event") {
+    renderEventView();
+  } else if (view === "results") {
+    renderResults();
+  } else if (view === "tables") {
+    renderReferenceTable();
+  }
+  window.scrollTo(0, 0);
+}
+
+function fmtNum(n) {
+  return "#" + String(n).padStart(2, "0");
+}
+
+function renderAthletesList() {
+  document.getElementById("athletes-list-container").classList.remove("hidden");
+  document.getElementById("athlete-detail-container").classList.add("hidden");
+
+  const listEl = document.getElementById("athlete-list");
+  const emptyEl = document.getElementById("empty-athletes");
+  document.getElementById("athlete-count-badge").textContent = `${state.athletes.length} Athlet${state.athletes.length === 1 ? '' : 'en'}`;
+
+  if (state.athletes.length === 0) {
+    listEl.innerHTML = "";
+    emptyEl.classList.remove("hidden");
+    return;
+  }
+  emptyEl.classList.add("hidden");
+
+  listEl.innerHTML = state.athletes.map(a => {
+    const s = computeAthleteScores(a);
+    const fullName = `${a.rank ? a.rank + ' ' : ''}${a.firstName} ${a.lastName}`;
+    return `
+      <div class="athlete-item" onclick="openAthleteDetail('${a.id}')">
+        <div class="athlete-left">
+          <div class="athlete-num">${fmtNum(a.num)}</div>
+          <div style="min-width:0;">
+            <div class="athlete-name">${escapeHtml(fullName)}</div>
+            <div class="athlete-meta">${a.sex === 'm' ? 'Männlich' : 'Weiblich'} · ${a.age} J. (${getAgeClass(a.age)})</div>
+            <div class="mini-levels">
+              <span class="mini-pill ${s.strengthLvl ? 'done' : ''}">STR L${s.strengthLvl}</span>
+              <span class="mini-pill ${s.speedLvl ? 'done' : ''}">SPD L${s.speedLvl}</span>
+              <span class="mini-pill ${s.powerLvl ? 'done' : ''}">PWR L${s.powerLvl}</span>
+              <span class="mini-pill ${s.enduranceLvl ? 'done' : ''}">END L${s.enduranceLvl}</span>
+            </div>
+          </div>
+        </div>
+        <div class="score-box">
+          <div class="score-val">${s.totalScore}</div>
+          <div class="score-max">/ 24 Pkt</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function openAthleteDetail(id) {
+  selectedAthleteId = id;
+  document.getElementById("athletes-list-container").classList.add("hidden");
+  const cont = document.getElementById("athlete-detail-container");
+  cont.classList.remove("hidden");
+  renderAthleteDetail();
+  window.scrollTo(0, 0);
+}
+
+function renderAthleteDetail() {
+  const a = state.athletes.find(x => x.id === selectedAthleteId);
+  if (!a) return renderAthletesList();
+  const s = computeAthleteScores(a);
+  const d = a.data;
+  const fullName = `${a.rank ? a.rank + ' ' : ''}${a.firstName} ${a.lastName}`;
+
+  let emomRowsHtml = "";
+  for (let i = 0; i < 10; i++) {
+    const base = i * 4;
+    emomRowsHtml += `
+      <div class="muted" style="text-align:center; font-weight:700;">R${i+1}</div>
+      <input type="number" inputmode="numeric" placeholder="${base}-${base+1}'" value="${d.endurance.rounds[i][0]}" oninput="updateEmomRound('${a.id}', ${i}, 0, this.value)">
+      <input type="number" inputmode="numeric" placeholder="${base+1}-${base+2}'" value="${d.endurance.rounds[i][1]}" oninput="updateEmomRound('${a.id}', ${i}, 1, this.value)">
+      <input type="number" inputmode="numeric" placeholder="${base+2}-${base+3}'" value="${d.endurance.rounds[i][2]}" oninput="updateEmomRound('${a.id}', ${i}, 2, this.value)">
+    `;
+  }
+
+  document.getElementById("athlete-detail-container").innerHTML = `
+    <div class="row-between no-print" style="margin-bottom:10px;">
+      <button class="btn btn-secondary btn-sm" onclick="renderAthletesList()">← Zurück zur Liste</button>
+      <div style="display:flex; gap:6px;">
+        <button class="btn btn-secondary btn-sm" onclick="openEditModal('${a.id}')">Bearbeiten</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteAthlete('${a.id}')">Löschen</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row-between">
+        <div>
+          <span class="badge badge-num">${fmtNum(a.num)}</span>
+          <span style="font-weight:800; font-size:17px; margin-left:6px;">${escapeHtml(fullName)}</span>
+          <div class="muted mt-8">${a.sex === 'm' ? 'Männlich' : 'Weiblich'} · ${a.age} Jahre · Klasse <strong>${getAgeClass(a.age)}</strong></div>
+        </div>
+        <div class="score-box">
+          <div class="score-val" id="det-total-score">${s.totalScore}</div>
+          <div class="score-max">/ 24 Pkt</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. STRENGTH -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">1. STRENGTH (3RM in kg)</div>
+          <div class="muted">Höchster gültiger Versuch je Übung wird addiert</div>
+        </div>
+        <span id="det-str-badge" class="badge badge-lvl lvl-${s.strengthLvl}">Level ${s.strengthLvl}</span>
+      </div>
+
+      <div class="sub-box">
+        <div class="sub-box-head">
+          <span>Schulterdrücken (3RM)</span>
+          <span class="muted" id="det-press-max">Max: ${s.pressMax} kg</span>
+        </div>
+        <div class="lift-row">
+          <input type="number" inputmode="decimal" step="0.5" placeholder="1. Vers." value="${d.strength.press[0]}" oninput="updateStrength('${a.id}','press',0,this.value)">
+          <input type="number" inputmode="decimal" step="0.5" placeholder="2. Vers." value="${d.strength.press[1]}" oninput="updateStrength('${a.id}','press',1,this.value)">
+          <input type="number" inputmode="decimal" step="0.5" placeholder="3. Vers." value="${d.strength.press[2]}" oninput="updateStrength('${a.id}','press',2,this.value)">
+        </div>
+      </div>
+
+      <div class="sub-box">
+        <div class="sub-box-head">
+          <span>Kniebeuge (3RM)</span>
+          <span class="muted" id="det-squat-max">Max: ${s.squatMax} kg</span>
+        </div>
+        <div class="lift-row">
+          <input type="number" inputmode="decimal" step="0.5" placeholder="1. Vers." value="${d.strength.squat[0]}" oninput="updateStrength('${a.id}','squat',0,this.value)">
+          <input type="number" inputmode="decimal" step="0.5" placeholder="2. Vers." value="${d.strength.squat[1]}" oninput="updateStrength('${a.id}','squat',1,this.value)">
+          <input type="number" inputmode="decimal" step="0.5" placeholder="3. Vers." value="${d.strength.squat[2]}" oninput="updateStrength('${a.id}','squat',2,this.value)">
+        </div>
+      </div>
+
+      <div class="sub-box" style="margin-bottom:0;">
+        <div class="sub-box-head">
+          <span>Kreuzheben (3RM)</span>
+          <span class="muted" id="det-dead-max">Max: ${s.deadMax} kg</span>
+        </div>
+        <div class="lift-row">
+          <input type="number" inputmode="decimal" step="0.5" placeholder="1. Vers." value="${d.strength.deadlift[0]}" oninput="updateStrength('${a.id}','deadlift',0,this.value)">
+          <input type="number" inputmode="decimal" step="0.5" placeholder="2. Vers." value="${d.strength.deadlift[1]}" oninput="updateStrength('${a.id}','deadlift',1,this.value)">
+          <input type="number" inputmode="decimal" step="0.5" placeholder="3. Vers." value="${d.strength.deadlift[2]}" oninput="updateStrength('${a.id}','deadlift',2,this.value)">
+        </div>
+      </div>
+
+      <div class="row-between mt-8" style="font-size:13.5px; font-weight:700;">
+        <span>Gesamtgewicht (3RM):</span>
+        <span id="det-str-total" style="color:#fca5a5;">${s.strengthTotal} kg</span>
+      </div>
+    </div>
+
+    <!-- 2. SPEED -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">2. SPEED (5.000 m Lauf)</div>
+          <div class="muted">Gesamtzeit in Minuten &amp; Sekunden</div>
+        </div>
+        <span id="det-spd-badge" class="badge badge-lvl lvl-${s.speedLvl}">Level ${s.speedLvl}</span>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Minuten (MM)</label>
+          <input type="number" inputmode="numeric" min="10" max="99" placeholder="z.B. 24" value="${d.speed.min}" oninput="updateSpeed('${a.id}','min',this.value)">
+        </div>
+        <div class="form-group">
+          <label>Sekunden (SS)</label>
+          <input type="number" inputmode="numeric" min="0" max="59" placeholder="z.B. 30" value="${d.speed.sec}" oninput="updateSpeed('${a.id}','sec',this.value)">
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. POWER -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">3. POWER (AMRAP 3 Min)</div>
+          <div class="muted">3 Cleans (${a.sex==='m'?'20':'15'} kg) · 6 Push-Ups · 9 Air Squats (18/Runde)</div>
+        </div>
+        <span id="det-pwr-badge" class="badge badge-lvl lvl-${s.powerLvl}">Level ${s.powerLvl}</span>
+      </div>
+      <div class="form-group">
+        <label>Absolvierte Gesamtwiederholungen (Reps)</label>
+        <input id="det-pwr-input" type="number" inputmode="numeric" min="0" max="300" placeholder="z.B. 54" value="${d.power.reps}" oninput="updatePower('${a.id}', this.value)">
+      </div>
+      <div class="quick-btns no-print">
+        <button type="button" class="quick-btn" onclick="addPowerReps('${a.id}', 18)">+1 Runde (18)</button>
+        <button type="button" class="quick-btn" onclick="addPowerReps('${a.id}', 3)">+3 Cleans</button>
+        <button type="button" class="quick-btn" onclick="addPowerReps('${a.id}', 6)">+6 Push-Ups</button>
+        <button type="button" class="quick-btn" onclick="addPowerReps('${a.id}', 9)">+9 Squats</button>
+        <button type="button" class="quick-btn" onclick="addPowerReps('${a.id}', 1)">+1</button>
+      </div>
+    </div>
+
+    <!-- 4. ENDURANCE -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">4. ENDURANCE (40 Min EMOM)</div>
+          <div class="muted">Schlechteste Minute (Cal) × 30 = Punkte</div>
+        </div>
+        <span id="det-end-badge" class="badge badge-lvl lvl-${s.enduranceLvl}">Level ${s.enduranceLvl}</span>
+      </div>
+      <div class="form-group">
+        <label>Schlechteste absolvierte Minute (Cal) — Direkteingabe</label>
+        <input id="det-end-input" type="number" inputmode="numeric" min="0" max="50" placeholder="z.B. 10" value="${d.endurance.worstMin}" oninput="updateEnduranceDirect('${a.id}', this.value)">
+      </div>
+      <div class="row-between mt-8" style="font-size:13.5px; font-weight:700;">
+        <span>Ergebnis (Schlechteste Min. × 30):</span>
+        <span id="det-end-pts" style="color:#fca5a5;">${s.endurancePts} Punkte</span>
+      </div>
+      <details class="mt-8 no-print">
+        <summary style="cursor:pointer; font-size:12.5px; color:#94a3b8; font-weight:600;">Optional: Alle 10 Runden einzeln protokollieren</summary>
+        <div class="emom-grid">
+          <div class="emom-hdr">Rnd</div>
+          <div class="emom-hdr">Bike (Cal)</div>
+          <div class="emom-hdr">Row (Cal)</div>
+          <div class="emom-hdr">Run (Cal)</div>
+          ${emomRowsHtml}
+        </div>
+      </details>
+    </div>
+
+    <!-- RADAR PROFILE -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Athletik-Profil (Netzdiagramm)</div>
+        <button class="btn btn-secondary btn-sm no-print" onclick="window.print()">Drucken / PDF</button>
+      </div>
+      <div class="radar-wrap" id="det-radar">${buildRadarSVG(s)}</div>
+    </div>
+  `;
+}
+
+// Live update helpers (avoid full DOM re-render while typing)
+function refreshDetailSummary(a) {
+  const s = computeAthleteScores(a);
+  const el = id => document.getElementById(id);
+  if (!el("det-total-score")) return;
+
+  el("det-total-score").textContent = s.totalScore;
+  el("det-press-max").textContent = `Max: ${s.pressMax} kg`;
+  el("det-squat-max").textContent = `Max: ${s.squatMax} kg`;
+  el("det-dead-max").textContent = `Max: ${s.deadMax} kg`;
+  el("det-str-total").textContent = `${s.strengthTotal} kg`;
+
+  el("det-str-badge").className = `badge badge-lvl lvl-${s.strengthLvl}`;
+  el("det-str-badge").textContent = `Level ${s.strengthLvl}`;
+
+  el("det-spd-badge").className = `badge badge-lvl lvl-${s.speedLvl}`;
+  el("det-spd-badge").textContent = `Level ${s.speedLvl}`;
+
+  el("det-pwr-badge").className = `badge badge-lvl lvl-${s.powerLvl}`;
+  el("det-pwr-badge").textContent = `Level ${s.powerLvl}`;
+
+  el("det-end-badge").className = `badge badge-lvl lvl-${s.enduranceLvl}`;
+  el("det-end-badge").textContent = `Level ${s.enduranceLvl}`;
+  el("det-end-pts").textContent = `${s.endurancePts} Punkte`;
+
+  el("det-radar").innerHTML = buildRadarSVG(s);
+}
+
+function updateStrength(id, lift, idx, val) {
+  const a = state.athletes.find(x => x.id === id);
+  if (!a) return;
+  a.data.strength[lift][idx] = val;
+  saveState();
+  refreshDetailSummary(a);
+  refreshEventCard(a);
+}
+
+function updateSpeed(id, field, val) {
+  const a = state.athletes.find(x => x.id === id);
+  if (!a) return;
+  a.data.speed[field] = val;
+  saveState();
+  refreshDetailSummary(a);
+  refreshEventCard(a);
+}
+
+function updatePower(id, val) {
+  const a = state.athletes.find(x => x.id === id);
+  if (!a) return;
+  a.data.power.reps = val;
+  saveState();
+  refreshDetailSummary(a);
+  refreshEventCard(a);
+}
+
+function addPowerReps(id, delta) {
+  const a = state.athletes.find(x => x.id === id);
+  if (!a) return;
+  const cur = parseInt(a.data.power.reps, 10) || 0;
+  a.data.power.reps = String(cur + delta);
+  saveState();
+  const inp = document.getElementById("det-pwr-input");
+  if (inp) inp.value = a.data.power.reps;
+  const evInp = document.getElementById("ev-pwr-" + id);
+  if (evInp) evInp.value = a.data.power.reps;
+  refreshDetailSummary(a);
+  refreshEventCard(a);
+}
+
+function updateEnduranceDirect(id, val) {
+  const a = state.athletes.find(x => x.id === id);
+  if (!a) return;
+  a.data.endurance.worstMin = val;
+  saveState();
+  refreshDetailSummary(a);
+  refreshEventCard(a);
+}
+
+function updateEmomRound(id, rIdx, sIdx, val) {
+  const a = state.athletes.find(x => x.id === id);
+  if (!a) return;
+  a.data.endurance.rounds[rIdx][sIdx] = val;
+  // Auto-calculate worst minute from filled rounds
+  const vals = [];
+  for (const r of a.data.endurance.rounds) {
+    for (const c of r) {
+      const n = parseFloat(c);
+      if (!isNaN(n) && n > 0) vals.push(n);
+    }
+  }
+  if (vals.length > 0) {
+    a.data.endurance.worstMin = String(Math.min(...vals));
+    const inp = document.getElementById("det-end-input");
+    if (inp) inp.value = a.data.endurance.worstMin;
+  }
+  saveState();
+  refreshDetailSummary(a);
+}
+
+// =========================================================
+// 6. EVENT-MODUS (STATIONSWEISE)
+// =========================================================
+function setEventTab(tab) {
+  currentEventTab = tab;
+  ["strength", "speed", "power", "endurance"].forEach(t => {
+    document.getElementById("ev-btn-" + t).classList.toggle("active", t === tab);
+  });
+  renderEventView();
+}
+
+function renderEventView() {
+  const infoMap = {
+    strength: "<strong>STRENGTH (3RM):</strong> Höchstgewichte (oder 3 Versuche) für Schulterdrücken, Kniebeuge und Kreuzheben eintragen.",
+    speed: "<strong>SPEED (5.000 m Lauf):</strong> Gelaufene Gesamtzeit (MM:SS) für jeden Athleten eintragen.",
+    power: "<strong>POWER (AMRAP 3 Min):</strong> Absolvierte Gesamtwiederholungen (18 Reps/Runde) eintragen.",
+    endurance: "<strong>ENDURANCE (40 Min EMOM):</strong> Schlechteste absolvierte Minute (Cal) eintragen. Punkte = Cal × 30."
+  };
+  document.getElementById("event-station-info").innerHTML = infoMap[currentEventTab];
+
+  const listEl = document.getElementById("event-list");
+  if (state.athletes.length === 0) {
+    listEl.innerHTML = `<div class="card empty-state">Noch keine Athleten vorhanden. Tippe oben rechts auf <strong>+ Athlet</strong>.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = state.athletes.map(a => {
+    const s = computeAthleteScores(a);
+    const d = a.data;
+    const fullName = `${a.rank ? a.rank + ' ' : ''}${a.firstName} ${a.lastName}`;
+    let lvl = 0, bodyHtml = "", rightMeta = "";
+
+    if (currentEventTab === "strength") {
+      lvl = s.strengthLvl;
+      rightMeta = `<span id="ev-meta-${a.id}" class="muted">${s.strengthTotal} kg</span>`;
+      bodyHtml = `
+        <div class="lift-row">
+          <div>
+            <label style="font-size:10.5px;">Press (kg)</label>
+            <input type="number" inputmode="decimal" step="0.5" placeholder="Max" value="${d.strength.press[0]}" oninput="updateStrength('${a.id}','press',0,this.value)">
+          </div>
+          <div>
+            <label style="font-size:10.5px;">Squat (kg)</label>
+            <input type="number" inputmode="decimal" step="0.5" placeholder="Max" value="${d.strength.squat[0]}" oninput="updateStrength('${a.id}','squat',0,this.value)">
+          </div>
+          <div>
+            <label style="font-size:10.5px;">Deadlift (kg)</label>
+            <input type="number" inputmode="decimal" step="0.5" placeholder="Max" value="${d.strength.deadlift[0]}" oninput="updateStrength('${a.id}','deadlift',0,this.value)">
+          </div>
+        </div>`;
+    } else if (currentEventTab === "speed") {
+      lvl = s.speedLvl;
+      rightMeta = `<span id="ev-meta-${a.id}" class="muted">${s.speedSec ? secToMmss(s.speedSec) : '–'}</span>`;
+      bodyHtml = `
+        <div class="form-grid" style="margin-top:6px;">
+          <input type="number" inputmode="numeric" placeholder="Min (MM)" value="${d.speed.min}" oninput="updateSpeed('${a.id}','min',this.value)">
+          <input type="number" inputmode="numeric" placeholder="Sek (SS)" value="${d.speed.sec}" oninput="updateSpeed('${a.id}','sec',this.value)">
+        </div>`;
+    } else if (currentEventTab === "power") {
+      lvl = s.powerLvl;
+      rightMeta = `<span id="ev-meta-${a.id}" class="muted">${s.powerReps} Reps</span>`;
+      bodyHtml = `
+        <div style="display:flex; gap:6px; margin-top:6px;">
+          <input id="ev-pwr-${a.id}" type="number" inputmode="numeric" placeholder="Gesamt-Reps" value="${d.power.reps}" oninput="updatePower('${a.id}',this.value)">
+          <button type="button" class="quick-btn" onclick="addPowerReps('${a.id}', 18)">+18</button>
+          <button type="button" class="quick-btn" onclick="addPowerReps('${a.id}', 1)">+1</button>
+        </div>`;
+    } else if (currentEventTab === "endurance") {
+      lvl = s.enduranceLvl;
+      rightMeta = `<span id="ev-meta-${a.id}" class="muted">${s.endurancePts} Pkt</span>`;
+      bodyHtml = `
+        <div style="margin-top:6px;">
+          <input type="number" inputmode="numeric" placeholder="Schlechteste Minute (Cal)" value="${d.endurance.worstMin}" oninput="updateEnduranceDirect('${a.id}',this.value)">
+        </div>`;
+    }
+
+    return `
+      <div class="card" style="padding:12px;">
+        <div class="row-between">
+          <div>
+            <span class="badge badge-num">${fmtNum(a.num)}</span>
+            <strong style="margin-left:5px;">${escapeHtml(fullName)}</strong>
+            <span class="muted" style="margin-left:4px;">(${a.sex.toUpperCase()} · ${getAgeClass(a.age)})</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:7px;">
+            ${rightMeta}
+            <span id="ev-badge-${a.id}" class="badge badge-lvl lvl-${lvl}">L${lvl}</span>
+          </div>
+        </div>
+        ${bodyHtml}
+      </div>
+    `;
+  }).join("");
+}
+
+function refreshEventCard(a) {
+  const badge = document.getElementById("ev-badge-" + a.id);
+  const meta = document.getElementById("ev-meta-" + a.id);
+  if (!badge || !meta) return;
+  const s = computeAthleteScores(a);
+  let lvl = 0, text = "";
+  if (currentEventTab === "strength") { lvl = s.strengthLvl; text = `${s.strengthTotal} kg`; }
+  else if (currentEventTab === "speed") { lvl = s.speedLvl; text = s.speedSec ? secToMmss(s.speedSec) : '–'; }
+  else if (currentEventTab === "power") { lvl = s.powerLvl; text = `${s.powerReps} Reps`; }
+  else if (currentEventTab === "endurance") { lvl = s.enduranceLvl; text = `${s.endurancePts} Pkt`; }
+  badge.className = `badge badge-lvl lvl-${lvl}`;
+  badge.textContent = `L${lvl}`;
+  meta.textContent = text;
+}
+
+// =========================================================
+// 7. AUSWERTUNG & EXPORT
+// =========================================================
+function renderResults() {
+  const cont = document.getElementById("results-list");
+  if (state.athletes.length === 0) {
+    cont.innerHTML = `<div class="card empty-state">Noch keine Athleten zur Auswertung vorhanden.</div>`;
+    return;
+  }
+
+  const sortBy = document.getElementById("sort-select").value;
+  const rows = state.athletes.map(a => ({ a, s: computeAthleteScores(a) }));
+  if (sortBy === "score") rows.sort((x, y) => y.s.totalScore - x.s.totalScore || x.a.num - y.a.num);
+  else if (sortBy === "num") rows.sort((x, y) => x.a.num - y.a.num);
+  else rows.sort((x, y) => x.a.lastName.localeCompare(y.a.lastName));
+
+  cont.innerHTML = rows.map((item, idx) => {
+    const { a, s } = item;
+    const fullName = `${a.rank ? a.rank + ' ' : ''}${a.firstName} ${a.lastName}`;
+    return `
+      <div class="card" style="padding:12px; cursor:pointer;" onclick="switchView('athletes'); openAthleteDetail('${a.id}')">
+        <div class="row-between">
+          <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+            <div class="athlete-num" style="background:#0f172a; color:#fff; border-color:#475569;">${sortBy==='score' ? (idx+1)+'.' : fmtNum(a.num)}</div>
+            <div style="min-width:0;">
+              <div class="athlete-name">${escapeHtml(fullName)}</div>
+              <div class="athlete-meta">${fmtNum(a.num)} · ${a.sex==='m'?'M':'W'} · ${getAgeClass(a.age)}</div>
+            </div>
+          </div>
+          <div class="score-box">
+            <div class="score-val">${s.totalScore}</div>
+            <div class="score-max">/ 24</div>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:10px; text-align:center;">
+          <div class="sub-box" style="margin:0; padding:6px 4px;">
+            <div class="muted" style="font-size:10px;">STRENGTH</div>
+            <div style="font-weight:700; font-size:12.5px;">${s.strengthTotal} kg</div>
+            <span class="badge lvl-${s.strengthLvl}" style="font-size:10px; margin-top:2px;">L${s.strengthLvl}</span>
+          </div>
+          <div class="sub-box" style="margin:0; padding:6px 4px;">
+            <div class="muted" style="font-size:10px;">SPEED</div>
+            <div style="font-weight:700; font-size:12.5px;">${s.speedSec ? secToMmss(s.speedSec) : '–'}</div>
+            <span class="badge lvl-${s.speedLvl}" style="font-size:10px; margin-top:2px;">L${s.speedLvl}</span>
+          </div>
+          <div class="sub-box" style="margin:0; padding:6px 4px;">
+            <div class="muted" style="font-size:10px;">POWER</div>
+            <div style="font-weight:700; font-size:12.5px;">${s.powerReps} R</div>
+            <span class="badge lvl-${s.powerLvl}" style="font-size:10px; margin-top:2px;">L${s.powerLvl}</span>
+          </div>
+          <div class="sub-box" style="margin:0; padding:6px 4px;">
+            <div class="muted" style="font-size:10px;">ENDURANCE</div>
+            <div style="font-weight:700; font-size:12.5px;">${s.endurancePts} P</div>
+            <span class="badge lvl-${s.enduranceLvl}" style="font-size:10px; margin-top:2px;">L${s.enduranceLvl}</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+// =========================================================
+// 8. REFERENCE TABLES VIEW
+// =========================================================
+function setTableSex(sex) {
+  tableSex = sex;
+  document.getElementById("tbl-sex-m").classList.toggle("active", sex === "m");
+  document.getElementById("tbl-sex-f").classList.toggle("active", sex === "f");
+  renderReferenceTable();
+}
+
+function setTableDisc(disc) {
+  tableDisc = disc;
+  ["strength", "speed", "power", "endurance"].forEach(d => {
+    document.getElementById("tbl-disc-" + d).classList.toggle("active", d === disc);
+  });
+  renderReferenceTable();
+}
+
+function renderReferenceTable() {
+  const sexLabel = tableSex === "m" ? "Männer" : "Frauen";
+  const titles = {
+    strength: `Strength (${sexLabel}) — Summe 3RM in kg`,
+    speed: `Speed (${sexLabel}) — 5.000 m Laufzeit (MM:SS)`,
+    power: `Power (${sexLabel}) — AMRAP 3 Min in Reps`,
+    endurance: `Endurance (${sexLabel}) — Schlechteste Minute × 30`
+  };
+  const descs = {
+    strength: "Back Squat (3RM) + Strict Press (3RM) + Deadlift (3RM).",
+    speed: "Flache Strecke oder Bahn. Real gelaufene Zielzeit direkt ablesen.",
+    power: `3× Slam Ball Cleans (${tableSex==='m'?'20':'15'} kg) | 6× Push-Ups | 9× Air Squats (18 Reps/Runde).`,
+    endurance: "40 Min EMOM (10 Runden): Bike / Row / Run / Pause. Schlechteste Minute × 30."
+  };
+  document.getElementById("table-title").textContent = titles[tableDisc];
+  document.getElementById("table-desc").textContent = descs[tableDisc];
+
+  let rowsHtml = "";
+  if (tableDisc === "speed") {
+    for (const cls of AGE_CLASSES) {
+      const f = SPEED_TABLE.factors[cls];
+      const v = SPEED_TABLE[tableSex][cls];
+      const s = v.map(mmssToSec);
+      const c1 = `${v[0]}–${secToMmss(s[1]+1)}`;
+      const c2 = `${v[1]}–${secToMmss(s[2]+1)}`;
+      const c3 = `${v[2]}–${secToMmss(s[3]+1)}`;
+      const c4 = `${v[3]}–${secToMmss(s[4]+1)}`;
+      const c5 = `${v[4]}–${v[5]}`;
+      const c6 = `< ${v[5]}`;
+      rowsHtml += `<tr class="${cls==='25–29'?'ref-row':''}">
+        <td><strong>${cls}</strong></td><td>${f}</td>
+        <td>${c1}</td><td>${c2}</td><td>${c3}</td><td>${c4}</td><td>${c5}</td><td>${c6}</td>
+      </tr>`;
+    }
+  } else {
+    const unit = tableDisc === "strength" ? " kg" : "";
+    for (const cls of AGE_CLASSES) {
+      const f = TABLES_HIGHER[tableDisc].factors[cls];
+      const v = TABLES_HIGHER[tableDisc][tableSex][cls];
+      rowsHtml += `<tr class="${cls==='25–29'?'ref-row':''}">
+        <td><strong>${cls}</strong></td><td>${f}</td>
+        <td>${v[0]}–${v[1]-1}${unit}</td>
+        <td>${v[1]}–${v[2]-1}${unit}</td>
+        <td>${v[2]}–${v[3]-1}${unit}</td>
+        <td>${v[3]}–${v[4]-1}${unit}</td>
+        <td>${v[4]}–${v[5]-1}${unit}</td>
+        <td>${v[5]}+${unit}</td>
+      </tr>`;
+    }
+  }
+
+  document.getElementById("table-render").innerHTML = `
+    <table>
+      <thead>
+        <tr><th>Klasse</th><th>Faktor</th><th>L1</th><th>L2</th><th>L3</th><th>L4</th><th>L5</th><th>L6</th></tr>
+      </thead>
+      <tbody>${rowsHtml}</tbody>
+    </table>
+  `;
+}
+
+// =========================================================
+// 9. CRUD MODAL, DEMO DATA, EXPORT/IMPORT
+// =========================================================
+function openAddModal() {
+  document.getElementById("modal-title").textContent = `Neuen Athleten anlegen (${fmtNum(state.nextNum)})`;
+  document.getElementById("edit-id").value = "";
+  document.getElementById("f-rank").value = "";
+  document.getElementById("f-first").value = "";
+  document.getElementById("f-last").value = "";
+  document.getElementById("f-sex").value = "m";
+  document.getElementById("f-age").value = "28";
+  updateAgeClassPreview();
+  document.getElementById("athlete-modal").classList.add("open");
+}
+
+function openEditModal(id) {
+  const a = state.athletes.find(x => x.id === id);
+  if (!a) return;
+  document.getElementById("modal-title").textContent = `Athlet bearbeiten (${fmtNum(a.num)})`;
+  document.getElementById("edit-id").value = a.id;
+  document.getElementById("f-rank").value = a.rank || "";
+  document.getElementById("f-first").value = a.firstName;
+  document.getElementById("f-last").value = a.lastName;
+  document.getElementById("f-sex").value = a.sex;
+  document.getElementById("f-age").value = a.age;
+  updateAgeClassPreview();
+  document.getElementById("athlete-modal").classList.add("open");
+}
+
+function closeModal() {
+  document.getElementById("athlete-modal").classList.remove("open");
+}
+
+function updateAgeClassPreview() {
+  document.getElementById("f-ageclass-preview").value = getAgeClass(document.getElementById("f-age").value);
+}
+
+function saveAthleteForm(e) {
+  e.preventDefault();
+  const editId = document.getElementById("edit-id").value;
+  const rank = document.getElementById("f-rank").value.trim();
+  const firstName = document.getElementById("f-first").value.trim();
+  const lastName = document.getElementById("f-last").value.trim();
+  const sex = document.getElementById("f-sex").value;
+  const age = parseInt(document.getElementById("f-age").value, 10) || 28;
+
+  if (editId) {
+    const a = state.athletes.find(x => x.id === editId);
+    if (a) {
+      a.rank = rank; a.firstName = firstName; a.lastName = lastName; a.sex = sex; a.age = age;
+    }
+    saveState(true);
+    closeModal();
+    if (selectedAthleteId === editId) renderAthleteDetail();
+    else renderAthletesList();
+  } else {
+    const newA = {
+      id: "ath_" + Date.now() + "_" + Math.floor(Math.random()*1000),
+      num: state.nextNum++,
+      rank, firstName, lastName, sex, age,
+      data: createEmptyTestData()
+    };
+    state.athletes.push(newA);
+    saveState(true);
+    closeModal();
+    if (currentView === "event") renderEventView();
+    else if (currentView === "results") renderResults();
+    else renderAthletesList();
+  }
+}
+
+function deleteAthlete(id) {
+  if (!confirm("Diesen Athleten wirklich löschen?")) return;
+  state.athletes = state.athletes.filter(x => x.id !== id);
+  saveState(true);
+  selectedAthleteId = null;
+  renderAthletesList();
+}
+
+function loadDemoData() {
+  const demos = [
+    { rank: "OFw", firstName: "Lukas", lastName: "Weber", sex: "m", age: 31,
+      data: { strength: { press:["65","",""], squat:["125","",""], deadlift:["160","",""] }, speed: { min:"23", sec:"15" }, power: { reps:"58" }, endurance: { worstMin:"10", rounds: Array.from({length:10},()=>["","",""]) } } },
+    { rank: "HptFw", firstName: "Sarah", lastName: "Keller", sex: "f", age: 27,
+      data: { strength: { press:["40","",""], squat:["80","",""], deadlift:["105","",""] }, speed: { min:"24", sec:"40" }, power: { reps:"52" }, endurance: { worstMin:"9", rounds: Array.from({length:10},()=>["","",""]) } } },
+    { rank: "StFw", firstName: "Markus", lastName: "Bauer", sex: "m", age: 43,
+      data: { strength: { press:["55","",""], squat:["105","",""], deadlift:["140","",""] }, speed: { min:"27", sec:"50" }, power: { reps:"48" }, endurance: { worstMin:"8", rounds: Array.from({length:10},()=>["","",""]) } } }
+  ];
+  demos.forEach(d => {
+    state.athletes.push({
+      id: "demo_" + Date.now() + "_" + Math.random().toString(36).slice(2,6),
+      num: state.nextNum++,
+      ...d
+    });
+  });
+  saveState(true);
+  renderAthletesList();
+}
+
+function exportCSV() {
+  if (state.athletes.length === 0) return showToast("Keine Daten vorhanden");
+  const header = ["Nr","Dienstgrad","Vorname","Nachname","Geschlecht","Alter","Klasse","Strength (kg)","Strength Lvl","Speed","Speed Lvl","Power (Reps)","Power Lvl","Endurance (Pkt)","Endurance Lvl","Gesamtscore"];
+  const lines = [header.join(";")];
+  state.athletes.forEach(a => {
+    const s = computeAthleteScores(a);
+    lines.push([
+      fmtNum(a.num), a.rank || "", a.firstName, a.lastName,
+      a.sex.toUpperCase(), a.age, getAgeClass(a.age),
+      s.strengthTotal, s.strengthLvl,
+      s.speedSec ? secToMmss(s.speedSec) : "", s.speedLvl,
+      s.powerReps, s.powerLvl,
+      s.endurancePts, s.enduranceLvl,
+      s.totalScore
+    ].join(";"));
+  });
+  downloadFile("\uFEFF" + lines.join("\n"), "EAT_Auswertung.csv", "text/csv;charset=utf-8;");
+  showToast("CSV exportiert");
+}
+
+function exportJSON() {
+  downloadFile(JSON.stringify(state, null, 2), "EAT_Backup.json", "application/json");
+  showToast("Backup erstellt");
+}
+
+function importJSON(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const parsed = JSON.parse(ev.target.result);
+      if (parsed && Array.isArray(parsed.athletes)) {
+        state = parsed;
+        saveState(true);
+        renderResults();
+        showToast("Backup geladen");
+      } else {
+        alert("Ungültige Backup-Datei.");
+      }
+    } catch (err) {
+      alert("Fehler beim Laden der Datei.");
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = "";
+}
+
+function clearAllData() {
+  if (!confirm("Wirklich ALLE Athleten und Testergebnisse unwiderruflich löschen?")) return;
+  state = { athletes: [], nextNum: 1 };
+  saveState(true);
+  renderResults();
+}
+
+function downloadFile(content, filename, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+// Init
+loadState();
+renderAthletesList();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => console.warn("SW registration failed:", err));
+  });
+}
+</script>
+</body>
+</html>
