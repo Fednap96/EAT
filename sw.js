@@ -1,4 +1,4 @@
-const CACHE_NAME = "eat-pwa-v6";
+const CACHE_NAME = "eat-pwa-v8";
 const ASSETS = [
   "./",
   "./index.html",

@@ -410,6 +410,245 @@
     font-weight: 600;
   }
 
+
+  /* =========================================================
+     DOOM HUD / INDUSTRIAL METAL UI THEME
+     ========================================================= */
+  :root {
+    --bg: #09090b;
+    --surface: #18181b;
+    --surface-2: #27272a;
+    --border: #3f3f46;
+    --text: #f4f4f5;
+    --text-muted: #a1a1aa;
+    --accent: #b91c1c;
+    --accent-dark: #7f1d1d;
+    --accent-soft: rgba(185, 28, 28, 0.28);
+    --amber: #f59e0b;
+    --radius: 2px;
+  }
+
+  body {
+    background-color: #09090b;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.018) 0px, rgba(255,255,255,0.018) 1px, transparent 1px, transparent 3px),
+      radial-gradient(circle at 50% 0%, #1c1012 0%, #09090b 65%);
+    background-attachment: fixed;
+  }
+
+  .brand-title, .card-title, .anim-title, .btn, .seg-btn, .nav-btn span, .score-val, .timer-display, .timer-phase-box, .badge {
+    font-family: "Big Noodle Titling", "Impact", "Arial Narrow", "Roboto Condensed", sans-serif;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+  }
+
+  .topbar {
+    background: linear-gradient(180deg, #27272a 0%, #111113 100%);
+    border-top: 2px solid #52525b;
+    border-bottom: 3px solid #dc2626;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.85);
+  }
+  .brand-badge {
+    background: linear-gradient(180deg, #ef4444 0%, #991b1b 100%);
+    border: 2px solid;
+    border-color: #fca5a5 #450a0a #450a0a #fca5a5;
+    border-radius: 2px;
+    font-size: 17px;
+    padding: 3px 10px;
+    text-shadow: 2px 2px 0 #000;
+  }
+  .brand-title {
+    font-size: 20px;
+    color: #f4f4f5;
+    text-shadow: 2px 2px 0 #000;
+  }
+
+  /* Heavy Beveled Metal Cards */
+  .card, .athlete-item {
+    background: linear-gradient(180deg, #202024 0%, #141417 100%);
+    border: 2px solid;
+    border-color: #3f3f46 #09090b #09090b #3f3f46;
+    border-radius: 2px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 4px 10px rgba(0,0,0,0.65);
+  }
+  .sub-box {
+    background: #0d0d10;
+    border: 2px solid;
+    border-color: #050507 #3f3f46 #3f3f46 #050507;
+    border-radius: 2px;
+  }
+
+  /* Classic DOOM Chiseled 3D Buttons */
+  .btn, .quick-btn {
+    border-radius: 2px !important;
+    font-size: 16px;
+    font-weight: 700;
+    text-shadow: 1px 1px 0 #000;
+    border-style: solid !important;
+    border-width: 2px !important;
+    transition: transform 0.06s, filter 0.1s;
+    box-shadow: 0 3px 0 #000;
+  }
+  .btn-sm { font-size: 14px; padding: 6px 10px; }
+  .btn-primary {
+    background: linear-gradient(180deg, #dc2626 0%, #991b1b 60%, #7f1d1d 100%);
+    border-color: #f87171 #450a0a #450a0a #f87171 !important;
+    color: #ffffff;
+  }
+  .btn-secondary, .quick-btn {
+    background: linear-gradient(180deg, #3f3f46 0%, #27272a 60%, #18181b 100%);
+    border-color: #71717a #09090b #09090b #71717a !important;
+    color: #f4f4f5;
+  }
+  .btn-danger {
+    background: linear-gradient(180deg, #7f1d1d 0%, #450a0a 100%);
+    border-color: #ef4444 #1a0404 #1a0404 #ef4444 !important;
+    color: #fecaca;
+  }
+  .btn:active, .quick-btn:active {
+    transform: translateY(2px) scale(0.99);
+    box-shadow: 0 1px 0 #000;
+    filter: brightness(1.12);
+  }
+
+  /* DOOM HUD Segmented Tabs */
+  .seg-bar {
+    background: #09090b;
+    border: 2px solid;
+    border-color: #050507 #3f3f46 #3f3f46 #050507;
+    border-radius: 2px;
+    padding: 4px;
+  }
+  .seg-btn {
+    font-size: 14px;
+    border-radius: 2px;
+    border: 2px solid transparent;
+    background: #18181b;
+    color: #a1a1aa;
+  }
+  .seg-btn.active {
+    background: linear-gradient(180deg, #dc2626 0%, #881313 100%);
+    border-color: #f87171 #450a0a #450a0a #f87171;
+    color: #ffffff;
+    text-shadow: 1px 1px 0 #000;
+  }
+
+  /* DOOM HUD Bottom Status Bar */
+  .bottom-nav {
+    background: linear-gradient(180deg, #27272a 0%, #111113 100%);
+    border-top: 3px solid #52525b;
+    box-shadow: 0 -4px 16px rgba(0,0,0,0.85);
+    gap: 3px;
+  }
+  .nav-btn {
+    border-radius: 2px;
+    border: 2px solid;
+    border-color: #3f3f46 #09090b #09090b #3f3f46;
+    background: #18181b;
+    padding: 5px 2px;
+  }
+  .nav-btn span { font-size: 12px; letter-spacing: 0.6px; }
+  .nav-btn.active {
+    background: linear-gradient(180deg, #7f1d1d 0%, #450a0a 100%);
+    border-color: #ef4444 #1a0404 #1a0404 #ef4444;
+    color: #fef08a;
+  }
+  .nav-btn.active svg { stroke: #f59e0b; }
+
+  /* Inputs & Selects */
+  input, select {
+    background: #09090b;
+    border: 2px solid;
+    border-color: #050507 #3f3f46 #3f3f46 #050507;
+    border-radius: 2px;
+    color: #f4f4f5;
+  }
+  input:focus, select:focus {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 1px rgba(220,38,38,0.5);
+  }
+
+  /* HUD Score Box & Badges */
+  .score-box {
+    background: #050507;
+    border: 2px solid;
+    border-color: #52525b #18181b #18181b #52525b;
+    border-radius: 2px;
+  }
+  .score-val {
+    font-size: 24px;
+    color: #f59e0b;
+    text-shadow: 0 0 8px rgba(245, 158, 11, 0.35);
+  }
+  .athlete-num {
+    border-radius: 2px;
+    border: 2px solid #dc2626;
+    background: #1c0a0a;
+    color: #f59e0b;
+    font-family: "Big Noodle Titling", "Impact", sans-serif;
+    font-size: 17px;
+  }
+  .badge { border-radius: 2px; font-size: 13px; padding: 2px 8px; }
+
+  /* DOOM LED Timer */
+  .timer-display {
+    background: #050507;
+    border: 3px solid #3f3f46;
+    border-radius: 2px;
+    color: #ef4444;
+    text-shadow: 0 0 12px rgba(239, 68, 68, 0.55);
+    font-size: 62px;
+  }
+  .timer-display.running {
+    border-color: #dc2626;
+    color: #f59e0b;
+    text-shadow: 0 0 14px rgba(245, 158, 11, 0.55);
+  }
+  .timer-display.pause-phase {
+    border-color: #16a34a;
+    color: #4ade80;
+    text-shadow: 0 0 14px rgba(74, 222, 128, 0.45);
+  }
+  .modal {
+    border-radius: 4px 4px 0 0;
+    border-top: 3px solid #dc2626;
+    background: #141417;
+  }
+
+
+  /* Aufnahme-Modus (Teilnehmerliste scannen) */
+  .roster-item {
+    background: #0d0d10;
+    border: 2px solid;
+    border-color: #3f3f46 #050507 #050507 #3f3f46;
+    border-radius: 2px;
+    padding: 10px;
+    margin-bottom: 9px;
+  }
+  .roster-item.unchecked { opacity: 0.48; }
+  .roster-item.dup { border-color: #d97706 #78350f #78350f #d97706; }
+  .roster-top {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
+  }
+  .roster-top input[type="checkbox"] {
+    width: 20px; height: 20px; accent-color: #dc2626; flex-shrink: 0; cursor: pointer;
+  }
+  .roster-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px; }
+  .roster-grid-3 { display: grid; grid-template-columns: 1fr 1fr 90px; gap: 6px; }
+  .roster-item input[type="text"], .roster-item input[type="number"], .roster-item select {
+    padding: 7px 8px; font-size: 13.5px;
+  }
+  .age-guessed {
+    border-color: #f59e0b !important;
+  }
+  textarea {
+    width: 100%; background: #09090b; color: #f4f4f5;
+    border: 2px solid; border-color: #050507 #3f3f46 #3f3f46 #050507;
+    border-radius: 2px; padding: 10px; font-size: 13.5px;
+    font-family: inherit; outline: none; resize: vertical;
+  }
+  textarea:focus { border-color: #dc2626; }
+
 </style>
 </head>
 <body>
@@ -441,6 +680,9 @@
           <div class="muted">Athlet antippen für komplette Testmaske</div>
         </div>
         <span id="athlete-count-badge" class="badge badge-num">0 Athleten</span>
+      </div>
+      <div style="margin-bottom:10px;">
+        <button type="button" class="btn btn-secondary btn-sm btn-block" onclick="openRosterScanMode()">📷 Teilnehmerliste scannen (Aufnahme-Modus)</button>
       </div>
       <div id="athlete-list"></div>
       <div id="empty-athletes" class="card empty-state hidden">
@@ -505,7 +747,7 @@
           2. Ergebnisse zusammenführen (Merge)
         </button>
         <button class="btn btn-secondary btn-block" onclick="exportCSV()">
-          3. Gesamtauswertung für Excel (.csv)
+          3. Export für Excel-Master (.csv)
         </button>
       </div>
 
@@ -548,8 +790,8 @@
   <!-- ================= VIEW 5: SCAN-MODUS ================= -->
   <section id="view-scan" class="hidden">
     <div style="margin-bottom:10px;">
-      <div style="font-weight:700; font-size:16px;">Scan-Modus (Wertungsblätter)</div>
-      <div class="muted">Handschriftlichen Protokollbogen fotografieren, auslesen &amp; übernehmen</div>
+      <div style="font-weight:700; font-size:16px;">Aufnahme- &amp; Scan-Modus</div>
+      <div class="muted">Teilnehmerlisten einscannen oder einzelne Wertungsblätter auslesen</div>
     </div>
 
     <!-- API Key Setup (collapsible) -->
@@ -571,6 +813,77 @@
         </div>
       </details>
     </div>
+
+    <!-- Sub-mode Switcher: Aufnahme (Liste) vs. Wertungsblatt -->
+    <div class="seg-bar seg-2">
+      <button type="button" class="seg-btn active" id="scan-mode-roster" onclick="setScanSubMode('roster')">1. Aufnahme (Liste)</button>
+      <button type="button" class="seg-btn" id="scan-mode-sheet" onclick="setScanSubMode('sheet')">2. Wertungsblatt</button>
+    </div>
+
+    <!-- ===== SUB-PANEL A: AUFNAHME-MODUS (TEILNEHMERLISTE) ===== -->
+    <div id="scan-panel-roster">
+      <div class="card">
+        <div class="scan-drop">
+          <div style="font-weight:700; font-size:14.5px; margin-bottom:4px;">Teilnehmerliste scannen</div>
+          <div class="muted" style="margin-bottom:12px;">Gedruckte oder handschriftliche Meldeliste fotografieren – alle Namen werden erkannt</div>
+          <div class="form-grid">
+            <button type="button" class="btn btn-primary" onclick="document.getElementById('roster-cam-input').click()">
+              📷 Liste fotografieren
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="document.getElementById('roster-gal-input').click()">
+              🖼️ Aus Galerie
+            </button>
+          </div>
+          <input type="file" id="roster-cam-input" accept="image/*" capture="environment" class="hidden" onchange="handleRosterFile(event)">
+          <input type="file" id="roster-gal-input" accept="image/*" class="hidden" onchange="handleRosterFile(event)">
+        </div>
+
+        <!-- Roster Image Preview -->
+        <div id="roster-preview-area" class="hidden">
+          <div class="scan-preview-wrap">
+            <img id="roster-preview-img" class="scan-preview-img" alt="Vorschau Teilnehmerliste" onclick="this.classList.toggle('zoomed')">
+          </div>
+          <div class="muted" style="text-align:center; font-size:11.5px; margin-bottom:10px;">Tipp: Bild antippen zum Vergrößern / Verkleinern</div>
+
+          <div id="roster-status-box" class="scan-status info hidden"></div>
+
+          <div class="form-grid">
+            <button type="button" id="btn-run-roster-scan" class="btn btn-primary" onclick="runRosterAiScan()">✨ Liste auslesen</button>
+            <button type="button" class="btn btn-secondary" onclick="addEmptyRosterRow(true)">+ Manuell hinzufügen</button>
+          </div>
+        </div>
+
+        <!-- Offline Text Paste Fallback (e.g. from WhatsApp / Mail) -->
+        <details class="mt-12">
+          <summary style="cursor:pointer; font-size:12.5px; color:#a1a1aa; font-weight:600;">Offline-Alternative: Liste als Text einfügen (WhatsApp / Mail)</summary>
+          <div class="muted mt-8" style="font-size:11.5px; margin-bottom:6px;">
+            Eine Person pro Zeile, z. B.: <em>OFw Max Mustermann, 29, m</em> oder <em>Keller, Sarah, 27, w</em>
+          </div>
+          <textarea id="roster-paste-text" rows="4" placeholder="OFw Lukas Weber, 31, m&#10;HptFw Sarah Keller, 27, w&#10;HG Tom Schmidt, 24"></textarea>
+          <button type="button" class="btn btn-secondary btn-sm btn-block mt-8" onclick="parsePastedRoster()">Text-Liste einlesen (Offline)</button>
+        </details>
+      </div>
+
+      <!-- Review & Confirm Roster List -->
+      <div id="roster-review-card" class="card hidden">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Erkannte Teilnehmer bestätigen</div>
+            <div class="muted" id="roster-review-sub">Prüfen, ggf. Alter/Dienstgrad ergänzen &amp; anlegen</div>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="addEmptyRosterRow(false)">+ Zeile</button>
+        </div>
+
+        <div id="roster-review-list"></div>
+
+        <div class="mt-12" style="display:flex; gap:8px;">
+          <button type="button" id="btn-commit-roster" class="btn btn-primary btn-block" onclick="commitRosterAthletes()">✓ Teilnehmer anlegen</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SUB-PANEL B: WERTUNGSBLATT (EINZELBOGEN) ===== -->
+    <div id="scan-panel-sheet" class="hidden">
 
     <!-- Capture / Upload Controls -->
     <div class="card">
@@ -785,6 +1098,7 @@
         <button type="button" class="btn btn-primary btn-block" onclick="commitScannedAthlete()">✓ Daten übernehmen &amp; speichern</button>
       </div>
     </div>
+    </div>
   </section>
 
 </main>
@@ -961,9 +1275,9 @@
     </div>
 
     <div class="sub-box" style="margin-bottom:12px;">
-      <div style="font-weight:700; color:#86efac; margin-bottom:4px;">C) Handschriftliche Bögen (Scan)</div>
+      <div style="font-weight:700; color:#86efac; margin-bottom:4px;">C) Aufnahme- &amp; Scan-Modus</div>
       <div style="font-size:13px; color:#e2e8f0; line-height:1.5;">
-        Im Tab <strong>Scan</strong> kannst du ausgefüllte Papierbögen abfotografieren und automatisch auslesen oder direkt vom Foto abtippen.
+        Im Tab <strong>Scan</strong> kannst du unter <strong>1. Aufnahme (Liste)</strong> eine komplette schriftliche Teilnehmerliste abfotografieren (oder als Text einfügen), kurz bestätigen und alle Athleten mit einem Tipp anlegen. Unter <strong>2. Wertungsblatt</strong> liest du ausgefüllte Einzelbögen aus.
       </div>
     </div>
 
@@ -1591,7 +1905,7 @@ function renderAthleteDetail() {
           <div class="emom-hdr">Rnd</div>
           <div class="emom-hdr">Bike (Cal)</div>
           <div class="emom-hdr">Row (Cal)</div>
-          <div class="emom-hdr">Run (Cal)</div>
+          <div class="emom-hdr">SkiErg (Cal)</div>
           ${emomRowsHtml}
         </div>
       </details>
@@ -1908,7 +2222,7 @@ function renderReferenceTable() {
     strength: "Back Squat (3RM) + Strict Press (3RM) + Deadlift (3RM).",
     speed: "Flache Strecke oder Bahn. Real gelaufene Zielzeit direkt ablesen.",
     power: `3× Slam Ball Cleans (${tableSex==='m'?'20':'15'} kg) | 6× Push-Ups | 9× Air Squats (18 Reps/Runde).`,
-    endurance: "40 Min EMOM (10 Runden): Bike / Row / Run / Pause. Schlechteste Minute × 30."
+    endurance: "40 Min EMOM (10 Runden): Bike / Row / SkiErg / Pause. Schlechteste Minute × 30."
   };
   document.getElementById("table-title").textContent = titles[tableDisc];
   document.getElementById("table-desc").textContent = descs[tableDisc];
@@ -2058,22 +2372,31 @@ function loadDemoData() {
 
 function exportCSV() {
   if (state.athletes.length === 0) return showToast("Keine Daten vorhanden");
-  const header = ["Nr","Dienstgrad","Vorname","Nachname","Geschlecht","Alter","Klasse","Strength (kg)","Strength Lvl","Speed","Speed Lvl","Power (Reps)","Power Lvl","Endurance (Pkt)","Endurance Lvl","Gesamtscore"];
+  const header = [
+    "Nr","Dienstgrad","Vorname","Nachname","Geschlecht","Alter","Klasse",
+    "Press_3RM_kg","Squat_3RM_kg","Deadlift_3RM_kg","Strength_kg","Strength_Lvl",
+    "Speed_Min","Speed_Sek","Speed_Zeit","Speed_Lvl",
+    "Power_Reps","Power_Lvl",
+    "Endurance_MinCal","Endurance_Pkt","Endurance_Lvl",
+    "Gesamtscore"
+  ];
   const lines = [header.join(";")];
   state.athletes.forEach(a => {
     const s = computeAthleteScores(a);
+    const d = a.data || createEmptyTestData();
     lines.push([
-      fmtNum(a.num), a.rank || "", a.firstName, a.lastName,
-      a.sex.toUpperCase(), a.age, getAgeClass(a.age),
-      s.strengthTotal, s.strengthLvl,
-      s.speedSec ? secToMmss(s.speedSec) : "", s.speedLvl,
-      s.powerReps, s.powerLvl,
-      s.endurancePts, s.enduranceLvl,
+      a.num, a.rank || "", a.firstName, a.lastName,
+      a.sex.toLowerCase(), a.age, getAgeClass(a.age),
+      s.pressMax || "", s.squatMax || "", s.deadMax || "", s.strengthTotal || "", s.strengthLvl,
+      d.speed.min || "", d.speed.sec || "", s.speedSec ? secToMmss(s.speedSec) : "", s.speedLvl,
+      s.powerReps || "", s.powerLvl,
+      s.worstMin || "", s.endurancePts || "", s.enduranceLvl,
       s.totalScore
     ].join(";"));
   });
-  downloadFile("\uFEFF" + lines.join("\n"), "EAT_Auswertung.csv", "text/csv;charset=utf-8;");
-  showToast("CSV exportiert");
+  const dateTag = new Date().toISOString().slice(0, 10);
+  downloadFile("\uFEFF" + lines.join("\n"), `EAT_Excel_Export_${dateTag}.csv`, "text/csv;charset=utf-8;");
+  showToast("Excel-CSV exportiert");
 }
 
 function exportJSON() {
@@ -2901,6 +3224,50 @@ const ANIM_SVGS = {
           <animate attributeName="x1" values="100;54;100" dur="1.8s" repeatCount="indefinite"/>
         </line>
       </g>
+    </svg>`,
+
+  skierg: `
+    <svg viewBox="0 0 140 140">
+      <line x1="16" y1="126" x2="124" y2="126" stroke="#cbd5e1" stroke-width="2"/>
+      <!-- SkiErg Tower & Flywheel -->
+      <line x1="104" y1="16" x2="104" y2="126" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="104" cy="108" r="14" fill="none" stroke="#111827" stroke-width="4"/>
+      <!-- Ropes -->
+      <line x1="100" y1="22" x2="72" y2="26" stroke="#dc2626" stroke-width="2.5">
+        <animate attributeName="x2" values="72;48;72" dur="1.5s" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="26;86;26" dur="1.5s" repeatCount="indefinite"/>
+      </line>
+      <!-- Lower leg -->
+      <line x1="60" y1="126" x2="64" y2="96" stroke="#111827" stroke-width="6" stroke-linecap="round">
+        <animate attributeName="x2" values="64;72;64" dur="1.5s" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="96;102;96" dur="1.5s" repeatCount="indefinite"/>
+      </line>
+      <!-- Thigh -->
+      <line x1="64" y1="96" x2="58" y2="70" stroke="#111827" stroke-width="6" stroke-linecap="round">
+        <animate attributeName="x1" values="64;72;64" dur="1.5s" repeatCount="indefinite"/>
+        <animate attributeName="y1" values="96;102;96" dur="1.5s" repeatCount="indefinite"/>
+        <animate attributeName="x2" values="58;44;58" dur="1.5s" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="70;82;70" dur="1.5s" repeatCount="indefinite"/>
+      </line>
+      <!-- Torso -->
+      <line x1="58" y1="70" x2="62" y2="38" stroke="#111827" stroke-width="7" stroke-linecap="round">
+        <animate attributeName="x1" values="58;44;58" dur="1.5s" repeatCount="indefinite"/>
+        <animate attributeName="y1" values="70;82;70" dur="1.5s" repeatCount="indefinite"/>
+        <animate attributeName="x2" values="62;74;62" dur="1.5s" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="38;62;38" dur="1.5s" repeatCount="indefinite"/>
+      </line>
+      <!-- Head -->
+      <circle cx="64" cy="24" r="8.5" fill="#111827">
+        <animate attributeName="cx" values="64;82;64" dur="1.5s" repeatCount="indefinite"/>
+        <animate attributeName="cy" values="24;50;24" dur="1.5s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Arms pulling down -->
+      <line x1="62" y1="42" x2="72" y2="26" stroke="#111827" stroke-width="5" stroke-linecap="round">
+        <animate attributeName="x1" values="62;74;62" dur="1.5s" repeatCount="indefinite"/>
+        <animate attributeName="y1" values="42;64;42" dur="1.5s" repeatCount="indefinite"/>
+        <animate attributeName="x2" values="72;48;72" dur="1.5s" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="26;86;26" dur="1.5s" repeatCount="indefinite"/>
+      </line>
     </svg>`
 };
 
@@ -2921,7 +3288,7 @@ const STATION_ANIMS = {
   endurance: [
     { title: "Assault Bike", yt: "wF1N48xFcdQ", svg: ANIM_SVGS.bike },
     { title: "Row (Rudergerät)", yt: "fxfhQMbATCw", svg: ANIM_SVGS.row },
-    { title: "Run (Laufen)", yt: "1crN-ouszRU", svg: ANIM_SVGS.run }
+    { title: "Ski-Ergometer (SkiErg)", yt: "B0lIgT5PHc8", svg: ANIM_SVGS.skierg }
   ]
 };
 
@@ -3139,7 +3506,7 @@ function updateTimerUI() {
     const round = Math.min(10, Math.floor(clamped / 240) + 1);
     const minInRound = Math.floor((clamped % 240) / 60); // 0=Bike, 1=Row, 2=Run, 3=Pause
     const remMin = clamped >= total ? 0 : (60 - (clamped % 60));
-    const stNames = ["MIN 1: ASSAULT BIKE", "MIN 2: ROW (RUDERN)", "MIN 3: RUN (LAUFEN)", "MIN 4: PAUSE"];
+    const stNames = ["MIN 1: ASSAULT BIKE", "MIN 2: ROW (RUDERN)", "MIN 3: SKI-ERGOMETER", "MIN 4: PAUSE"];
     disp.textContent = secToMmss(remMin);
     if (clamped >= total) {
       phase.textContent = "✓ 40 MIN EMOM BEENDET";
@@ -3152,6 +3519,472 @@ function updateTimerUI() {
     }
     sub.textContent = `Gesamtzeit: ${secToMmss(clamped)} / 40:00`;
   }
+}
+
+
+// =========================================================
+// 14. AUFNAHME-MODUS (TEILNEHMERLISTE SCANNEN & ANLEGEN)
+// =========================================================
+let scanSubMode = "roster";
+let currentRosterBase64 = null;
+let currentRosterMime = "image/jpeg";
+let rosterDrafts = [];
+
+const BW_RANK_MAP = {
+  "soldat":"S","schütze":"S","grenadier":"S","jäger":"S","kanonier":"S","funker":"S","pionier":"S","panzerschütze":"S","flieger":"S","s":"S",
+  "gefreiter":"G","gefr":"G","g":"G",
+  "obergefreiter":"OG","ogefr":"OG","og":"OG",
+  "hauptgefreiter":"HG","hgefr":"HG","hg":"HG",
+  "stabsgefreiter":"SG","stgefr":"SG","sg":"SG",
+  "oberstabsgefreiter":"OSG","ostgefr":"OSG","osg":"OSG",
+  "korporal":"K","k":"K",
+  "stabskorporal":"SK","sk":"SK",
+  "unteroffizier":"U","uffz":"U","u":"U",
+  "fahnenjunker":"Fhj","fhj":"Fhj",
+  "stabsunteroffizier":"SU","stuffz":"SU","su":"SU",
+  "feldwebel":"Fw","fw":"Fw",
+  "fähnrich":"Fhr","fhr":"Fhr",
+  "oberfeldwebel":"OFw","ofw":"OFw",
+  "hauptfeldwebel":"HptFw","hptfw":"HptFw","hfw":"HptFw",
+  "oberfähnrich":"OFhr","ofhr":"OFhr",
+  "stabsfeldwebel":"StFw","stfw":"StFw",
+  "oberstabsfeldwebel":"OStFw","ostfw":"OStFw",
+  "leutnant":"Lt","lt":"Lt",
+  "oberleutnant":"OLt","olt":"OLt",
+  "hauptmann":"Hptm","hptm":"Hptm",
+  "stabshauptmann":"StHptm","sthptm":"StHptm",
+  "major":"Maj","maj":"Maj",
+  "oberstleutnant":"Oberstlt","oberstlt":"Oberstlt","otl":"Oberstlt",
+  "oberst":"Oberst",
+  "brigadegeneral":"BrigGen","briggen":"BrigGen",
+  "generalmajor":"GenMaj","genmaj":"GenMaj",
+  "generalleutnant":"GenLt","genlt":"GenLt",
+  "general":"Gen","gen":"Gen",
+  "matrose":"Matr","matr":"Matr",
+  "maat":"Maat",
+  "obermaat":"OMaat","omaat":"OMaat",
+  "bootsmann":"Btsm","btsm":"Btsm",
+  "oberbootsmann":"OBtsm","obtsm":"OBtsm",
+  "hauptbootsmann":"HptBtsm","hptbtsm":"HptBtsm",
+  "stabsbootsmann":"StBtsm","stbtsm":"StBtsm",
+  "oberstabsbootsmann":"OStBtsm","ostbtsm":"OStBtsm",
+  "leutnant zur see":"Lt zS","lt zs":"Lt zS",
+  "oberleutnant zur see":"OLt zS","olt zs":"OLt zS",
+  "kapitänleutnant":"KptLt","kptlt":"KptLt",
+  "stabskapitänleutnant":"StKptLt","stkptlt":"StKptLt",
+  "korvettenkapitän":"KKpt","kkpt":"KKpt",
+  "fregattenkapitän":"FKpt","fkpt":"FKpt",
+  "kapitän zur see":"Kpt zS","kpt zs":"Kpt zS",
+  "flottillenadmiral":"FAdm","fadm":"FAdm",
+  "konteradmiral":"KAdm","kadm":"KAdm",
+  "vizeadmiral":"VAdm","vadm":"VAdm",
+  "admiral":"Adm","adm":"Adm",
+  "stabsarzt":"StArzt","starzt":"StArzt",
+  "oberstabsarzt":"OStArzt","ostarzt":"OStArzt",
+  "oberfeldarzt":"OFArzt","ofarzt":"OFArzt",
+  "oberstarzt":"OArzt","oarzt":"OArzt",
+  "generalarzt":"GenArzt","genarzt":"GenArzt",
+  "generalstabsarzt":"GenStArzt","genstarzt":"GenStArzt",
+  "generaloberstabsarzt":"GenOStArzt","genostarzt":"GenOStArzt"
+};
+
+function normalizeBwRank(raw) {
+  if (!raw) return "";
+  const cleaned = String(raw).replace(/\./g, "").trim();
+  const key = cleaned.toLowerCase();
+  if (BW_RANK_MAP[key]) return BW_RANK_MAP[key];
+  // Check if exact option exists in #f-rank
+  const sel = document.getElementById("f-rank");
+  if (sel) {
+    const match = Array.from(sel.options).find(o => o.value.toLowerCase() === key);
+    if (match) return match.value;
+  }
+  return "";
+}
+
+function setScanSubMode(mode) {
+  scanSubMode = mode;
+  const rBtn = document.getElementById("scan-mode-roster");
+  const sBtn = document.getElementById("scan-mode-sheet");
+  const rPan = document.getElementById("scan-panel-roster");
+  const sPan = document.getElementById("scan-panel-sheet");
+  if (!rBtn || !sBtn) return;
+  rBtn.classList.toggle("active", mode === "roster");
+  sBtn.classList.toggle("active", mode === "sheet");
+  rPan.classList.toggle("hidden", mode !== "roster");
+  sPan.classList.toggle("hidden", mode !== "sheet");
+}
+
+function openRosterScanMode() {
+  switchView("scan");
+  setScanSubMode("roster");
+}
+
+function setRosterStatus(type, htmlMsg) {
+  const box = document.getElementById("roster-status-box");
+  if (!box) return;
+  if (!htmlMsg) { box.classList.add("hidden"); return; }
+  box.className = "scan-status " + type;
+  box.innerHTML = htmlMsg;
+  box.classList.remove("hidden");
+}
+
+function handleRosterFile(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const MAX_DIM = 1800;
+      let w = img.width, h = img.height;
+      if (w > MAX_DIM || h > MAX_DIM) {
+        if (w >= h) { h = Math.round(h * (MAX_DIM / w)); w = MAX_DIM; }
+        else { w = Math.round(w * (MAX_DIM / h)); h = MAX_DIM; }
+      }
+      const canvas = document.createElement("canvas");
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, w, h);
+      const dataUrl = canvas.toDataURL("image/jpeg", 0.88);
+      currentRosterBase64 = dataUrl.split(",")[1];
+      currentRosterMime = "image/jpeg";
+
+      const prevImg = document.getElementById("roster-preview-img");
+      prevImg.src = dataUrl;
+      prevImg.classList.remove("zoomed");
+      document.getElementById("roster-preview-area").classList.remove("hidden");
+      setRosterStatus(null, "");
+
+      const key = (localStorage.getItem(API_KEY_STORAGE) || "").trim();
+      if (key.length > 10 && navigator.onLine) {
+        runRosterAiScan();
+      } else if (!key) {
+        setRosterStatus("info", "Kein Gemini API-Key hinterlegt. Hinterlege oben deinen kostenlosen Key für automatisches Auslesen oder nutze „+ Manuell hinzufügen“ / Text-Import.");
+      } else {
+        setRosterStatus("info", "Offline erkannt. Nutze den Text-Import oder scanne das Foto später mit Internetverbindung.");
+      }
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+  e.target.value = "";
+}
+
+async function runRosterAiScan() {
+  const apiKey = (localStorage.getItem(API_KEY_STORAGE) || "").trim();
+  if (!apiKey) {
+    document.getElementById("scan-api-details").open = true;
+    setRosterStatus("err", "Bitte zuerst oben deinen kostenlosen Gemini API-Key eingeben und speichern.");
+    return;
+  }
+  if (!currentRosterBase64) {
+    setRosterStatus("err", "Bitte zuerst ein Foto der Teilnehmerliste aufnehmen.");
+    return;
+  }
+  if (!navigator.onLine) {
+    setRosterStatus("err", "Keine Internetverbindung für den KI-Scan. Nutze den Text-Import oder scanne später im WLAN.");
+    return;
+  }
+
+  const btn = document.getElementById("btn-run-roster-scan");
+  btn.disabled = true;
+  setRosterStatus("info", '<span class="spinner"></span>Teilnehmerliste wird Zeile für Zeile ausgelesen...');
+
+  const promptText = `Du liest eine gedruckte oder handschriftliche Teilnehmer- / Meldeliste für den "Eller Athletik Test (EAT)" aus.
+Extrahiere ALLE erkennbaren Personen als JSON-Objekt mit dem Schlüssel "participants" (Array).
+Für jede Person gib exakt diese Felder zurück:
+{
+  "participants": [
+    {
+      "rank": string oder null (Bundeswehr-Dienstgrad-Kürzel z.B. "OFw", "HG", "HptFw", "StFw", "Lt", "Hptm", "SU", "OG", "OSG", oder null falls nicht angegeben),
+      "firstName": string (Vorname, leerer String falls nicht lesbar),
+      "lastName": string (Nachname, leerer String falls nicht lesbar),
+      "sex": "m" oder "f" (falls auf der Liste angegeben oder eindeutig am Vornamen erkennbar, sonst "m"),
+      "age": number oder null (Alter in Jahren; falls Geburtsdatum angegeben ist, berechne das Alter bezogen auf Ende 2026; falls kein Alter/Geburtsdatum auf der Liste steht, gib null zurück)
+    }
+  ]
+}
+Ignoriere Tabellenüberschriften, leere Zeilen und Unterschriften. Gib AUSSCHLIESSLICH gültiges JSON zurück.`;
+
+  const body = {
+    contents: [{
+      parts: [
+        { text: promptText },
+        { inline_data: { mime_type: currentRosterMime, data: currentRosterBase64 } }
+      ]
+    }],
+    generationConfig: {
+      temperature: 0.1,
+      responseMimeType: "application/json"
+    }
+  };
+
+  const models = ["gemini-2.5-flash", "gemini-2.0-flash"];
+  let resultJson = null;
+  let lastErr = "";
+
+  for (const model of models) {
+    try {
+      const resp = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        }
+      );
+      const data = await resp.json();
+      if (!resp.ok) {
+        lastErr = (data.error && data.error.message) ? data.error.message : `HTTP ${resp.status}`;
+        continue;
+      }
+      const txt = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      const cleaned = txt.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+      resultJson = JSON.parse(cleaned);
+      break;
+    } catch (err) {
+      lastErr = err.message || "Netzwerkfehler";
+    }
+  }
+
+  btn.disabled = false;
+
+  if (!resultJson || !Array.isArray(resultJson.participants)) {
+    setRosterStatus("err", `Listen-Scan fehlgeschlagen: ${escapeHtml(lastErr || "Keine Liste erkannt")}.`);
+    return;
+  }
+
+  if (resultJson.participants.length === 0) {
+    setRosterStatus("err", "Keine Teilnehmer auf dem Bild erkannt. Bitte näher und kontrastreicher fotografieren.");
+    return;
+  }
+
+  rosterDrafts = resultJson.participants.map(p => buildRosterDraft(p));
+  renderRosterReviewList();
+  setRosterStatus("ok", `✓ ${rosterDrafts.length} Teilnehmer erkannt! Bitte unten kurz prüfen, bestätigen &amp; anlegen.`);
+  document.getElementById("roster-review-card").scrollIntoView({ behavior: "smooth" });
+}
+
+function isDuplicateAthlete(firstName, lastName) {
+  const fn = String(firstName || "").trim().toLowerCase();
+  const ln = String(lastName || "").trim().toLowerCase();
+  if (!fn || !ln) return false;
+  return state.athletes.some(a =>
+    a.firstName.trim().toLowerCase() === fn &&
+    a.lastName.trim().toLowerCase() === ln
+  );
+}
+
+function buildRosterDraft(p) {
+  const rank = normalizeBwRank(p.rank);
+  const firstName = String(p.firstName || "").trim();
+  const lastName = String(p.lastName || "").trim();
+  const sex = (String(p.sex || "").toLowerCase() === "f" || String(p.sex || "").toLowerCase() === "w") ? "f" : "m";
+  const hasAge = (p.age !== null && p.age !== undefined && !isNaN(parseInt(p.age, 10)) && parseInt(p.age, 10) >= 14);
+  const age = hasAge ? parseInt(p.age, 10) : 28;
+  const dup = isDuplicateAthlete(firstName, lastName);
+  return {
+    selected: !dup,
+    rank,
+    firstName,
+    lastName,
+    sex,
+    age,
+    ageGuessed: !hasAge,
+    isDup: dup
+  };
+}
+
+function parsePastedRoster() {
+  const raw = document.getElementById("roster-paste-text").value || "";
+  const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
+  if (lines.length === 0) return showToast("Bitte zuerst Text einfügen");
+
+  const parsed = [];
+  for (let line of lines) {
+    // Strip leading numbering like "1.", "1)", "#01", "-"
+    line = line.replace(/^[\d#]+[\.\)\-:\s]+/, "").replace(/^[\-\*•]\s*/, "").trim();
+    if (!line) continue;
+
+    // Extract age (2-digit number 15..85)
+    let age = null;
+    const ageMatch = line.match(/(?:^|[\s,;(\-])(1[5-9]|[2-7]\d|8[0-5])(?=$|[\s,;)\-]|J)/i);
+    if (ageMatch) {
+      age = parseInt(ageMatch[1], 10);
+      line = line.replace(ageMatch[0], " ").trim();
+    }
+
+    // Extract sex token (m/w/f)
+    let sex = "m";
+    const sexMatch = line.match(/(?:^|[\s,;(\-])([mwf])(?=$|[\s,;)\-])/i);
+    if (sexMatch) {
+      sex = (sexMatch[1].toLowerCase() === "m") ? "m" : "f";
+      line = line.replace(sexMatch[0], " ").trim();
+    }
+
+    // Handle "Nachname, Vorname" vs "Dienstgrad Vorname Nachname"
+    let rank = "", firstName = "", lastName = "";
+    const partsComma = line.split(/[;,]+/).map(s => s.trim()).filter(Boolean);
+    if (partsComma.length >= 2) {
+      // Check if first chunk starts with a rank
+      const words0 = partsComma[0].split(/\s+/);
+      const maybeRank = normalizeBwRank(words0[0]);
+      if (maybeRank) {
+        rank = maybeRank;
+        words0.shift();
+      }
+      lastName = words0.join(" ");
+      firstName = partsComma[1];
+    } else {
+      const tokens = line.split(/\s+/).filter(Boolean);
+      if (tokens.length > 0) {
+        const maybeRank = normalizeBwRank(tokens[0]);
+        if (maybeRank) {
+          rank = maybeRank;
+          tokens.shift();
+        }
+      }
+      if (tokens.length === 1) {
+        lastName = tokens[0];
+      } else if (tokens.length >= 2) {
+        firstName = tokens[0];
+        lastName = tokens.slice(1).join(" ");
+      }
+    }
+
+    if (firstName || lastName) {
+      parsed.push(buildRosterDraft({ rank, firstName, lastName, sex, age }));
+    }
+  }
+
+  if (parsed.length === 0) return showToast("Keine Namen erkannt");
+  rosterDrafts = parsed;
+  renderRosterReviewList();
+  document.getElementById("roster-review-card").scrollIntoView({ behavior: "smooth" });
+  showToast(`${parsed.length} Zeilen eingelesen`);
+}
+
+function addEmptyRosterRow(scroll) {
+  rosterDrafts.push({
+    selected: true, rank: "", firstName: "", lastName: "", sex: "m", age: 28, ageGuessed: true, isDup: false
+  });
+  renderRosterReviewList();
+  if (scroll) document.getElementById("roster-review-card").scrollIntoView({ behavior: "smooth" });
+}
+
+function removeRosterDraft(idx) {
+  rosterDrafts.splice(idx, 1);
+  renderRosterReviewList();
+}
+
+function updateRosterDraft(idx, field, val) {
+  const item = rosterDrafts[idx];
+  if (!item) return;
+  if (field === "selected") item.selected = !!val;
+  else if (field === "age") {
+    item.age = parseInt(val, 10) || 28;
+    item.ageGuessed = false;
+  } else {
+    item[field] = val;
+  }
+  if (field === "firstName" || field === "lastName") {
+    item.isDup = isDuplicateAthlete(item.firstName, item.lastName);
+  }
+  updateRosterCommitButton();
+}
+
+function updateRosterCommitButton() {
+  const count = rosterDrafts.filter(d => d.selected && (d.firstName.trim() || d.lastName.trim())).length;
+  const btn = document.getElementById("btn-commit-roster");
+  if (btn) btn.textContent = `✓ ${count} Teilnehmer bestätigen & anlegen`;
+  const sub = document.getElementById("roster-review-sub");
+  if (sub) {
+    const hasGuessed = rosterDrafts.some(d => d.selected && d.ageGuessed);
+    sub.textContent = hasGuessed
+      ? "Gelb markiertes Alter war nicht auf der Liste (Standard 28) – bitte ggf. anpassen"
+      : `${count} von ${rosterDrafts.length} zum Anlegen ausgewählt`;
+  }
+}
+
+function renderRosterReviewList() {
+  const card = document.getElementById("roster-review-card");
+  const listEl = document.getElementById("roster-review-list");
+  if (rosterDrafts.length === 0) {
+    card.classList.add("hidden");
+    return;
+  }
+  card.classList.remove("hidden");
+
+  // Clone BW rank options from #f-rank
+  const baseRankHtml = document.getElementById("f-rank").innerHTML;
+
+  listEl.innerHTML = rosterDrafts.map((d, idx) => `
+    <div class="roster-item ${d.selected ? '' : 'unchecked'} ${d.isDup ? 'dup' : ''}">
+      <div class="roster-top">
+        <input type="checkbox" ${d.selected ? 'checked' : ''} onchange="updateRosterDraft(${idx}, 'selected', this.checked); renderRosterReviewList();">
+        <select id="rd-rank-${idx}" style="flex:1;" onchange="updateRosterDraft(${idx}, 'rank', this.value)">
+          ${baseRankHtml}
+        </select>
+        ${d.isDup ? '<span class="badge lvl-3" style="font-size:10.5px;">Schon angelegt</span>' : ''}
+        <button type="button" class="btn btn-danger btn-sm" style="padding:4px 8px;" onclick="removeRosterDraft(${idx})">✕</button>
+      </div>
+      <div class="roster-grid-2">
+        <input type="text" placeholder="Vorname *" value="${escapeHtml(d.firstName)}" oninput="updateRosterDraft(${idx}, 'firstName', this.value)">
+        <input type="text" placeholder="Nachname *" value="${escapeHtml(d.lastName)}" oninput="updateRosterDraft(${idx}, 'lastName', this.value)">
+      </div>
+      <div class="roster-grid-3">
+        <select onchange="updateRosterDraft(${idx}, 'sex', this.value)">
+          <option value="m" ${d.sex==='m'?'selected':''}>Männlich</option>
+          <option value="f" ${d.sex==='f'?'selected':''}>Weiblich</option>
+        </select>
+        <input type="number" inputmode="numeric" min="14" max="99" class="${d.ageGuessed?'age-guessed':''}" value="${d.age}" placeholder="Alter" oninput="updateRosterDraft(${idx}, 'age', this.value); this.classList.remove('age-guessed');">
+        <input type="text" value="${getAgeClass(d.age)}" readonly style="text-align:center; color:#fca5a5; font-weight:700;">
+      </div>
+    </div>
+  `).join("");
+
+  // Set selected rank values cleanly
+  rosterDrafts.forEach((d, idx) => {
+    const sel = document.getElementById(`rd-rank-${idx}`);
+    if (sel) sel.value = d.rank || "";
+  });
+
+  updateRosterCommitButton();
+}
+
+function commitRosterAthletes() {
+  const toAdd = rosterDrafts.filter(d => d.selected && (d.firstName.trim() || d.lastName.trim()));
+  if (toAdd.length === 0) {
+    alert("Keine gültigen Teilnehmer zum Anlegen ausgewählt.");
+    return;
+  }
+
+  toAdd.forEach((d, idx) => {
+    state.athletes.push({
+      id: "ath_" + Date.now() + "_" + idx + "_" + Math.floor(Math.random() * 1000),
+      num: state.nextNum++,
+      rank: d.rank || "",
+      firstName: d.firstName.trim() || "–",
+      lastName: d.lastName.trim() || "–",
+      sex: d.sex === "f" ? "f" : "m",
+      age: parseInt(d.age, 10) || 28,
+      data: createEmptyTestData()
+    });
+  });
+
+  saveState();
+  showToast(`${toAdd.length} Teilnehmer angelegt!`);
+
+  // Reset roster state
+  rosterDrafts = [];
+  currentRosterBase64 = null;
+  document.getElementById("roster-review-card").classList.add("hidden");
+  document.getElementById("roster-preview-area").classList.add("hidden");
+  document.getElementById("roster-paste-text").value = "";
+
+  switchView("athletes");
 }
 
 // Init
