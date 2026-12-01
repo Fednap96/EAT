@@ -649,18 +649,132 @@
   }
   textarea:focus { border-color: #dc2626; }
 
+
+  /* =========================================================
+     V10: HEADER 3-ZEILEN-DESIGN & GELBER FERNMELDE-BLITZ
+     ========================================================= */
+  .fm-bg-bolt {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .fm-bg-bolt svg {
+    width: min(82vw, 390px);
+    height: auto;
+    opacity: 0.11;
+    filter: drop-shadow(0 0 24px rgba(250, 204, 21, 0.35));
+    transform: rotate(-4deg);
+  }
+  .main {
+    position: relative;
+    z-index: 1;
+  }
+  /* Make cards slightly translucent so the yellow bolt subtly glows behind */
+  .card, .athlete-item {
+    background: linear-gradient(180deg, rgba(32, 32, 36, 0.92) 0%, rgba(20, 20, 23, 0.94) 100%);
+  }
+
+  /* Enhanced Tactical DOOM Header */
+  .topbar {
+    padding: 9px 14px;
+    background:
+      linear-gradient(90deg, rgba(250, 204, 21, 0.10) 0%, rgba(185, 28, 28, 0.16) 42%, rgba(17, 17, 19, 0.98) 100%),
+      linear-gradient(180deg, #27272a 0%, #111113 100%);
+    border-top: 2px solid #52525b;
+    border-bottom: 3px solid #dc2626;
+    box-shadow: 0 3px 0 #000, 0 6px 18px rgba(0, 0, 0, 0.85);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .brand-badge {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px 5px 8px;
+    font-size: 22px;
+    line-height: 1;
+    letter-spacing: 1.5px;
+    background: linear-gradient(180deg, #dc2626 0%, #7f1d1d 100%);
+    border: 2px solid;
+    border-color: #facc15 #450a0a #450a0a #facc15;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.2), 0 3px 0 #000;
+  }
+  .brand-bolt {
+    width: 13px;
+    height: 20px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 4px rgba(250, 204, 21, 0.65));
+  }
+
+  /* 3-Line Stacked Typography (ELLER / ATHLETIK / TEST) */
+  .brand-stack {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 0.92;
+    padding-left: 9px;
+    border-left: 2px solid #facc15;
+    font-family: "Big Noodle Titling", "Impact", "Arial Narrow", "Roboto Condensed", sans-serif;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 0 #000;
+  }
+  .brand-stack .bs-1 {
+    font-size: 13px;
+    letter-spacing: 3.2px;
+    color: #facc15;
+    font-weight: 700;
+  }
+  .brand-stack .bs-2 {
+    font-size: 20px;
+    letter-spacing: 1.4px;
+    color: #ffffff;
+    font-weight: 800;
+    margin: 1px 0;
+  }
+  .brand-stack .bs-3 {
+    font-size: 12px;
+    letter-spacing: 4.2px;
+    color: #ef4444;
+    font-weight: 700;
+  }
+
 </style>
 </head>
 <body>
 
+<!-- Hintergrund: Gelber Fernmelde-Blitz -->
+<div class="fm-bg-bolt" aria-hidden="true">
+  <svg viewBox="0 0 220 340" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="145,10 55,155 112,155 62,285 45,274 52,330 102,302 84,292 165,130 108,130 175,10"
+             fill="#facc15" stroke="#eab308" stroke-width="3" stroke-linejoin="miter"/>
+  </svg>
+</div>
+
 <header class="topbar">
   <div class="brand">
-    <div class="brand-badge">EAT</div>
-    <span class="brand-title">Eller Athletik Test</span>
+    <div class="brand-badge">
+      <svg class="brand-bolt" viewBox="0 0 24 36" aria-hidden="true">
+        <polygon points="16,1 4,17 11,17 5,31 2,29 4,35 11,32 8,30 20,13 13,13 20,1" fill="#facc15"/>
+      </svg>
+      <span>EAT</span>
+    </div>
+    <div class="brand-stack">
+      <span class="bs-1">ELLER</span>
+      <span class="bs-2">ATHLETIK</span>
+      <span class="bs-3">TEST</span>
+    </div>
   </div>
   <div class="topbar-actions">
-    <button class="btn btn-secondary btn-sm" onclick="openTimerModal(currentView==='event'?currentEventTab:'power')" aria-label="Timer" style="padding:6px 10px;">⏱</button>
-    <button class="btn btn-secondary btn-sm" onclick="openInfoModal()" aria-label="Anleitung" style="padding:6px 10px;">?</button>
+    <button class="btn btn-secondary btn-sm" onclick="openTimerModal(currentView==='event'?currentEventTab:'power')" aria-label="Timer" style="padding:7px 11px;">⏱</button>
+    <button class="btn btn-secondary btn-sm" onclick="openInfoModal()" aria-label="Anleitung" style="padding:7px 11px;">?</button>
   </div>
 </header>
 
