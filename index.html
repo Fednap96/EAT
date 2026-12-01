@@ -656,15 +656,11 @@
 <header class="topbar">
   <div class="brand">
     <div class="brand-badge">EAT</div>
-    <div>
-      <span class="brand-title">Eller Athletik Test</span>
-      <span class="brand-sub">EAT · Leistungs- &amp; Auswertungs-App</span>
-    </div>
+    <span class="brand-title">Eller Athletik Test</span>
   </div>
   <div class="topbar-actions">
-    <button class="btn btn-secondary btn-sm" onclick="openTimerModal(currentView==='event'?currentEventTab:'power')" aria-label="Timer" style="padding:6px 9px;">⏱</button>
-    <button class="btn btn-secondary btn-sm" onclick="openInfoModal()" aria-label="Anleitung" style="padding:6px 9px; font-weight:800;">?</button>
-    <button class="btn btn-primary btn-sm" onclick="openAddModal()">+ Athlet</button>
+    <button class="btn btn-secondary btn-sm" onclick="openTimerModal(currentView==='event'?currentEventTab:'power')" aria-label="Timer" style="padding:6px 10px;">⏱</button>
+    <button class="btn btn-secondary btn-sm" onclick="openInfoModal()" aria-label="Anleitung" style="padding:6px 10px;">?</button>
   </div>
 </header>
 
@@ -674,23 +670,20 @@
   <!-- ================= VIEW 1: ATHLETEN (EINZEL-MODUS) ================= -->
   <section id="view-athletes">
     <div id="athletes-list-container">
-      <div class="row-between" style="margin-bottom:10px;">
-        <div>
-          <div style="font-weight:700; font-size:16px;">Einzel-Modus</div>
-          <div class="muted">Athlet antippen für komplette Testmaske</div>
-        </div>
-        <span id="athlete-count-badge" class="badge badge-num">0 Athleten</span>
+      <div class="station-tools">
+        <button type="button" class="btn btn-primary btn-sm" onclick="openAddModal()">+ Athlet</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="openRosterScanMode()">📷 Liste scannen</button>
       </div>
-      <div style="margin-bottom:10px;">
-        <button type="button" class="btn btn-secondary btn-sm btn-block" onclick="openRosterScanMode()">📷 Teilnehmerliste scannen (Aufnahme-Modus)</button>
+      <div class="row-between" style="margin-bottom:8px;">
+        <span class="muted" style="font-weight:700;">ATHLETEN</span>
+        <span id="athlete-count-badge" class="badge badge-num">0</span>
       </div>
       <div id="athlete-list"></div>
       <div id="empty-athletes" class="card empty-state hidden">
-        <div style="font-size:15px; font-weight:700; color:#fff; margin-bottom:6px;">Noch keine Athleten angelegt</div>
-        <div class="muted" style="margin-bottom:14px;">Lege deinen ersten Athleten an oder lade Beispieldaten zum Testen.</div>
+        <div style="font-size:15px; font-weight:700; color:#fff; margin-bottom:10px;">Keine Athleten</div>
         <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-          <button class="btn btn-primary" onclick="openAddModal()">+ Ersten Athleten anlegen</button>
-          <button class="btn btn-secondary" onclick="loadDemoData()">Demo-Daten laden</button>
+          <button class="btn btn-primary btn-sm" onclick="openAddModal()">+ Athlet</button>
+          <button class="btn btn-secondary btn-sm" onclick="loadDemoData()">Demo laden</button>
         </div>
       </div>
     </div>
@@ -701,61 +694,45 @@
 
   <!-- ================= VIEW 2: EVENT-MODUS ================= -->
   <section id="view-event" class="hidden">
-    <div style="margin-bottom:10px;">
-      <div style="font-weight:700; font-size:16px;">Event-Modus (Stationsweise)</div>
-      <div class="muted">Disziplin wählen und alle Athleten nacheinander bewerten</div>
-    </div>
     <div class="seg-bar">
       <button class="seg-btn active" id="ev-btn-strength" onclick="setEventTab('strength')">Strength</button>
       <button class="seg-btn" id="ev-btn-speed" onclick="setEventTab('speed')">Speed</button>
       <button class="seg-btn" id="ev-btn-power" onclick="setEventTab('power')">Power</button>
       <button class="seg-btn" id="ev-btn-endurance" onclick="setEventTab('endurance')">Endurance</button>
     </div>
-    <div id="event-station-info" class="card" style="padding:10px 12px; font-size:12.5px; color:var(--text-muted);"></div>
     <div class="station-tools">
-      <button type="button" class="btn btn-secondary btn-sm" onclick="openAnimModal(currentEventTab)">▶ Ausführung (Video)</button>
-      <button type="button" class="btn btn-primary btn-sm" onclick="openTimerModal(currentEventTab)">⏱ Stations-Timer</button>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="openAnimModal(currentEventTab)">▶ Video</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="openTimerModal(currentEventTab)">⏱ Timer</button>
     </div>
+    <div id="event-station-info" class="hidden"></div>
     <div id="event-list"></div>
   </section>
 
   <!-- ================= VIEW 3: AUSWERTUNG ================= -->
   <section id="view-results" class="hidden">
     <div class="row-between" style="margin-bottom:10px;">
-      <div>
-        <div style="font-weight:700; font-size:16px;">Auswertung &amp; Rangliste</div>
-        <div class="muted">Gesamtscore = Summe aller 4 Level (max. 24)</div>
-      </div>
-      <select id="sort-select" style="width:auto; padding:6px 10px; font-size:12.5px;" onchange="renderResults()">
-        <option value="score">Nach Score</option>
-        <option value="num">Nach Nr.</option>
-        <option value="name">Nach Name</option>
+      <span class="card-title" style="font-size:18px;">Rangliste</span>
+      <select id="sort-select" style="width:auto; padding:6px 10px; font-size:13px;" onchange="renderResults()">
+        <option value="score">Score</option>
+        <option value="num">Nr.</option>
+        <option value="name">Name</option>
       </select>
     </div>
     <div id="results-list"></div>
 
     <div class="card mt-12 no-print">
-      <div class="row-between" style="margin-bottom:10px;">
-        <div class="card-title">Datenaustausch &amp; Export</div>
-        <button class="btn btn-secondary btn-sm" onclick="openInfoModal()" style="padding:4px 8px; font-size:11.5px;">? Ablauf</button>
-      </div>
+      <div class="card-title" style="margin-bottom:10px;">Export &amp; Merge</div>
       <div style="display:flex; flex-direction:column; gap:8px;">
-        <button class="btn btn-primary btn-block" onclick="shareOrExportJSON()">
-          1. Startliste / Ergebnisse teilen (.json)
-        </button>
-        <button class="btn btn-secondary btn-block" style="border-color:#2563eb; color:#bfdbfe;" onclick="document.getElementById('merge-file').click()">
-          2. Ergebnisse zusammenführen (Merge)
-        </button>
-        <button class="btn btn-secondary btn-block" onclick="exportCSV()">
-          3. Export für Excel-Master (.csv)
-        </button>
+        <button class="btn btn-primary btn-block" onclick="shareOrExportJSON()">1. Teilen (.json)</button>
+        <button class="btn btn-secondary btn-block" onclick="document.getElementById('merge-file').click()">2. Zusammenführen (Merge)</button>
+        <button class="btn btn-secondary btn-block" onclick="exportCSV()">3. Excel-Export (.csv)</button>
       </div>
 
       <details class="mt-12">
-        <summary style="cursor:pointer; font-size:12px; color:#94a3b8; font-weight:600;">Erweitert: Startliste komplett laden / Daten zurücksetzen</summary>
+        <summary style="cursor:pointer; font-size:12px; color:#a1a1aa; font-weight:600;">Erweitert</summary>
         <div class="form-grid mt-8">
-          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('import-file').click()">Liste ersetzen (Import)</button>
-          <button class="btn btn-danger btn-sm" onclick="clearAllData()">Alle Daten löschen</button>
+          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('import-file').click()">Liste ersetzen</button>
+          <button class="btn btn-danger btn-sm" onclick="clearAllData()">Alles löschen</button>
         </div>
       </details>
 
@@ -766,10 +743,6 @@
 
   <!-- ================= VIEW 4: TABELLEN ================= -->
   <section id="view-tables" class="hidden">
-    <div style="margin-bottom:10px;">
-      <div style="font-weight:700; font-size:16px;">Wertungstabellen (Vers. 02)</div>
-      <div class="muted">Korrigierte, lückenlose Altersklassen-Tabellen (U25 – 60+)</div>
-    </div>
     <div class="seg-bar seg-2">
       <button class="seg-btn active" id="tbl-sex-m" onclick="setTableSex('m')">Männer</button>
       <button class="seg-btn" id="tbl-sex-f" onclick="setTableSex('f')">Frauen</button>
@@ -789,49 +762,23 @@
 
   <!-- ================= VIEW 5: SCAN-MODUS ================= -->
   <section id="view-scan" class="hidden">
-    <div style="margin-bottom:10px;">
-      <div style="font-weight:700; font-size:16px;">Aufnahme- &amp; Scan-Modus</div>
-      <div class="muted">Teilnehmerlisten einscannen oder einzelne Wertungsblätter auslesen</div>
-    </div>
-
-    <!-- API Key Setup (collapsible) -->
-    <div class="card" style="padding:11px 13px;">
-      <details id="scan-api-details">
-        <summary style="cursor:pointer; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:space-between;">
-          <span>KI-Handschrifterkennung (Gemini API-Key)</span>
-          <span id="api-key-status-badge" class="badge lvl-0" style="font-size:10.5px;">Nicht hinterlegt</span>
-        </summary>
-        <div class="muted mt-8" style="line-height:1.45;">
-          Für automatische Handschrifterkennung wird ein kostenloser <strong>Google AI Studio API-Key</strong> benötigt (bleibt lokal auf deinem Gerät gespeichert). Ohne Key kannst du das Foto oben anzeigen und die Werte direkt darunter abtippen.
-        </div>
-        <div style="display:flex; gap:6px; margin-top:8px;">
-          <input type="password" id="gemini-api-key" placeholder="AIzaSy..." autocomplete="off">
-          <button type="button" class="btn btn-primary btn-sm" onclick="saveApiKey()">Speichern</button>
-        </div>
-        <div class="muted mt-8" style="font-size:11.5px;">
-          Kostenlosen Key erstellen: <strong>aistudio.google.com/apikey</strong>
-        </div>
-      </details>
-    </div>
-
-    <!-- Sub-mode Switcher: Aufnahme (Liste) vs. Wertungsblatt -->
+    <!-- Sub-mode Switcher: Liste vs. Wertungsblatt -->
     <div class="seg-bar seg-2">
-      <button type="button" class="seg-btn active" id="scan-mode-roster" onclick="setScanSubMode('roster')">1. Aufnahme (Liste)</button>
-      <button type="button" class="seg-btn" id="scan-mode-sheet" onclick="setScanSubMode('sheet')">2. Wertungsblatt</button>
+      <button type="button" class="seg-btn active" id="scan-mode-roster" onclick="setScanSubMode('roster')">Teilnehmerliste</button>
+      <button type="button" class="seg-btn" id="scan-mode-sheet" onclick="setScanSubMode('sheet')">Wertungsblatt</button>
     </div>
 
     <!-- ===== SUB-PANEL A: AUFNAHME-MODUS (TEILNEHMERLISTE) ===== -->
     <div id="scan-panel-roster">
       <div class="card">
         <div class="scan-drop">
-          <div style="font-weight:700; font-size:14.5px; margin-bottom:4px;">Teilnehmerliste scannen</div>
-          <div class="muted" style="margin-bottom:12px;">Gedruckte oder handschriftliche Meldeliste fotografieren – alle Namen werden erkannt</div>
+          <div class="card-title" style="margin-bottom:10px;">Teilnehmerliste scannen</div>
           <div class="form-grid">
             <button type="button" class="btn btn-primary" onclick="document.getElementById('roster-cam-input').click()">
-              📷 Liste fotografieren
+              📷 Kamera
             </button>
             <button type="button" class="btn btn-secondary" onclick="document.getElementById('roster-gal-input').click()">
-              🖼️ Aus Galerie
+              🖼️ Galerie
             </button>
           </div>
           <input type="file" id="roster-cam-input" accept="image/*" capture="environment" class="hidden" onchange="handleRosterFile(event)">
@@ -848,14 +795,14 @@
           <div id="roster-status-box" class="scan-status info hidden"></div>
 
           <div class="form-grid">
-            <button type="button" id="btn-run-roster-scan" class="btn btn-primary" onclick="runRosterAiScan()">✨ Liste auslesen</button>
+            <button type="button" id="btn-run-roster-scan" class="btn btn-primary" onclick="runRosterAiScan()">✨ Auslesen</button>
             <button type="button" class="btn btn-secondary" onclick="addEmptyRosterRow(true)">+ Manuell hinzufügen</button>
           </div>
         </div>
 
         <!-- Offline Text Paste Fallback (e.g. from WhatsApp / Mail) -->
         <details class="mt-12">
-          <summary style="cursor:pointer; font-size:12.5px; color:#a1a1aa; font-weight:600;">Offline-Alternative: Liste als Text einfügen (WhatsApp / Mail)</summary>
+          <summary style="cursor:pointer; font-size:12.5px; color:#a1a1aa; font-weight:600;">Text einfügen (Offline)</summary>
           <div class="muted mt-8" style="font-size:11.5px; margin-bottom:6px;">
             Eine Person pro Zeile, z. B.: <em>OFw Max Mustermann, 29, m</em> oder <em>Keller, Sarah, 27, w</em>
           </div>
@@ -888,14 +835,13 @@
     <!-- Capture / Upload Controls -->
     <div class="card">
       <div class="scan-drop">
-        <div style="font-weight:700; font-size:14.5px; margin-bottom:4px;">Wertungsblatt aufnehmen</div>
-        <div class="muted" style="margin-bottom:12px;">Blatt möglichst flach, gerade und gut beleuchtet fotografieren</div>
+        <div class="card-title" style="margin-bottom:10px;">Wertungsblatt scannen</div>
         <div class="form-grid">
           <button type="button" class="btn btn-primary" onclick="document.getElementById('scan-cam-input').click()">
-            📷 Kamera öffnen
+            📷 Kamera
           </button>
           <button type="button" class="btn btn-secondary" onclick="document.getElementById('scan-gal-input').click()">
-            🖼️ Aus Galerie
+            🖼️ Galerie
           </button>
         </div>
         <input type="file" id="scan-cam-input" accept="image/*" capture="environment" class="hidden" onchange="handleScanFile(event)">
@@ -912,7 +858,7 @@
         <div id="scan-status-box" class="scan-status info hidden"></div>
 
         <div class="form-grid">
-          <button type="button" id="btn-run-ai-scan" class="btn btn-primary" onclick="runAiScan()">✨ Automatisch auslesen</button>
+          <button type="button" id="btn-run-ai-scan" class="btn btn-primary" onclick="runAiScan()">✨ Auslesen</button>
           <button type="button" class="btn btn-secondary" onclick="openManualFromPhoto()">Manuell abtippen</button>
         </div>
       </div>
@@ -1095,9 +1041,23 @@
       </div>
 
       <div class="mt-12" style="display:flex; gap:8px;">
-        <button type="button" class="btn btn-primary btn-block" onclick="commitScannedAthlete()">✓ Daten übernehmen &amp; speichern</button>
+        <button type="button" class="btn btn-primary btn-block" onclick="commitScannedAthlete()">✓ Speichern</button>
       </div>
     </div>
+    </div>
+    <!-- Compact API Key Setup at bottom -->
+    <div class="card" style="padding:10px 12px;">
+      <details id="scan-api-details">
+        <summary style="cursor:pointer; font-size:12.5px; font-weight:700; display:flex; align-items:center; justify-content:space-between;">
+          <span>KI-Scan API-Key</span>
+          <span id="api-key-status-badge" class="badge lvl-0" style="font-size:10.5px;">Fehlt</span>
+        </summary>
+        <div style="display:flex; gap:6px; margin-top:8px;">
+          <input type="password" id="gemini-api-key" placeholder="AIzaSy..." autocomplete="off">
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveApiKey()">OK</button>
+        </div>
+        <div class="muted mt-8" style="font-size:11px;">Key: aistudio.google.com/apikey</div>
+      </details>
     </div>
   </section>
 
@@ -1119,7 +1079,7 @@
   </button>
   <button class="nav-btn" id="nav-results" onclick="switchView('results')">
     <svg viewBox="0 0 24 24"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
-    <span>Auswertung</span>
+    <span>Score</span>
   </button>
   <button class="nav-btn" id="nav-tables" onclick="switchView('tables')">
     <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
@@ -1790,11 +1750,12 @@ function renderAthleteDetail() {
     <!-- 1. STRENGTH -->
     <div class="card">
       <div class="card-header">
-        <div>
-          <div class="card-title">1. STRENGTH (3RM in kg) <button type="button" class="btn btn-secondary btn-sm no-print" style="padding:2px 7px; font-size:11px; margin-left:4px;" onclick="openAnimModal('strength')">▶</button><button type="button" class="btn btn-secondary btn-sm no-print" style="padding:2px 7px; font-size:11px; margin-left:4px;" onclick="openTimerModal('strength')">⏱</button></div>
-          <div class="muted">Höchster gültiger Versuch je Übung wird addiert</div>
+        <div class="card-title">1. STRENGTH (3RM)</div>
+        <div style="display:flex; align-items:center; gap:5px;">
+          <button type="button" class="btn btn-secondary btn-sm no-print" style="padding:3px 7px;" onclick="openAnimModal('strength')">▶</button>
+          <button type="button" class="btn btn-secondary btn-sm no-print" style="padding:3px 7px;" onclick="openTimerModal('strength')">⏱</button>
+          <span id="det-str-badge" class="badge badge-lvl lvl-${s.strengthLvl}">L${s.strengthLvl}</span>
         </div>
-        <span id="det-str-badge" class="badge badge-lvl lvl-${s.strengthLvl}">Level ${s.strengthLvl}</span>
       </div>
 
       <div class="sub-box">
@@ -1842,11 +1803,12 @@ function renderAthleteDetail() {
     <!-- 2. SPEED -->
     <div class="card">
       <div class="card-header">
-        <div>
-          <div class="card-title">2. SPEED (5.000 m Lauf) <button type="button" class="btn btn-secondary btn-sm no-print" style="padding:2px 7px; font-size:11px; margin-left:4px;" onclick="openAnimModal('speed')">▶</button><button type="button" class="btn btn-secondary btn-sm no-print" style="padding:2px 7px; font-size:11px; margin-left:4px;" onclick="openTimerModal('speed')">⏱</button></div>
-          <div class="muted">Gesamtzeit in Minuten &amp; Sekunden</div>
+        <div class="card-title">2. SPEED (5.000 m)</div>
+        <div style="display:flex; align-items:center; gap:5px;">
+          <button type="button" class="btn btn-secondary btn-sm no-print" style="padding:3px 7px;" onclick="openAnimModal('speed')">▶</button>
+          <button type="button" class="btn btn-secondary btn-sm no-print" style="padding:3px 7px;" onclick="openTimerModal('speed')">⏱</button>
+          <span id="det-spd-badge" class="badge badge-lvl lvl-${s.speedLvl}">L${s.speedLvl}</span>
         </div>
-        <span id="det-spd-badge" class="badge badge-lvl lvl-${s.speedLvl}">Level ${s.speedLvl}</span>
       </div>
       <div class="form-grid">
         <div class="form-group">
@@ -1863,11 +1825,12 @@ function renderAthleteDetail() {
     <!-- 3. POWER -->
     <div class="card">
       <div class="card-header">
-        <div>
-          <div class="card-title">3. POWER (AMRAP 3 Min) <button type="button" class="btn btn-secondary btn-sm no-print" style="padding:2px 7px; font-size:11px; margin-left:4px;" onclick="openAnimModal('power')">▶</button><button type="button" class="btn btn-secondary btn-sm no-print" style="padding:2px 7px; font-size:11px; margin-left:4px;" onclick="openTimerModal('power')">⏱</button></div>
-          <div class="muted">3 Cleans (${a.sex==='m'?'20':'15'} kg) · 6 Push-Ups · 9 Air Squats (18/Runde)</div>
+        <div class="card-title">3. POWER (AMRAP 3)</div>
+        <div style="display:flex; align-items:center; gap:5px;">
+          <button type="button" class="btn btn-secondary btn-sm no-print" style="padding:3px 7px;" onclick="openAnimModal('power')">▶</button>
+          <button type="button" class="btn btn-secondary btn-sm no-print" style="padding:3px 7px;" onclick="openTimerModal('power')">⏱</button>
+          <span id="det-pwr-badge" class="badge badge-lvl lvl-${s.powerLvl}">L${s.powerLvl}</span>
         </div>
-        <span id="det-pwr-badge" class="badge badge-lvl lvl-${s.powerLvl}">Level ${s.powerLvl}</span>
       </div>
       <div class="form-group">
         <label>Absolvierte Gesamtwiederholungen (Reps)</label>
@@ -1885,11 +1848,12 @@ function renderAthleteDetail() {
     <!-- 4. ENDURANCE -->
     <div class="card">
       <div class="card-header">
-        <div>
-          <div class="card-title">4. ENDURANCE (40 Min EMOM) <button type="button" class="btn btn-secondary btn-sm no-print" style="padding:2px 7px; font-size:11px; margin-left:4px;" onclick="openAnimModal('endurance')">▶</button><button type="button" class="btn btn-secondary btn-sm no-print" style="padding:2px 7px; font-size:11px; margin-left:4px;" onclick="openTimerModal('endurance')">⏱</button></div>
-          <div class="muted">Schlechteste Minute (Cal) × 30 = Punkte</div>
+        <div class="card-title">4. ENDURANCE (EMOM 40)</div>
+        <div style="display:flex; align-items:center; gap:5px;">
+          <button type="button" class="btn btn-secondary btn-sm no-print" style="padding:3px 7px;" onclick="openAnimModal('endurance')">▶</button>
+          <button type="button" class="btn btn-secondary btn-sm no-print" style="padding:3px 7px;" onclick="openTimerModal('endurance')">⏱</button>
+          <span id="det-end-badge" class="badge badge-lvl lvl-${s.enduranceLvl}">L${s.enduranceLvl}</span>
         </div>
-        <span id="det-end-badge" class="badge badge-lvl lvl-${s.enduranceLvl}">Level ${s.enduranceLvl}</span>
       </div>
       <div class="form-group">
         <label>Schlechteste absolvierte Minute (Cal) — Direkteingabe</label>
@@ -1935,16 +1899,16 @@ function refreshDetailSummary(a) {
   el("det-str-total").textContent = `${s.strengthTotal} kg`;
 
   el("det-str-badge").className = `badge badge-lvl lvl-${s.strengthLvl}`;
-  el("det-str-badge").textContent = `Level ${s.strengthLvl}`;
+  el("det-str-badge").textContent = `L${s.strengthLvl}`;
 
   el("det-spd-badge").className = `badge badge-lvl lvl-${s.speedLvl}`;
-  el("det-spd-badge").textContent = `Level ${s.speedLvl}`;
+  el("det-spd-badge").textContent = `L${s.speedLvl}`;
 
   el("det-pwr-badge").className = `badge badge-lvl lvl-${s.powerLvl}`;
-  el("det-pwr-badge").textContent = `Level ${s.powerLvl}`;
+  el("det-pwr-badge").textContent = `L${s.powerLvl}`;
 
   el("det-end-badge").className = `badge badge-lvl lvl-${s.enduranceLvl}`;
-  el("det-end-badge").textContent = `Level ${s.enduranceLvl}`;
+  el("det-end-badge").textContent = `L${s.enduranceLvl}`;
   el("det-end-pts").textContent = `${s.endurancePts} Punkte`;
 
   el("det-radar").innerHTML = buildRadarSVG(s);
@@ -2043,7 +2007,7 @@ function renderEventView() {
 
   const listEl = document.getElementById("event-list");
   if (state.athletes.length === 0) {
-    listEl.innerHTML = `<div class="card empty-state">Noch keine Athleten vorhanden. Tippe oben rechts auf <strong>+ Athlet</strong>.</div>`;
+    listEl.innerHTML = `<div class="card empty-state">Keine Athleten angelegt. <br><button class="btn btn-primary btn-sm mt-8" onclick="openAddModal()">+ Athlet</button></div>`;
     return;
   }
 
