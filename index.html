@@ -302,6 +302,84 @@
   }
   @keyframes spin { to { transform: rotate(360deg); } }
 
+
+  /* Exercise Animation Cards */
+  .anim-card {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  .anim-title {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #f8fafc;
+    margin-bottom: 8px;
+  }
+  .anim-stage {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 150px;
+    overflow: hidden;
+  }
+  .anim-stage svg {
+    height: 134px;
+    width: auto;
+  }
+
+  /* Timer Modal UI */
+  .timer-display {
+    font-variant-numeric: tabular-nums;
+    font-size: 54px;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 2px;
+    color: #ffffff;
+    background: #0f172a;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 10px;
+    margin: 10px 0;
+  }
+  .timer-display.running { border-color: var(--accent); }
+  .timer-display.pause-phase { border-color: #16a34a; color: #86efac; }
+  .timer-phase-box {
+    text-align: center;
+    padding: 8px 12px;
+    border-radius: 9px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(220,38,38,0.4);
+    color: #fca5a5;
+    font-weight: 800;
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+  .timer-phase-box.rest {
+    background: rgba(22, 163, 74, 0.18);
+    border-color: rgba(22, 163, 74, 0.45);
+    color: #86efac;
+  }
+  .timer-sub {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+  .station-tools {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .station-tools .btn { flex: 1; }
+
 </style>
 </head>
 <body>
@@ -315,7 +393,8 @@
     </div>
   </div>
   <div class="topbar-actions">
-    <button class="btn btn-secondary btn-sm" onclick="openInfoModal()" aria-label="Anleitung" style="padding:6px 10px; font-weight:800;">? Info</button>
+    <button class="btn btn-secondary btn-sm" onclick="openTimerModal(currentView==='event'?currentEventTab:'power')" aria-label="Timer" style="padding:6px 9px;">⏱</button>
+    <button class="btn btn-secondary btn-sm" onclick="openInfoModal()" aria-label="Anleitung" style="padding:6px 9px; font-weight:800;">?</button>
     <button class="btn btn-primary btn-sm" onclick="openAddModal()">+ Athlet</button>
   </div>
 </header>
@@ -361,6 +440,10 @@
       <button class="seg-btn" id="ev-btn-endurance" onclick="setEventTab('endurance')">Endurance</button>
     </div>
     <div id="event-station-info" class="card" style="padding:10px 12px; font-size:12.5px; color:var(--text-muted);"></div>
+    <div class="station-tools">
+      <button type="button" class="btn btn-secondary btn-sm" onclick="openAnimModal(currentEventTab)">▶ Ausführung (Animation)</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="openTimerModal(currentEventTab)">⏱ Stations-Timer</button>
+    </div>
     <div id="event-list"></div>
   </section>
 
@@ -514,8 +597,81 @@
 
       <div class="form-grid">
         <div class="form-group">
-          <label>Dienstgrad</label>
-          <input type="text" id="sc-rank" placeholder="z.B. OFw">
+          <label>Dienstgrad (BW)</label>
+          <select id="sc-rank">
+            <option value="">– Kein Dienstgrad / Zivil –</option>
+            <optgroup label="Mannschaften (Heer / Luftwaffe)">
+              <option value="S">Soldat (S)</option>
+              <option value="G">Gefreiter (G)</option>
+              <option value="OG">Obergefreiter (OG)</option>
+              <option value="HG">Hauptgefreiter (HG)</option>
+              <option value="SG">Stabsgefreiter (SG)</option>
+              <option value="OSG">Oberstabsgefreiter (OSG)</option>
+              <option value="K">Korporal (K)</option>
+              <option value="SK">Stabskorporal (SK)</option>
+            </optgroup>
+            <optgroup label="Unteroffiziere ohne Portepee">
+              <option value="U">Unteroffizier (U)</option>
+              <option value="Fhj">Fahnenjunker (Fhj)</option>
+              <option value="SU">Stabsunteroffizier (SU)</option>
+            </optgroup>
+            <optgroup label="Unteroffiziere mit Portepee">
+              <option value="Fw">Feldwebel (Fw)</option>
+              <option value="Fhr">Fähnrich (Fhr)</option>
+              <option value="OFw">Oberfeldwebel (OFw)</option>
+              <option value="HptFw">Hauptfeldwebel (HptFw)</option>
+              <option value="OFhr">Oberfähnrich (OFhr)</option>
+              <option value="StFw">Stabsfeldwebel (StFw)</option>
+              <option value="OStFw">Oberstabsfeldwebel (OStFw)</option>
+            </optgroup>
+            <optgroup label="Leutnante &amp; Hauptleute">
+              <option value="Lt">Leutnant (Lt)</option>
+              <option value="OLt">Oberleutnant (OLt)</option>
+              <option value="Hptm">Hauptmann (Hptm)</option>
+              <option value="StHptm">Stabshauptmann (StHptm)</option>
+            </optgroup>
+            <optgroup label="Stabsoffiziere">
+              <option value="Maj">Major (Maj)</option>
+              <option value="Oberstlt">Oberstleutnant (Oberstlt)</option>
+              <option value="Oberst">Oberst (Oberst)</option>
+            </optgroup>
+            <optgroup label="Generale">
+              <option value="BrigGen">Brigadegeneral (BrigGen)</option>
+              <option value="GenMaj">Generalmajor (GenMaj)</option>
+              <option value="GenLt">Generalleutnant (GenLt)</option>
+              <option value="Gen">General (Gen)</option>
+            </optgroup>
+            <optgroup label="Marine">
+              <option value="Matr">Matrose (Matr)</option>
+              <option value="Maat">Maat (Maat)</option>
+              <option value="OMaat">Obermaat (OMaat)</option>
+              <option value="Btsm">Bootsmann (Btsm)</option>
+              <option value="OBtsm">Oberbootsmann (OBtsm)</option>
+              <option value="HptBtsm">Hauptbootsmann (HptBtsm)</option>
+              <option value="StBtsm">Stabsbootsmann (StBtsm)</option>
+              <option value="OStBtsm">Oberstabsbootsmann (OStBtsm)</option>
+              <option value="Lt zS">Leutnant zur See (Lt zS)</option>
+              <option value="OLt zS">Oberleutnant zur See (OLt zS)</option>
+              <option value="KptLt">Kapitänleutnant (KptLt)</option>
+              <option value="StKptLt">Stabskapitänleutnant (StKptLt)</option>
+              <option value="KKpt">Korvettenkapitän (KKpt)</option>
+              <option value="FKpt">Fregattenkapitän (FKpt)</option>
+              <option value="Kpt zS">Kapitän zur See (Kpt zS)</option>
+              <option value="FAdm">Flottillenadmiral (FAdm)</option>
+              <option value="KAdm">Konteradmiral (KAdm)</option>
+              <option value="VAdm">Vizeadmiral (VAdm)</option>
+              <option value="Adm">Admiral (Adm)</option>
+            </optgroup>
+            <optgroup label="Sanitätsdienst (Offiziere)">
+              <option value="StArzt">Stabsarzt (StArzt)</option>
+              <option value="OStArzt">Oberstabsarzt (OStArzt)</option>
+              <option value="OFArzt">Oberfeldarzt (OFArzt)</option>
+              <option value="OArzt">Oberstarzt (OArzt)</option>
+              <option value="GenArzt">Generalarzt (GenArzt)</option>
+              <option value="GenStArzt">Generalstabsarzt (GenStArzt)</option>
+              <option value="GenOStArzt">Generaloberstabsarzt (GenOStArzt)</option>
+            </optgroup>
+          </select>
         </div>
         <div class="form-group">
           <label>Geschlecht</label>
@@ -638,8 +794,81 @@
       <input type="hidden" id="edit-id">
       <div class="form-grid">
         <div class="form-group">
-          <label for="f-rank">Dienstgrad (optional)</label>
-          <input type="text" id="f-rank" placeholder="z.B. OFw / HG">
+          <label for="f-rank">Dienstgrad (BW)</label>
+          <select id="f-rank">
+            <option value="">– Kein Dienstgrad / Zivil –</option>
+            <optgroup label="Mannschaften (Heer / Luftwaffe)">
+              <option value="S">Soldat (S)</option>
+              <option value="G">Gefreiter (G)</option>
+              <option value="OG">Obergefreiter (OG)</option>
+              <option value="HG">Hauptgefreiter (HG)</option>
+              <option value="SG">Stabsgefreiter (SG)</option>
+              <option value="OSG">Oberstabsgefreiter (OSG)</option>
+              <option value="K">Korporal (K)</option>
+              <option value="SK">Stabskorporal (SK)</option>
+            </optgroup>
+            <optgroup label="Unteroffiziere ohne Portepee">
+              <option value="U">Unteroffizier (U)</option>
+              <option value="Fhj">Fahnenjunker (Fhj)</option>
+              <option value="SU">Stabsunteroffizier (SU)</option>
+            </optgroup>
+            <optgroup label="Unteroffiziere mit Portepee">
+              <option value="Fw">Feldwebel (Fw)</option>
+              <option value="Fhr">Fähnrich (Fhr)</option>
+              <option value="OFw">Oberfeldwebel (OFw)</option>
+              <option value="HptFw">Hauptfeldwebel (HptFw)</option>
+              <option value="OFhr">Oberfähnrich (OFhr)</option>
+              <option value="StFw">Stabsfeldwebel (StFw)</option>
+              <option value="OStFw">Oberstabsfeldwebel (OStFw)</option>
+            </optgroup>
+            <optgroup label="Leutnante &amp; Hauptleute">
+              <option value="Lt">Leutnant (Lt)</option>
+              <option value="OLt">Oberleutnant (OLt)</option>
+              <option value="Hptm">Hauptmann (Hptm)</option>
+              <option value="StHptm">Stabshauptmann (StHptm)</option>
+            </optgroup>
+            <optgroup label="Stabsoffiziere">
+              <option value="Maj">Major (Maj)</option>
+              <option value="Oberstlt">Oberstleutnant (Oberstlt)</option>
+              <option value="Oberst">Oberst (Oberst)</option>
+            </optgroup>
+            <optgroup label="Generale">
+              <option value="BrigGen">Brigadegeneral (BrigGen)</option>
+              <option value="GenMaj">Generalmajor (GenMaj)</option>
+              <option value="GenLt">Generalleutnant (GenLt)</option>
+              <option value="Gen">General (Gen)</option>
+            </optgroup>
+            <optgroup label="Marine">
+              <option value="Matr">Matrose (Matr)</option>
+              <option value="Maat">Maat (Maat)</option>
+              <option value="OMaat">Obermaat (OMaat)</option>
+              <option value="Btsm">Bootsmann (Btsm)</option>
+              <option value="OBtsm">Oberbootsmann (OBtsm)</option>
+              <option value="HptBtsm">Hauptbootsmann (HptBtsm)</option>
+              <option value="StBtsm">Stabsbootsmann (StBtsm)</option>
+              <option value="OStBtsm">Oberstabsbootsmann (OStBtsm)</option>
+              <option value="Lt zS">Leutnant zur See (Lt zS)</option>
+              <option value="OLt zS">Oberleutnant zur See (OLt zS)</option>
+              <option value="KptLt">Kapitänleutnant (KptLt)</option>
+              <option value="StKptLt">Stabskapitänleutnant (StKptLt)</option>
+              <option value="KKpt">Korvettenkapitän (KKpt)</option>
+              <option value="FKpt">Fregattenkapitän (FKpt)</option>
+              <option value="Kpt zS">Kapitän zur See (Kpt zS)</option>
+              <option value="FAdm">Flottillenadmiral (FAdm)</option>
+              <option value="KAdm">Konteradmiral (KAdm)</option>
+              <option value="VAdm">Vizeadmiral (VAdm)</option>
+              <option value="Adm">Admiral (Adm)</option>
+            </optgroup>
+            <optgroup label="Sanitätsdienst (Offiziere)">
+              <option value="StArzt">Stabsarzt (StArzt)</option>
+              <option value="OStArzt">Oberstabsarzt (OStArzt)</option>
+              <option value="OFArzt">Oberfeldarzt (OFArzt)</option>
+              <option value="OArzt">Oberstarzt (OArzt)</option>
+              <option value="GenArzt">Generalarzt (GenArzt)</option>
+              <option value="GenStArzt">Generalstabsarzt (GenStArzt)</option>
+              <option value="GenOStArzt">Generaloberstabsarzt (GenOStArzt)</option>
+            </optgroup>
+          </select>
         </div>
         <div class="form-group">
           <label for="f-sex">Geschlecht *</label>
@@ -709,6 +938,55 @@
     </div>
 
     <button class="btn btn-primary btn-block" onclick="closeInfoModal()">Verstanden</button>
+  </div>
+</div>
+
+
+<!-- Exercise Animation Modal -->
+<div id="anim-modal" class="modal-backdrop" onclick="if(event.target===this) closeAnimModal()">
+  <div class="modal">
+    <div class="card-header">
+      <h3 class="card-title" id="anim-modal-title">Ausführung</h3>
+      <button class="btn btn-secondary btn-sm" onclick="closeAnimModal()">✕</button>
+    </div>
+    <div class="seg-bar">
+      <button class="seg-btn" id="an-tab-strength" onclick="renderAnimModal('strength')">Strength</button>
+      <button class="seg-btn" id="an-tab-speed" onclick="renderAnimModal('speed')">Speed</button>
+      <button class="seg-btn" id="an-tab-power" onclick="renderAnimModal('power')">Power</button>
+      <button class="seg-btn" id="an-tab-endurance" onclick="renderAnimModal('endurance')">Endurance</button>
+    </div>
+    <div id="anim-modal-body"></div>
+  </div>
+</div>
+
+<!-- Station Timer Modal -->
+<div id="timer-modal" class="modal-backdrop" onclick="if(event.target===this) closeTimerModal()">
+  <div class="modal">
+    <div class="card-header">
+      <h3 class="card-title" id="timer-modal-title">Stations-Timer</h3>
+      <button class="btn btn-secondary btn-sm" onclick="closeTimerModal()">✕</button>
+    </div>
+    <div class="seg-bar">
+      <button class="seg-btn" id="tm-tab-strength" onclick="selectTimerStation('strength')">Strength</button>
+      <button class="seg-btn" id="tm-tab-speed" onclick="selectTimerStation('speed')">Speed</button>
+      <button class="seg-btn" id="tm-tab-power" onclick="selectTimerStation('power')">Power</button>
+      <button class="seg-btn" id="tm-tab-endurance" onclick="selectTimerStation('endurance')">Endurance</button>
+    </div>
+
+    <div id="timer-phase-box" class="timer-phase-box">Bereit</div>
+    <div id="timer-display" class="timer-display">00:00</div>
+    <div id="timer-sub" class="timer-sub"></div>
+
+    <div class="form-grid" style="margin-top:10px;">
+      <button type="button" id="timer-start-btn" class="btn btn-primary" onclick="toggleTimer()">▶ Start</button>
+      <button type="button" class="btn btn-secondary" onclick="resetTimer()">↺ Reset</button>
+    </div>
+    <div class="row-between mt-12" style="justify-content:center;">
+      <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-size:12.5px;">
+        <input type="checkbox" id="timer-sound-toggle" checked style="width:auto;">
+        Akustische Signaltöne aktiv (3-2-1-Wechsel)
+      </label>
+    </div>
   </div>
 </div>
 
@@ -1169,7 +1447,7 @@ function renderAthleteDetail() {
     <div class="card">
       <div class="card-header">
         <div>
-          <div class="card-title">1. STRENGTH (3RM in kg)</div>
+          <div class="card-title">1. STRENGTH (3RM in kg) <button type="button" class="btn btn-secondary btn-sm no-print" style="padding:2px 7px; font-size:11px; margin-left:4px;" onclick="openAnimModal('strength')">▶</button><button type="button" class="btn btn-secondary btn-sm no-print" style="padding:2px 7px; font-size:11px; margin-left:4px;" onclick="openTimerModal('strength')">⏱</button></div>
           <div class="muted">Höchster gültiger Versuch je Übung wird addiert</div>
         </div>
         <span id="det-str-badge" class="badge badge-lvl lvl-${s.strengthLvl}">Level ${s.strengthLvl}</span>
@@ -1221,7 +1499,7 @@ function renderAthleteDetail() {
     <div class="card">
       <div class="card-header">
         <div>
-          <div class="card-title">2. SPEED (5.000 m Lauf)</div>
+          <div class="card-title">2. SPEED (5.000 m Lauf) <button type="button" class="btn btn-secondary btn-sm no-print" style="padding:2px 7px; font-size:11px; margin-left:4px;" onclick="openAnimModal('speed')">▶</button><button type="button" class="btn btn-secondary btn-sm no-print" style="padding:2px 7px; font-size:11px; margin-left:4px;" onclick="openTimerModal('speed')">⏱</button></div>
           <div class="muted">Gesamtzeit in Minuten &amp; Sekunden</div>
         </div>
         <span id="det-spd-badge" class="badge badge-lvl lvl-${s.speedLvl}">Level ${s.speedLvl}</span>
@@ -1242,7 +1520,7 @@ function renderAthleteDetail() {
     <div class="card">
       <div class="card-header">
         <div>
-          <div class="card-title">3. POWER (AMRAP 3 Min)</div>
+          <div class="card-title">3. POWER (AMRAP 3 Min) <button type="button" class="btn btn-secondary btn-sm no-print" style="padding:2px 7px; font-size:11px; margin-left:4px;" onclick="openAnimModal('power')">▶</button><button type="button" class="btn btn-secondary btn-sm no-print" style="padding:2px 7px; font-size:11px; margin-left:4px;" onclick="openTimerModal('power')">⏱</button></div>
           <div class="muted">3 Cleans (${a.sex==='m'?'20':'15'} kg) · 6 Push-Ups · 9 Air Squats (18/Runde)</div>
         </div>
         <span id="det-pwr-badge" class="badge badge-lvl lvl-${s.powerLvl}">Level ${s.powerLvl}</span>
@@ -1264,7 +1542,7 @@ function renderAthleteDetail() {
     <div class="card">
       <div class="card-header">
         <div>
-          <div class="card-title">4. ENDURANCE (40 Min EMOM)</div>
+          <div class="card-title">4. ENDURANCE (40 Min EMOM) <button type="button" class="btn btn-secondary btn-sm no-print" style="padding:2px 7px; font-size:11px; margin-left:4px;" onclick="openAnimModal('endurance')">▶</button><button type="button" class="btn btn-secondary btn-sm no-print" style="padding:2px 7px; font-size:11px; margin-left:4px;" onclick="openTimerModal('endurance')">⏱</button></div>
           <div class="muted">Schlechteste Minute (Cal) × 30 = Punkte</div>
         </div>
         <span id="det-end-badge" class="badge badge-lvl lvl-${s.enduranceLvl}">Level ${s.enduranceLvl}</span>
@@ -2306,6 +2584,510 @@ async function mergeJSONFiles(e) {
   if (errorCount > 0) msg += ` (${errorCount} fehlerhafte Datei(en))`;
   showToast(msg);
   alert(msg);
+}
+
+
+// =========================================================
+// 12. ÜBUNGS-ANIMATIONEN (SCHLICHTE SCHWARZ-WEISS-PIKTOGRAMME)
+// =========================================================
+const ANIM_SVGS = {
+  press: `
+    <svg viewBox="0 0 140 140">
+      <line x1="20" y1="128" x2="120" y2="128" stroke="#cbd5e1" stroke-width="2"/>
+      <!-- Legs & Torso (static) -->
+      <line x1="70" y1="86" x2="58" y2="128" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
+      <line x1="70" y1="86" x2="82" y2="128" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
+      <line x1="70" y1="48" x2="70" y2="86" stroke="#111827" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="70" cy="34" r="9" fill="#111827"/>
+      <!-- Animated Arms & Barbell -->
+      <g>
+        <line x1="70" y1="52" x2="48" y2="52" stroke="#111827" stroke-width="5" stroke-linecap="round">
+          <animate attributeName="y2" values="52;14;52" dur="2.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1"/>
+        </line>
+        <line x1="70" y1="52" x2="92" y2="52" stroke="#111827" stroke-width="5" stroke-linecap="round">
+          <animate attributeName="y2" values="52;14;52" dur="2.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1"/>
+        </line>
+        <g>
+          <animateTransform attributeName="transform" type="translate" values="0,0; 0,-38; 0,0" dur="2.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1"/>
+          <line x1="28" y1="52" x2="112" y2="52" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+          <rect x="24" y="42" width="7" height="20" rx="2" fill="#111827"/>
+          <rect x="109" y="42" width="7" height="20" rx="2" fill="#111827"/>
+        </g>
+      </g>
+    </svg>`,
+
+  squat: `
+    <svg viewBox="0 0 140 140">
+      <line x1="20" y1="128" x2="120" y2="128" stroke="#cbd5e1" stroke-width="2"/>
+      <!-- Feet -->
+      <line x1="56" y1="128" x2="48" y2="128" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
+      <line x1="84" y1="128" x2="92" y2="128" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
+      <!-- Lower legs -->
+      <line x1="56" y1="128" x2="58" y2="100" stroke="#111827" stroke-width="6" stroke-linecap="round">
+        <animate attributeName="x2" values="58;46;58" dur="2.2s" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="100;106;100" dur="2.2s" repeatCount="indefinite"/>
+      </line>
+      <line x1="84" y1="128" x2="82" y2="100" stroke="#111827" stroke-width="6" stroke-linecap="round">
+        <animate attributeName="x2" values="82;94;82" dur="2.2s" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="100;106;100" dur="2.2s" repeatCount="indefinite"/>
+      </line>
+      <!-- Upper legs -->
+      <line x1="58" y1="100" x2="70" y2="78" stroke="#111827" stroke-width="6" stroke-linecap="round">
+        <animate attributeName="x1" values="58;46;58" dur="2.2s" repeatCount="indefinite"/>
+        <animate attributeName="y1" values="100;106;100" dur="2.2s" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="78;106;78" dur="2.2s" repeatCount="indefinite"/>
+      </line>
+      <line x1="82" y1="100" x2="70" y2="78" stroke="#111827" stroke-width="6" stroke-linecap="round">
+        <animate attributeName="x1" values="82;94;82" dur="2.2s" repeatCount="indefinite"/>
+        <animate attributeName="y1" values="100;106;100" dur="2.2s" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="78;106;78" dur="2.2s" repeatCount="indefinite"/>
+      </line>
+      <!-- Torso, Head & Barbell -->
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0,0; 0,28; 0,0" dur="2.2s" repeatCount="indefinite"/>
+        <line x1="70" y1="42" x2="70" y2="78" stroke="#111827" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="70" cy="28" r="9" fill="#111827"/>
+        <line x1="26" y1="44" x2="114" y2="44" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+        <rect x="22" y="34" width="7" height="20" rx="2" fill="#111827"/>
+        <rect x="111" y="34" width="7" height="20" rx="2" fill="#111827"/>
+      </g>
+    </svg>`,
+
+  deadlift: `
+    <svg viewBox="0 0 140 140">
+      <line x1="18" y1="128" x2="122" y2="128" stroke="#cbd5e1" stroke-width="2"/>
+      <!-- Side-view Deadlift -->
+      <!-- Lower leg -->
+      <line x1="66" y1="128" x2="72" y2="98" stroke="#111827" stroke-width="6" stroke-linecap="round">
+        <animate attributeName="x2" values="72;66;72" dur="2.4s" repeatCount="indefinite"/>
+      </line>
+      <!-- Thigh -->
+      <line x1="72" y1="98" x2="48" y2="86" stroke="#111827" stroke-width="6" stroke-linecap="round">
+        <animate attributeName="x1" values="72;66;72" dur="2.4s" repeatCount="indefinite"/>
+        <animate attributeName="x2" values="48;66;48" dur="2.4s" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="86;74;86" dur="2.4s" repeatCount="indefinite"/>
+      </line>
+      <!-- Torso -->
+      <line x1="48" y1="86" x2="78" y2="62" stroke="#111827" stroke-width="7" stroke-linecap="round">
+        <animate attributeName="x1" values="48;66;48" dur="2.4s" repeatCount="indefinite"/>
+        <animate attributeName="y1" values="86;74;86" dur="2.4s" repeatCount="indefinite"/>
+        <animate attributeName="x2" values="78;66;78" dur="2.4s" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="62;38;62" dur="2.4s" repeatCount="indefinite"/>
+      </line>
+      <!-- Head -->
+      <circle cx="88" cy="54" r="9" fill="#111827">
+        <animate attributeName="cx" values="88;66;88" dur="2.4s" repeatCount="indefinite"/>
+        <animate attributeName="cy" values="54;24;54" dur="2.4s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Arm -->
+      <line x1="78" y1="62" x2="78" y2="112" stroke="#111827" stroke-width="5" stroke-linecap="round">
+        <animate attributeName="x1" values="78;66;78" dur="2.4s" repeatCount="indefinite"/>
+        <animate attributeName="y1" values="62;38;62" dur="2.4s" repeatCount="indefinite"/>
+        <animate attributeName="x2" values="78;74;78" dur="2.4s" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="112;80;112" dur="2.4s" repeatCount="indefinite"/>
+      </line>
+      <!-- Barbell plate -->
+      <circle cx="78" cy="112" r="15" fill="none" stroke="#111827" stroke-width="5">
+        <animate attributeName="cx" values="78;74;78" dur="2.4s" repeatCount="indefinite"/>
+        <animate attributeName="cy" values="112;80;112" dur="2.4s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="78" cy="112" r="4" fill="#dc2626">
+        <animate attributeName="cx" values="78;74;78" dur="2.4s" repeatCount="indefinite"/>
+        <animate attributeName="cy" values="112;80;112" dur="2.4s" repeatCount="indefinite"/>
+      </circle>
+    </svg>`,
+
+  run: `
+    <svg viewBox="0 0 140 140">
+      <line x1="18" y1="128" x2="122" y2="128" stroke="#cbd5e1" stroke-width="2"/>
+      <!-- Runner -->
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0,0; 0,-5; 0,0" dur="0.7s" repeatCount="indefinite"/>
+        <circle cx="76" cy="30" r="9" fill="#111827"/>
+        <line x1="72" y1="42" x2="64" y2="80" stroke="#111827" stroke-width="7" stroke-linecap="round"/>
+        <!-- Front/Back Legs -->
+        <polyline points="64,80 86,96 76,122" fill="none" stroke="#111827" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+          <animate attributeName="points" values="64,80 86,96 76,122; 64,80 50,100 34,116; 64,80 86,96 76,122" dur="0.7s" repeatCount="indefinite"/>
+        </polyline>
+        <polyline points="64,80 50,100 34,116" fill="none" stroke="#64748b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+          <animate attributeName="points" values="64,80 50,100 34,116; 64,80 86,96 76,122; 64,80 50,100 34,116" dur="0.7s" repeatCount="indefinite"/>
+        </polyline>
+        <!-- Arms -->
+        <polyline points="70,48 90,62 98,50" fill="none" stroke="#111827" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <animate attributeName="points" values="70,48 90,62 98,50; 70,48 52,66 44,58; 70,48 90,62 98,50" dur="0.7s" repeatCount="indefinite"/>
+        </polyline>
+        <polyline points="70,48 52,66 44,58" fill="none" stroke="#64748b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <animate attributeName="points" values="70,48 52,66 44,58; 70,48 90,62 98,50; 70,48 52,66 44,58" dur="0.7s" repeatCount="indefinite"/>
+        </polyline>
+      </g>
+    </svg>`,
+
+  slamball: `
+    <svg viewBox="0 0 140 140">
+      <line x1="18" y1="128" x2="122" y2="128" stroke="#cbd5e1" stroke-width="2"/>
+      <!-- Lower leg -->
+      <line x1="64" y1="128" x2="72" y2="100" stroke="#111827" stroke-width="6" stroke-linecap="round">
+        <animate attributeName="x2" values="72;64;72" dur="2.0s" repeatCount="indefinite"/>
+      </line>
+      <!-- Thigh -->
+      <line x1="72" y1="100" x2="48" y2="92" stroke="#111827" stroke-width="6" stroke-linecap="round">
+        <animate attributeName="x1" values="72;64;72" dur="2.0s" repeatCount="indefinite"/>
+        <animate attributeName="x2" values="48;64;48" dur="2.0s" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="92;76;92" dur="2.0s" repeatCount="indefinite"/>
+      </line>
+      <!-- Torso -->
+      <line x1="48" y1="92" x2="76" y2="66" stroke="#111827" stroke-width="7" stroke-linecap="round">
+        <animate attributeName="x1" values="48;64;48" dur="2.0s" repeatCount="indefinite"/>
+        <animate attributeName="y1" values="92;76;92" dur="2.0s" repeatCount="indefinite"/>
+        <animate attributeName="x2" values="76;64;76" dur="2.0s" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="66;38;66" dur="2.0s" repeatCount="indefinite"/>
+      </line>
+      <!-- Head -->
+      <circle cx="84" cy="56" r="9" fill="#111827">
+        <animate attributeName="cx" values="84;64;84" dur="2.0s" repeatCount="indefinite"/>
+        <animate attributeName="cy" values="56;24;56" dur="2.0s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Arm -->
+      <line x1="76" y1="66" x2="84" y2="112" stroke="#111827" stroke-width="5" stroke-linecap="round">
+        <animate attributeName="x1" values="76;64;76" dur="2.0s" repeatCount="indefinite"/>
+        <animate attributeName="y1" values="66;38;66" dur="2.0s" repeatCount="indefinite"/>
+        <animate attributeName="x2" values="84;76;84" dur="2.0s" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="112;42;112" dur="2.0s" repeatCount="indefinite"/>
+      </line>
+      <!-- Slam Ball -->
+      <circle cx="84" cy="115" r="12" fill="#dc2626" stroke="#111827" stroke-width="2.5">
+        <animate attributeName="cx" values="84;78;84" dur="2.0s" repeatCount="indefinite"/>
+        <animate attributeName="cy" values="115;40;115" dur="2.0s" repeatCount="indefinite"/>
+      </circle>
+    </svg>`,
+
+  pushup: `
+    <svg viewBox="0 0 140 140">
+      <line x1="14" y1="118" x2="126" y2="118" stroke="#cbd5e1" stroke-width="2"/>
+      <!-- Body plank -->
+      <line x1="24" y1="114" x2="100" y2="78" stroke="#111827" stroke-width="7" stroke-linecap="round">
+        <animate attributeName="y2" values="78;106;78" dur="1.8s" repeatCount="indefinite"/>
+      </line>
+      <!-- Head -->
+      <circle cx="110" cy="72" r="8.5" fill="#111827">
+        <animate attributeName="cy" values="72;102;72" dur="1.8s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Arm -->
+      <polyline points="96,80 96,100 96,116" fill="none" stroke="#dc2626" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+        <animate attributeName="points" values="96,80 96,98 96,116; 96,106 82,98 96,116; 96,80 96,98 96,116" dur="1.8s" repeatCount="indefinite"/>
+      </polyline>
+    </svg>`,
+
+  airsquat: `
+    <svg viewBox="0 0 140 140">
+      <line x1="20" y1="128" x2="120" y2="128" stroke="#cbd5e1" stroke-width="2"/>
+      <line x1="60" y1="128" x2="64" y2="98" stroke="#111827" stroke-width="6" stroke-linecap="round">
+        <animate attributeName="x2" values="64;78;64" dur="1.8s" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="98;104;98" dur="1.8s" repeatCount="indefinite"/>
+      </line>
+      <line x1="64" y1="98" x2="62" y2="74" stroke="#111827" stroke-width="6" stroke-linecap="round">
+        <animate attributeName="x1" values="64;78;64" dur="1.8s" repeatCount="indefinite"/>
+        <animate attributeName="y1" values="98;104;98" dur="1.8s" repeatCount="indefinite"/>
+        <animate attributeName="x2" values="62;46;62" dur="1.8s" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="74;104;74" dur="1.8s" repeatCount="indefinite"/>
+      </line>
+      <line x1="62" y1="74" x2="64" y2="38" stroke="#111827" stroke-width="7" stroke-linecap="round">
+        <animate attributeName="x1" values="62;46;62" dur="1.8s" repeatCount="indefinite"/>
+        <animate attributeName="y1" values="74;104;74" dur="1.8s" repeatCount="indefinite"/>
+        <animate attributeName="x2" values="64;60;64" dur="1.8s" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="38;68;38" dur="1.8s" repeatCount="indefinite"/>
+      </line>
+      <circle cx="64" cy="24" r="9" fill="#111827">
+        <animate attributeName="cx" values="64;62;64" dur="1.8s" repeatCount="indefinite"/>
+        <animate attributeName="cy" values="24;54;24" dur="1.8s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Arms forward -->
+      <line x1="64" y1="44" x2="64" y2="70" stroke="#dc2626" stroke-width="5" stroke-linecap="round">
+        <animate attributeName="x1" values="64;60;64" dur="1.8s" repeatCount="indefinite"/>
+        <animate attributeName="y1" values="44;72;44" dur="1.8s" repeatCount="indefinite"/>
+        <animate attributeName="x2" values="64;96;64" dur="1.8s" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="70;68;70" dur="1.8s" repeatCount="indefinite"/>
+      </line>
+    </svg>`,
+
+  bike: `
+    <svg viewBox="0 0 140 140">
+      <line x1="16" y1="126" x2="124" y2="126" stroke="#cbd5e1" stroke-width="2"/>
+      <!-- Airbike frame & fan wheel -->
+      <circle cx="96" cy="96" r="22" fill="none" stroke="#111827" stroke-width="4"/>
+      <line x1="96" y1="74" x2="96" y2="118" stroke="#dc2626" stroke-width="2.5">
+        <animateTransform attributeName="transform" type="rotate" from="0 96 96" to="360 96 96" dur="0.8s" repeatCount="indefinite"/>
+      </line>
+      <line x1="74" y1="96" x2="118" y2="96" stroke="#dc2626" stroke-width="2.5">
+        <animateTransform attributeName="transform" type="rotate" from="0 96 96" to="360 96 96" dur="0.8s" repeatCount="indefinite"/>
+      </line>
+      <line x1="44" y1="126" x2="54" y2="82" stroke="#64748b" stroke-width="4"/>
+      <line x1="48" y1="104" x2="96" y2="96" stroke="#64748b" stroke-width="4"/>
+      <!-- Rider -->
+      <circle cx="64" cy="34" r="8.5" fill="#111827"/>
+      <line x1="54" y1="80" x2="62" y2="46" stroke="#111827" stroke-width="7" stroke-linecap="round"/>
+      <!-- Moving Handlebar & Arm -->
+      <line x1="88" y1="92" x2="86" y2="46" stroke="#111827" stroke-width="4" stroke-linecap="round">
+        <animate attributeName="x2" values="80;94;80" dur="0.8s" repeatCount="indefinite"/>
+      </line>
+      <line x1="62" y1="48" x2="86" y2="52" stroke="#111827" stroke-width="5" stroke-linecap="round">
+        <animate attributeName="x2" values="80;94;80" dur="0.8s" repeatCount="indefinite"/>
+      </line>
+      <!-- Pedaling Leg -->
+      <polyline points="54,80 74,90 68,112" fill="none" stroke="#111827" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+        <animate attributeName="points" values="54,80 74,88 68,112; 54,80 64,98 76,102; 54,80 74,88 68,112" dur="0.8s" repeatCount="indefinite"/>
+      </polyline>
+    </svg>`,
+
+  row: `
+    <svg viewBox="0 0 140 140">
+      <line x1="14" y1="122" x2="126" y2="122" stroke="#cbd5e1" stroke-width="2"/>
+      <!-- Rower rail & flywheel -->
+      <line x1="22" y1="106" x2="108" y2="106" stroke="#64748b" stroke-width="4"/>
+      <circle cx="110" cy="96" r="14" fill="none" stroke="#111827" stroke-width="4"/>
+      <!-- Animated Rower -->
+      <g>
+        <!-- Leg -->
+        <polyline points="68,98 84,84 96,104" fill="none" stroke="#111827" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+          <animate attributeName="points" values="68,98 82,80 96,104; 42,98 68,100 96,104; 68,98 82,80 96,104" dur="1.8s" repeatCount="indefinite"/>
+        </polyline>
+        <!-- Torso -->
+        <line x1="68" y1="98" x2="80" y2="62" stroke="#111827" stroke-width="7" stroke-linecap="round">
+          <animate attributeName="x1" values="68;42;68" dur="1.8s" repeatCount="indefinite"/>
+          <animate attributeName="x2" values="80;32;80" dur="1.8s" repeatCount="indefinite"/>
+          <animate attributeName="y2" values="62;66;62" dur="1.8s" repeatCount="indefinite"/>
+        </line>
+        <!-- Head -->
+        <circle cx="84" cy="48" r="8.5" fill="#111827">
+          <animate attributeName="cx" values="84;28;84" dur="1.8s" repeatCount="indefinite"/>
+          <animate attributeName="cy" values="48;52;48" dur="1.8s" repeatCount="indefinite"/>
+        </circle>
+        <!-- Arm & Chain -->
+        <line x1="80" y1="66" x2="100" y2="76" stroke="#111827" stroke-width="5" stroke-linecap="round">
+          <animate attributeName="x1" values="80;32;80" dur="1.8s" repeatCount="indefinite"/>
+          <animate attributeName="x2" values="100;54;100" dur="1.8s" repeatCount="indefinite"/>
+        </line>
+        <line x1="100" y1="76" x2="110" y2="86" stroke="#dc2626" stroke-width="2.5">
+          <animate attributeName="x1" values="100;54;100" dur="1.8s" repeatCount="indefinite"/>
+        </line>
+      </g>
+    </svg>`
+};
+
+const STATION_ANIMS = {
+  strength: [
+    { title: "Schulterdrücken (Strict Press)", svg: ANIM_SVGS.press },
+    { title: "Kniebeuge (Back Squat)", svg: ANIM_SVGS.squat },
+    { title: "Kreuzheben (Deadlift)", svg: ANIM_SVGS.deadlift }
+  ],
+  speed: [
+    { title: "5.000 m Lauf", svg: ANIM_SVGS.run }
+  ],
+  power: [
+    { title: "Slam Ball Clean", svg: ANIM_SVGS.slamball },
+    { title: "Push-Ups", svg: ANIM_SVGS.pushup },
+    { title: "Air Squats", svg: ANIM_SVGS.airsquat }
+  ],
+  endurance: [
+    { title: "Assault Bike", svg: ANIM_SVGS.bike },
+    { title: "Row (Rudergerät)", svg: ANIM_SVGS.row },
+    { title: "Run (Laufen)", svg: ANIM_SVGS.run }
+  ]
+};
+
+function openAnimModal(station) {
+  renderAnimModal(station || "strength");
+  document.getElementById("anim-modal").classList.add("open");
+}
+
+function closeAnimModal() {
+  document.getElementById("anim-modal").classList.remove("open");
+}
+
+function renderAnimModal(station) {
+  ["strength", "speed", "power", "endurance"].forEach(s => {
+    const b = document.getElementById("an-tab-" + s);
+    if (b) b.classList.toggle("active", s === station);
+  });
+  const titles = { strength: "STRENGTH", speed: "SPEED", power: "POWER", endurance: "ENDURANCE" };
+  document.getElementById("anim-modal-title").textContent = "Ausführung – " + titles[station];
+  const items = STATION_ANIMS[station] || [];
+  document.getElementById("anim-modal-body").innerHTML = items.map(it => `
+    <div class="anim-card">
+      <div class="anim-title">${it.title}</div>
+      <div class="anim-stage">${it.svg}</div>
+    </div>
+  `).join("");
+}
+
+// =========================================================
+// 13. INDIVIDUELLER STATIONS-TIMER (MIT WEB AUDIO SIGNAL)
+// =========================================================
+let timerStation = "power";
+let timerRunning = false;
+let timerInterval = null;
+let timerElapsedSec = 0;
+let audioCtx = null;
+
+function playBeep(freq = 880, dur = 0.15) {
+  const chk = document.getElementById("timer-sound-toggle");
+  if (chk && !chk.checked) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+
+function openTimerModal(station) {
+  selectTimerStation(station || "power");
+  document.getElementById("timer-modal").classList.add("open");
+}
+
+function closeTimerModal() {
+  document.getElementById("timer-modal").classList.remove("open");
+}
+
+function selectTimerStation(station) {
+  if (timerRunning && station !== timerStation) {
+    stopTimerInternal();
+  }
+  timerStation = station;
+  timerElapsedSec = 0;
+  ["strength", "speed", "power", "endurance"].forEach(s => {
+    const b = document.getElementById("tm-tab-" + s);
+    if (b) b.classList.toggle("active", s === station);
+  });
+  const names = {
+    strength: "STRENGTH (3 × 5 Min)",
+    speed: "SPEED (5.000 m Stoppuhr)",
+    power: "POWER (3 Min AMRAP)",
+    endurance: "ENDURANCE (40 Min EMOM)"
+  };
+  document.getElementById("timer-modal-title").textContent = names[station];
+  updateTimerUI();
+}
+
+function stopTimerInternal() {
+  timerRunning = false;
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  const btn = document.getElementById("timer-start-btn");
+  if (btn) btn.textContent = "▶ Start";
+}
+
+function toggleTimer() {
+  if (timerRunning) {
+    stopTimerInternal();
+    updateTimerUI();
+    return;
+  }
+  playBeep(660, 0.12);
+  timerRunning = true;
+  document.getElementById("timer-start-btn").textContent = "⏸ Pause";
+  timerInterval = setInterval(tickTimer, 1000);
+  updateTimerUI();
+}
+
+function resetTimer() {
+  stopTimerInternal();
+  timerElapsedSec = 0;
+  updateTimerUI();
+}
+
+function tickTimer() {
+  timerElapsedSec++;
+  // Check station limits & beeps
+  if (timerStation === "strength") {
+    const total = 15 * 60;
+    const remBlock = 300 - (timerElapsedSec % 300);
+    if (timerElapsedSec >= total) {
+      playBeep(1046, 0.5);
+      stopTimerInternal();
+    } else if (remBlock <= 3 && remBlock > 0) {
+      playBeep(660, 0.12);
+    } else if (timerElapsedSec % 300 === 0) {
+      playBeep(1046, 0.35);
+    }
+  } else if (timerStation === "power") {
+    const total = 3 * 60;
+    const rem = total - timerElapsedSec;
+    if (rem <= 0) {
+      playBeep(1046, 0.5);
+      stopTimerInternal();
+    } else if (rem <= 3) {
+      playBeep(660, 0.12);
+    }
+  } else if (timerStation === "endurance") {
+    const total = 40 * 60;
+    const remMin = 60 - (timerElapsedSec % 60);
+    if (timerElapsedSec >= total) {
+      playBeep(1046, 0.6);
+      stopTimerInternal();
+    } else if (remMin <= 3 && remMin > 0) {
+      playBeep(660, 0.1);
+    } else if (timerElapsedSec % 60 === 0) {
+      playBeep(988, 0.25);
+    }
+  }
+  updateTimerUI();
+}
+
+function updateTimerUI() {
+  const disp = document.getElementById("timer-display");
+  const phase = document.getElementById("timer-phase-box");
+  const sub = document.getElementById("timer-sub");
+  if (!disp) return;
+
+  disp.className = "timer-display" + (timerRunning ? " running" : "");
+  phase.className = "timer-phase-box";
+
+  if (timerStation === "strength") {
+    const total = 15 * 60;
+    const clamped = Math.min(timerElapsedSec, total);
+    const blockIdx = Math.min(2, Math.floor(clamped / 300));
+    const blockNames = ["1/3: SCHULTERDRÜCKEN (3RM)", "2/3: KNIEBEUGE (3RM)", "3/3: KREUZHEBEN (3RM)"];
+    const remBlock = clamped >= total ? 0 : (300 - (clamped % 300));
+    disp.textContent = secToMmss(remBlock);
+    phase.textContent = clamped >= total ? "✓ STRENGTH BEENDET" : blockNames[blockIdx];
+    sub.textContent = `Gesamtzeit: ${secToMmss(clamped)} / 15:00`;
+  } else if (timerStation === "speed") {
+    disp.textContent = secToMmss(timerElapsedSec);
+    phase.textContent = timerRunning ? "5.000 M LAUF LÄUFT" : "5.000 M STOPPUHR BEREIT";
+    sub.textContent = "Aufwärtszählende Stoppuhr für die Laufzeit";
+  } else if (timerStation === "power") {
+    const total = 3 * 60;
+    const rem = Math.max(0, total - timerElapsedSec);
+    disp.textContent = secToMmss(rem);
+    phase.textContent = rem === 0 ? "✓ ZEIT ABGELAUFEN!" : "AMRAP 3 MINUTEN";
+    sub.textContent = "3 Cleans · 6 Push-Ups · 9 Air Squats";
+  } else if (timerStation === "endurance") {
+    const total = 40 * 60;
+    const clamped = Math.min(timerElapsedSec, total);
+    const round = Math.min(10, Math.floor(clamped / 240) + 1);
+    const minInRound = Math.floor((clamped % 240) / 60); // 0=Bike, 1=Row, 2=Run, 3=Pause
+    const remMin = clamped >= total ? 0 : (60 - (clamped % 60));
+    const stNames = ["MIN 1: ASSAULT BIKE", "MIN 2: ROW (RUDERN)", "MIN 3: RUN (LAUFEN)", "MIN 4: PAUSE"];
+    disp.textContent = secToMmss(remMin);
+    if (clamped >= total) {
+      phase.textContent = "✓ 40 MIN EMOM BEENDET";
+    } else {
+      phase.textContent = `RUNDE ${round}/10 — ${stNames[minInRound]}`;
+      if (minInRound === 3) {
+        phase.classList.add("rest");
+        disp.classList.add("pause-phase");
+      }
+    }
+    sub.textContent = `Gesamtzeit: ${secToMmss(clamped)} / 40:00`;
+  }
 }
 
 // Init
