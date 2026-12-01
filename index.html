@@ -380,6 +380,36 @@
   }
   .station-tools .btn { flex: 1; }
 
+
+  /* YouTube Video Embed in Anim/Video Modal */
+  .yt-wrap {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .yt-wrap iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: 0;
+  }
+  .yt-fallback-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+  .yt-fallback-bar a {
+    color: #fca5a5;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
 </style>
 </head>
 <body>
@@ -441,7 +471,7 @@
     </div>
     <div id="event-station-info" class="card" style="padding:10px 12px; font-size:12.5px; color:var(--text-muted);"></div>
     <div class="station-tools">
-      <button type="button" class="btn btn-secondary btn-sm" onclick="openAnimModal(currentEventTab)">▶ Ausführung (Animation)</button>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="openAnimModal(currentEventTab)">▶ Ausführung (Video)</button>
       <button type="button" class="btn btn-primary btn-sm" onclick="openTimerModal(currentEventTab)">⏱ Stations-Timer</button>
     </div>
     <div id="event-list"></div>
@@ -2876,35 +2906,47 @@ const ANIM_SVGS = {
 
 const STATION_ANIMS = {
   strength: [
-    { title: "Schulterdrücken (Strict Press)", svg: ANIM_SVGS.press },
-    { title: "Kniebeuge (Back Squat)", svg: ANIM_SVGS.squat },
-    { title: "Kreuzheben (Deadlift)", svg: ANIM_SVGS.deadlift }
+    { title: "Schulterdrücken (Strict Press)", yt: "5yWaNOvgFCM", svg: ANIM_SVGS.press },
+    { title: "Kniebeuge (Back Squat)", yt: "QmZAiBqPvZw", svg: ANIM_SVGS.squat },
+    { title: "Kreuzheben (Deadlift)", yt: "1ZXobu7JvvE", svg: ANIM_SVGS.deadlift }
   ],
   speed: [
-    { title: "5.000 m Lauf", svg: ANIM_SVGS.run }
+    { title: "5.000 m Lauf", yt: "1crN-ouszRU", svg: ANIM_SVGS.run }
   ],
   power: [
-    { title: "Slam Ball Clean", svg: ANIM_SVGS.slamball },
-    { title: "Push-Ups", svg: ANIM_SVGS.pushup },
-    { title: "Air Squats", svg: ANIM_SVGS.airsquat }
+    { title: "Slam Ball Clean", yt: "3Cjtr-oiqYU", svg: ANIM_SVGS.slamball },
+    { title: "Push-Ups", yt: "0pkjOk0EiAk", svg: ANIM_SVGS.pushup },
+    { title: "Air Squats", yt: "rMvwVtlqjTE", svg: ANIM_SVGS.airsquat }
   ],
   endurance: [
-    { title: "Assault Bike", svg: ANIM_SVGS.bike },
-    { title: "Row (Rudergerät)", svg: ANIM_SVGS.row },
-    { title: "Run (Laufen)", svg: ANIM_SVGS.run }
+    { title: "Assault Bike", yt: "wF1N48xFcdQ", svg: ANIM_SVGS.bike },
+    { title: "Row (Rudergerät)", yt: "fxfhQMbATCw", svg: ANIM_SVGS.row },
+    { title: "Run (Laufen)", yt: "1crN-ouszRU", svg: ANIM_SVGS.run }
   ]
 };
 
+let animCurrentStation = "strength";
+let animViewMode = "video"; // "video" or "svg"
+
 function openAnimModal(station) {
+  animViewMode = navigator.onLine ? "video" : "svg";
   renderAnimModal(station || "strength");
   document.getElementById("anim-modal").classList.add("open");
 }
 
 function closeAnimModal() {
   document.getElementById("anim-modal").classList.remove("open");
+  // Clear iframes so YouTube playback stops immediately on close
+  document.getElementById("anim-modal-body").innerHTML = "";
+}
+
+function setAnimViewMode(mode) {
+  animViewMode = mode;
+  renderAnimModal(animCurrentStation);
 }
 
 function renderAnimModal(station) {
+  animCurrentStation = station;
   ["strength", "speed", "power", "endurance"].forEach(s => {
     const b = document.getElementById("an-tab-" + s);
     if (b) b.classList.toggle("active", s === station);
@@ -2912,12 +2954,34 @@ function renderAnimModal(station) {
   const titles = { strength: "STRENGTH", speed: "SPEED", power: "POWER", endurance: "ENDURANCE" };
   document.getElementById("anim-modal-title").textContent = "Ausführung – " + titles[station];
   const items = STATION_ANIMS[station] || [];
-  document.getElementById("anim-modal-body").innerHTML = items.map(it => `
-    <div class="anim-card">
-      <div class="anim-title">${it.title}</div>
-      <div class="anim-stage">${it.svg}</div>
-    </div>
-  `).join("");
+
+  const cardsHtml = items.map(it => {
+    if (animViewMode === "video" && it.yt) {
+      return `
+        <div class="anim-card">
+          <div class="anim-title">${it.title}</div>
+          <div class="yt-wrap">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/${it.yt}?rel=0&modestbranding=1&playsinline=1"
+              title="${it.title}"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      `;
+    }
+    return `
+      <div class="anim-card">
+        <div class="anim-title">${it.title}</div>
+        <div class="anim-stage">${it.svg}</div>
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("anim-modal-body").innerHTML = cardsHtml;
 }
 
 // =========================================================
