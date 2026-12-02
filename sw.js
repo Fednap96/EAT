@@ -1,4 +1,4 @@
-const CACHE_NAME = "eat-pwa-v12";
+const CACHE_NAME = "eat-pwa-v13";
 const OCR_CACHE = "eat-ocr-cache-v1";
 const ASSETS = [
   "./",

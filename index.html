@@ -920,6 +920,77 @@
     margin-top: 10px;
   }
 
+
+  /* V13: Live-Sync, Judge & Comments */
+  .live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 9px;
+    font-size: 12.5px;
+    font-weight: 800;
+    border-radius: 2px;
+    border: 2px solid #52525b;
+    background: #18181b;
+    color: #a1a1aa;
+    cursor: pointer;
+    font-family: "Big Noodle Titling", "Impact", sans-serif;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+  .live-pill.online {
+    border-color: #22c55e #14532d #14532d #22c55e;
+    background: #052e16;
+    color: #86efac;
+  }
+  .live-pill.error {
+    border-color: #ef4444 #7f1d1d #7f1d1d #ef4444;
+    background: #450a0a;
+    color: #fecaca;
+  }
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #71717a;
+  }
+  .live-pill.online .live-dot {
+    background: #22c55e;
+    box-shadow: 0 0 8px #22c55e;
+  }
+  .live-pill.error .live-dot {
+    background: #ef4444;
+  }
+  .judge-banner {
+    background: #1c0a0a;
+    border: 2px solid #facc15;
+    border-radius: 2px;
+    padding: 9px 11px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.5px;
+    color: #fef08a;
+  }
+  .judge-tag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #facc15;
+    background: #18181b;
+    border: 1px solid #52525b;
+    padding: 1px 5px;
+    border-radius: 2px;
+    margin-left: 4px;
+  }
+  .comment-input {
+    margin-top: 7px;
+    font-size: 13px !important;
+    padding: 7px 9px !important;
+  }
+
 </style>
 </head>
 <body>
@@ -947,14 +1018,21 @@
     </div>
   </div>
   <div class="topbar-actions">
-    <button class="btn btn-secondary btn-sm" onclick="openTimerModal(currentView==='event'?currentEventTab:'power')" aria-label="Timer" style="padding:7px 11px;">⏱</button>
-    <button class="btn btn-secondary btn-sm" onclick="openInfoModal()" aria-label="Anleitung" style="padding:7px 11px;">?</button>
+    <button type="button" id="live-status-pill" class="live-pill" onclick="openLiveModal()" title="Prüfer & Live-Sync">
+      <span class="live-dot"></span><span id="live-pill-text">Sync</span>
+    </button>
+    <button class="btn btn-secondary btn-sm" onclick="openTimerModal(currentView==='event'?currentEventTab:'power')" aria-label="Timer" style="padding:7px 10px;">⏱</button>
+    <button class="btn btn-secondary btn-sm" onclick="openInfoModal()" aria-label="Anleitung" style="padding:7px 10px;">?</button>
   </div>
 </header>
 
 <div id="toast" class="toast">Gespeichert</div>
 
 <main class="main">
+  <div id="judge-warning-banner" class="judge-banner hidden">
+    <div><strong>Prüfer fehlt!</strong> Bitte Namen eintragen, bevor Werte abgenommen werden.</div>
+    <button type="button" class="btn btn-primary btn-sm" style="padding:5px 9px; font-size:12.5px;" onclick="openLiveModal()">Eintragen</button>
+  </div>
   <!-- ================= VIEW 1: ATHLETEN (EINZEL-MODUS) ================= -->
   <section id="view-athletes">
     <div id="athletes-list-container">
@@ -1610,6 +1688,84 @@
   </div>
 </div>
 
+
+<!-- Live-Sync, Session & Prüfer Modal -->
+<div id="live-modal" class="modal-backdrop" onclick="if(event.target===this) closeLiveModal()">
+  <div class="modal">
+    <div class="card-header">
+      <h3 class="card-title">Prüfer &amp; Live-Verbindung (PC)</h3>
+      <button class="btn btn-secondary btn-sm" onclick="closeLiveModal()">✕</button>
+    </div>
+
+    <div class="sub-box">
+      <div style="font-weight:700; color:#facc15; margin-bottom:6px;">1. Prüfer / Judge (Pflichtfeld)</div>
+      <div class="form-grid">
+        <div class="form-group full">
+          <label for="cfg-judge-name">Dein Name (Vor- &amp; Nachname) *</label>
+          <input type="text" id="cfg-judge-name" placeholder="z.B. Max Weber" oninput="updateJudgeInitialsPreview()">
+        </div>
+        <div class="form-group">
+          <label>Kürzel in PC-App</label>
+          <input type="text" id="cfg-judge-initials" readonly style="color:#facc15; font-weight:800; text-align:center;">
+        </div>
+        <div class="form-group">
+          <label for="cfg-station">Deine Station</label>
+          <select id="cfg-station">
+            <option value="Alle">Alle Stationen</option>
+            <option value="Strength">Strength</option>
+            <option value="Speed">Speed</option>
+            <option value="Power">Power</option>
+            <option value="Endurance">Endurance</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-box">
+      <div style="font-weight:700; color:#fca5a5; margin-bottom:6px;">2. Session, Datum &amp; Gruppe / Heat</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="cfg-session-name">Session-Name</label>
+          <input type="text" id="cfg-session-name" placeholder="z.B. EAT-KompanieA">
+        </div>
+        <div class="form-group">
+          <label for="cfg-heat">Heat / Gruppe</label>
+          <input type="text" id="cfg-heat" placeholder="z.B. Heat 1 / Gruppe A">
+        </div>
+        <div class="form-group">
+          <label for="cfg-session-date">Datum</label>
+          <input type="date" id="cfg-session-date">
+        </div>
+        <div class="form-group">
+          <label for="cfg-session-time">Uhrzeit</label>
+          <input type="time" id="cfg-session-time">
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-box">
+      <div class="row-between" style="margin-bottom:6px;">
+        <span style="font-weight:700; color:#86efac;">3. Live-Sync mit Win11-PC (Firebase)</span>
+        <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-size:12.5px; color:#f4f4f5;">
+          <input type="checkbox" id="cfg-live-enabled" style="width:18px; height:18px; accent-color:#16a34a;">
+          Aktiv
+        </label>
+      </div>
+      <div class="form-group">
+        <label for="cfg-fb-url">Firebase Datenbank-URL</label>
+        <input type="url" id="cfg-fb-url" placeholder="https://dein-projekt-default-rtdb.europe-west1.firebasedatabase.app">
+      </div>
+      <div id="live-sync-status-msg" class="muted mt-8" style="font-size:11.5px;">Noch nicht verbunden.</div>
+      <div class="form-grid mt-8">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="syncAllToFirebase(true)">⬆ Jetzt senden</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="pullStartlistFromFirebase()">⬇ Startliste laden</button>
+      </div>
+    </div>
+
+    <button type="button" class="btn btn-primary btn-block" onclick="saveLiveConfig()">✓ Speichern</button>
+  </div>
+</div>
+
 <script>
 // =========================================================
 // 1. VERIFIED SCORING TABLES (VERS. 02 — CORR. & GAP-FREE)
@@ -1823,6 +1979,13 @@ function createEmptyTestData() {
     endurance: {
       worstMin: "",
       rounds: Array.from({ length: 10 }, () => ["", "", ""])
+    },
+    comment: "",
+    judges: {
+      strength: null,
+      speed: null,
+      power: null,
+      endurance: null
     }
   };
 }
@@ -2268,6 +2431,14 @@ function renderAthleteDetail() {
       </details>
     </div>
 
+    <!-- KOMMENTAR / BESONDERHEITEN -->
+    <div class="card">
+      <div class="card-header" style="margin-bottom:6px;">
+        <div class="card-title">Kommentar / Besonderheiten</div>
+      </div>
+      <textarea rows="2" placeholder="Kurztext für Besonderheiten (z.B. Knie gezwickt, Nachholtermin)..." oninput="updateAthleteComment('${a.id}', this.value)">${escapeHtml(d.comment || "")}</textarea>
+    </div>
+
     <!-- RADAR PROFILE -->
     <div class="card">
       <div class="card-header">
@@ -2307,38 +2478,76 @@ function refreshDetailSummary(a) {
   el("det-radar").innerHTML = buildRadarSVG(s);
 }
 
+function ensureJudgeForInput() {
+  if (!liveConfig.judgeName || !liveConfig.judgeName.trim()) {
+    showToast("Bitte zuerst Prüfer-Namen eintragen!");
+    openLiveModal();
+    return false;
+  }
+  return true;
+}
+
+function stampJudge(a, disc) {
+  if (!a.data.judges) a.data.judges = { strength: null, speed: null, power: null, endurance: null };
+  a.data.judges[disc] = {
+    name: liveConfig.judgeName.trim(),
+    initials: getJudgeInitials(liveConfig.judgeName),
+    ts: new Date().toISOString(),
+    deviceId: liveConfig.deviceId
+  };
+}
+
+function updateAthleteComment(id, val) {
+  const a = state.athletes.find(x => x.id === id);
+  if (!a) return;
+  a.data.comment = val;
+  saveState();
+  queueAthleteSync(a, "comment");
+}
+
 function updateStrength(id, lift, idx, val) {
+  if (!ensureJudgeForInput()) return;
   const a = state.athletes.find(x => x.id === id);
   if (!a) return;
   a.data.strength[lift][idx] = val;
+  stampJudge(a, "strength");
   saveState();
   refreshDetailSummary(a);
   refreshEventCard(a);
+  queueAthleteSync(a, "strength");
 }
 
 function updateSpeed(id, field, val) {
+  if (!ensureJudgeForInput()) return;
   const a = state.athletes.find(x => x.id === id);
   if (!a) return;
   a.data.speed[field] = val;
+  stampJudge(a, "speed");
   saveState();
   refreshDetailSummary(a);
   refreshEventCard(a);
+  queueAthleteSync(a, "speed");
 }
 
 function updatePower(id, val) {
+  if (!ensureJudgeForInput()) return;
   const a = state.athletes.find(x => x.id === id);
   if (!a) return;
   a.data.power.reps = val;
+  stampJudge(a, "power");
   saveState();
   refreshDetailSummary(a);
   refreshEventCard(a);
+  queueAthleteSync(a, "power");
 }
 
 function addPowerReps(id, delta) {
+  if (!ensureJudgeForInput()) return;
   const a = state.athletes.find(x => x.id === id);
   if (!a) return;
   const cur = parseInt(a.data.power.reps, 10) || 0;
   a.data.power.reps = String(cur + delta);
+  stampJudge(a, "power");
   saveState();
   const inp = document.getElementById("det-pwr-input");
   if (inp) inp.value = a.data.power.reps;
@@ -2346,15 +2555,19 @@ function addPowerReps(id, delta) {
   if (evInp) evInp.value = a.data.power.reps;
   refreshDetailSummary(a);
   refreshEventCard(a);
+  queueAthleteSync(a, "power");
 }
 
 function updateEnduranceDirect(id, val) {
+  if (!ensureJudgeForInput()) return;
   const a = state.athletes.find(x => x.id === id);
   if (!a) return;
   a.data.endurance.worstMin = val;
+  stampJudge(a, "endurance");
   saveState();
   refreshDetailSummary(a);
   refreshEventCard(a);
+  queueAthleteSync(a, "endurance");
 }
 
 function updateEmomRound(id, rIdx, sIdx, val) {
@@ -2468,6 +2681,7 @@ function renderEventView() {
           </div>
         </div>
         ${bodyHtml}
+        <input type="text" class="comment-input" placeholder="Kommentar / Besonderheit..." value="${escapeHtml(d.comment || "")}" oninput="updateAthleteComment('${a.id}', this.value)">
       </div>
     `;
   }).join("");
@@ -4921,8 +5135,345 @@ function renderInfoTourStep() {
   nextBtn.textContent = (infoTourStep === INFO_TOUR_STEPS.length - 1) ? "✓ Fertig" : "Weiter →";
 }
 
+
+// =========================================================
+// 17. LIVE-SYNC (FIREBASE), HEARTBEAT, SESSION/HEAT & PRÜFER
+// =========================================================
+const LIVE_CFG_KEY = "eat_live_config_v1";
+let liveConfig = {
+  deviceId: "dev_" + Math.random().toString(36).slice(2, 10),
+  judgeName: "",
+  station: "Alle",
+  sessionName: "EAT-Test",
+  heat: "Heat 1",
+  sessionDate: new Date().toISOString().slice(0, 10),
+  sessionTime: "09:00",
+  firebaseUrl: "",
+  enabled: false
+};
+let heartbeatTimer = null;
+let syncDebounceMap = {};
+
+function getJudgeInitials(name) {
+  const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "–";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+function loadLiveConfig() {
+  try {
+    const raw = localStorage.getItem(LIVE_CFG_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      liveConfig = Object.assign(liveConfig, parsed);
+    }
+  } catch (e) {}
+  updateJudgeBannerAndPill();
+  if (liveConfig.enabled && liveConfig.firebaseUrl) {
+    startHeartbeatLoop();
+  }
+}
+
+function sanitizeKey(str) {
+  return String(str || "").trim().replace(/[^a-zA-Z0-9_\-äöüÄÖÜß]/g, "_").replace(/_+/g, "_") || "default";
+}
+
+function getSessionId() {
+  const dt = liveConfig.sessionDate || new Date().toISOString().slice(0, 10);
+  const tm = (liveConfig.sessionTime || "09:00").replace(":", "");
+  const nm = sanitizeKey(liveConfig.sessionName || "EAT");
+  return `${dt}_${tm}_${nm}`;
+}
+
+function getFirebaseBase() {
+  return String(liveConfig.firebaseUrl || "").trim().replace(/\/+$/, "");
+}
+
+function updateJudgeBannerAndPill() {
+  const banner = document.getElementById("judge-warning-banner");
+  const pill = document.getElementById("live-status-pill");
+  const pillTxt = document.getElementById("live-pill-text");
+  const hasJudge = !!(liveConfig.judgeName && liveConfig.judgeName.trim().length >= 2);
+
+  if (banner) banner.classList.toggle("hidden", hasJudge);
+  if (pill && pillTxt) {
+    if (liveConfig.enabled && getFirebaseBase()) {
+      pill.className = "live-pill " + (navigator.onLine ? "online" : "error");
+      pillTxt.textContent = navigator.onLine ? `LIVE · ${getJudgeInitials(liveConfig.judgeName)}` : "OFFLINE";
+    } else {
+      pill.className = "live-pill";
+      pillTxt.textContent = hasJudge ? getJudgeInitials(liveConfig.judgeName) : "Prüfer";
+    }
+  }
+}
+
+function updateJudgeInitialsPreview() {
+  const v = document.getElementById("cfg-judge-name").value;
+  document.getElementById("cfg-judge-initials").value = getJudgeInitials(v);
+}
+
+function openLiveModal() {
+  document.getElementById("cfg-judge-name").value = liveConfig.judgeName || "";
+  document.getElementById("cfg-station").value = liveConfig.station || "Alle";
+  document.getElementById("cfg-session-name").value = liveConfig.sessionName || "EAT-Test";
+  document.getElementById("cfg-heat").value = liveConfig.heat || "Heat 1";
+  document.getElementById("cfg-session-date").value = liveConfig.sessionDate || new Date().toISOString().slice(0, 10);
+  document.getElementById("cfg-session-time").value = liveConfig.sessionTime || "09:00";
+  document.getElementById("cfg-fb-url").value = liveConfig.firebaseUrl || "";
+  document.getElementById("cfg-live-enabled").checked = !!liveConfig.enabled;
+  updateJudgeInitialsPreview();
+  document.getElementById("live-modal").classList.add("open");
+}
+
+function closeLiveModal() {
+  document.getElementById("live-modal").classList.remove("open");
+}
+
+function saveLiveConfig() {
+  const jName = document.getElementById("cfg-judge-name").value.trim();
+  if (!jName) {
+    alert("Bitte deinen Prüfer-Namen eingeben.");
+    return;
+  }
+  liveConfig.judgeName = jName;
+  liveConfig.station = document.getElementById("cfg-station").value;
+  liveConfig.sessionName = document.getElementById("cfg-session-name").value.trim() || "EAT-Test";
+  liveConfig.heat = document.getElementById("cfg-heat").value.trim() || "Heat 1";
+  liveConfig.sessionDate = document.getElementById("cfg-session-date").value || new Date().toISOString().slice(0, 10);
+  liveConfig.sessionTime = document.getElementById("cfg-session-time").value || "09:00";
+  liveConfig.firebaseUrl = document.getElementById("cfg-fb-url").value.trim();
+  liveConfig.enabled = document.getElementById("cfg-live-enabled").checked;
+
+  localStorage.setItem(LIVE_CFG_KEY, JSON.stringify(liveConfig));
+  updateJudgeBannerAndPill();
+  closeLiveModal();
+  showToast(`Prüfer: ${jName} (${getJudgeInitials(jName)})`);
+
+  if (liveConfig.enabled && getFirebaseBase()) {
+    startHeartbeatLoop();
+    sendHeartbeat();
+    syncAllToFirebase(false);
+  } else {
+    stopHeartbeatLoop();
+  }
+}
+
+function startHeartbeatLoop() {
+  stopHeartbeatLoop();
+  heartbeatTimer = setInterval(() => {
+    if (liveConfig.enabled && getFirebaseBase() && navigator.onLine) {
+      sendHeartbeat();
+    }
+    updateJudgeBannerAndPill();
+  }, 10000);
+}
+
+function stopHeartbeatLoop() {
+  if (heartbeatTimer) { clearInterval(heartbeatTimer); heartbeatTimer = null; }
+}
+
+async function sendHeartbeat() {
+  const base = getFirebaseBase();
+  if (!base || !liveConfig.enabled || !navigator.onLine) return;
+  const sid = getSessionId();
+  const payload = {
+    deviceId: liveConfig.deviceId,
+    judgeName: liveConfig.judgeName || "Unbekannt",
+    judgeInitials: getJudgeInitials(liveConfig.judgeName),
+    station: currentView === "event" ? currentEventTab.toUpperCase() : liveConfig.station,
+    heat: liveConfig.heat || "Heat 1",
+    sessionName: liveConfig.sessionName,
+    sessionDate: liveConfig.sessionDate,
+    sessionTime: liveConfig.sessionTime,
+    lastSeen: Date.now(),
+    lastSeenIso: new Date().toISOString()
+  };
+  try {
+    const r = await fetch(`${base}/sessions/${encodeURIComponent(sid)}/devices/${encodeURIComponent(liveConfig.deviceId)}.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const st = document.getElementById("live-sync-status-msg");
+    if (st) st.textContent = r.ok ? `✓ Verbunden (${sid} · ${new Date().toLocaleTimeString()})` : `Fehler HTTP ${r.status}`;
+    // Also ensure session metadata exists
+    fetch(`${base}/sessions/${encodeURIComponent(sid)}/meta.json`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        sessionId: sid,
+        sessionName: liveConfig.sessionName,
+        sessionDate: liveConfig.sessionDate,
+        sessionTime: liveConfig.sessionTime,
+        updatedAt: Date.now()
+      })
+    }).catch(() => {});
+  } catch (e) {}
+}
+
+function buildAthleteKey(a) {
+  // Stable key across devices in same session (name + age or ID)
+  const fn = sanitizeKey(a.firstName).toLowerCase();
+  const ln = sanitizeKey(a.lastName).toLowerCase();
+  if (fn && ln && fn !== "_" && ln !== "_") return `${ln}_${fn}_${a.age || 28}`;
+  return sanitizeKey(a.id);
+}
+
+function queueAthleteSync(a, changedField) {
+  if (!liveConfig.enabled || !getFirebaseBase()) return;
+  const k = `${a.id}_${changedField}`;
+  clearTimeout(syncDebounceMap[k]);
+  syncDebounceMap[k] = setTimeout(() => pushAthleteFieldToFirebase(a, changedField), 700);
+}
+
+async function pushAthleteFieldToFirebase(a, changedField) {
+  const base = getFirebaseBase();
+  if (!base || !liveConfig.enabled || !navigator.onLine) return;
+  const sid = getSessionId();
+  const aKey = buildAthleteKey(a);
+  const s = computeAthleteScores(a);
+  const d = a.data || createEmptyTestData();
+  const jInfo = (d.judges && d.judges[changedField]) ? d.judges[changedField] : {
+    name: liveConfig.judgeName,
+    initials: getJudgeInitials(liveConfig.judgeName),
+    ts: new Date().toISOString()
+  };
+
+  const patch = {
+    id: a.id,
+    num: a.num,
+    rank: a.rank || "",
+    firstName: a.firstName,
+    lastName: a.lastName,
+    sex: a.sex,
+    age: a.age,
+    ageClass: getAgeClass(a.age),
+    heat: liveConfig.heat || "Heat 1",
+    sessionDate: liveConfig.sessionDate,
+    sessionTime: liveConfig.sessionTime,
+    sessionName: liveConfig.sessionName,
+    updatedAt: Date.now()
+  };
+
+  if (changedField === "strength" || changedField === "all") {
+    if (s.strengthTotal > 0 || changedField === "strength") {
+      patch.press = s.pressMax || "";
+      patch.squat = s.squatMax || "";
+      patch.deadlift = s.deadMax || "";
+      patch.strengthTotal = s.strengthTotal;
+      patch.strengthLvl = s.strengthLvl;
+      patch.judge_strength = jInfo;
+    }
+  }
+  if (changedField === "speed" || changedField === "all") {
+    if (s.speedSec > 0 || changedField === "speed") {
+      patch.speedMin = d.speed.min || "";
+      patch.speedSec = d.speed.sec || "";
+      patch.speedTotalSec = s.speedSec;
+      patch.speedLvl = s.speedLvl;
+      patch.judge_speed = jInfo;
+    }
+  }
+  if (changedField === "power" || changedField === "all") {
+    if (s.powerReps > 0 || changedField === "power") {
+      patch.powerReps = s.powerReps;
+      patch.powerLvl = s.powerLvl;
+      patch.judge_power = jInfo;
+    }
+  }
+  if (changedField === "endurance" || changedField === "all") {
+    if (s.endurancePts > 0 || changedField === "endurance") {
+      patch.enduranceWorstMin = s.worstMin;
+      patch.endurancePts = s.endurancePts;
+      patch.enduranceLvl = s.enduranceLvl;
+      patch.judge_endurance = jInfo;
+    }
+  }
+  if (changedField === "comment" || changedField === "all") {
+    if (d.comment !== undefined && d.comment !== "") {
+      patch.comment = d.comment;
+    }
+  }
+
+  try {
+    await fetch(`${base}/sessions/${encodeURIComponent(sid)}/athletes/${encodeURIComponent(aKey)}.json`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(patch)
+    });
+  } catch (e) {}
+}
+
+async function syncAllToFirebase(showFeedback = true) {
+  const base = getFirebaseBase();
+  if (!base) {
+    if (showFeedback) showToast("Bitte Firebase-URL eintragen");
+    return;
+  }
+  if (!navigator.onLine) {
+    if (showFeedback) showToast("Offline – wird später gesendet");
+    return;
+  }
+  await sendHeartbeat();
+  for (const a of state.athletes) {
+    await pushAthleteFieldToFirebase(a, "all");
+  }
+  if (showFeedback) showToast(`${state.athletes.length} Athleten synchronisiert!`);
+}
+
+async function pullStartlistFromFirebase() {
+  const base = getFirebaseBase();
+  if (!base) return showToast("Bitte Firebase-URL eintragen");
+  if (!navigator.onLine) return showToast("Kein Internet");
+  const sid = getSessionId();
+  try {
+    const resp = await fetch(`${base}/sessions/${encodeURIComponent(sid)}/athletes.json`);
+    const data = await resp.json();
+    if (!data) return showToast("Keine Startliste in dieser Session gefunden");
+    let added = 0;
+    Object.values(data).forEach(inc => {
+      if (!inc || (!inc.firstName && !inc.lastName)) return;
+      const fn = String(inc.firstName || "").trim().toLowerCase();
+      const ln = String(inc.lastName || "").trim().toLowerCase();
+      const exists = state.athletes.find(a =>
+        a.firstName.trim().toLowerCase() === fn && a.lastName.trim().toLowerCase() === ln
+      );
+      if (!exists) {
+        const d = createEmptyTestData();
+        if (inc.comment) d.comment = inc.comment;
+        state.athletes.push({
+          id: inc.id || ("ath_" + Date.now() + "_" + Math.floor(Math.random() * 1000)),
+          num: inc.num || state.nextNum++,
+          rank: inc.rank || "",
+          firstName: inc.firstName || "–",
+          lastName: inc.lastName || "–",
+          sex: inc.sex === "f" ? "f" : "m",
+          age: parseInt(inc.age, 10) || 28,
+          data: d
+        });
+        added++;
+      }
+    });
+    saveState();
+    renderAthletesList();
+    showToast(`${added} neue Athleten geladen`);
+  } catch (e) {
+    showToast("Fehler beim Laden");
+  }
+}
+
+window.addEventListener("online", () => {
+  updateJudgeBannerAndPill();
+  if (liveConfig.enabled && getFirebaseBase()) {
+    syncAllToFirebase(false);
+  }
+});
+window.addEventListener("offline", () => updateJudgeBannerAndPill());
+
 // Init
 loadState();
+loadLiveConfig();
 renderAthletesList();
 </script>
 <script>
