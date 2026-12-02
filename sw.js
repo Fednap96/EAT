@@ -1,4 +1,5 @@
-const CACHE_NAME = "eat-pwa-v10";
+const CACHE_NAME = "eat-pwa-v12";
+const OCR_CACHE = "eat-ocr-cache-v1";
 const ASSETS = [
   "./",
   "./index.html",
@@ -18,7 +19,9 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
+        keys
+          .filter((key) => key !== CACHE_NAME && key !== OCR_CACHE)
+          .map((key) => caches.delete(key))
       )
     )
   );
@@ -27,8 +30,31 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
-  // Never intercept external API calls (e.g. Gemini Vision API)
-  if (!event.request.url.startsWith(self.location.origin)) return;
+  const url = event.request.url;
+
+  // Cache Tesseract.js engine & German language data for full offline OCR
+  if (
+    url.startsWith("https://cdn.jsdelivr.net/npm/tesseract.js") ||
+    url.startsWith("https://tessdata.projectnaptha.com/")
+  ) {
+    event.respondWith(
+      caches.open(OCR_CACHE).then((cache) =>
+        cache.match(event.request).then((cached) => {
+          if (cached) return cached;
+          return fetch(event.request).then((response) => {
+            if (response && response.status === 200) {
+              cache.put(event.request, response.clone());
+            }
+            return response;
+          });
+        })
+      )
+    );
+    return;
+  }
+
+  // Never intercept other external API calls (e.g. Gemini API, YouTube)
+  if (!url.startsWith(self.location.origin)) return;
 
   event.respondWith(
     caches.match(event.request).then((cached) => {

@@ -746,6 +746,180 @@
     font-weight: 700;
   }
 
+
+  /* V11: Offline-OCR Progress Bar & Clipboard UI */
+  .ocr-prog-wrap {
+    width: 100%;
+    height: 8px;
+    background: #09090b;
+    border: 1px solid #3f3f46;
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+  .ocr-prog-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #dc2626 0%, #facc15 100%);
+    transition: width 0.2s ease;
+  }
+  .btn-amber {
+    background: linear-gradient(180deg, #d97706 0%, #92400e 100%);
+    border-color: #fde047 #451a03 #451a03 #fde047 !important;
+    color: #ffffff;
+  }
+  .ocr-raw-box {
+    background: #09090b;
+    border: 1px solid #3f3f46;
+    padding: 8px;
+    font-size: 11.5px;
+    color: #a1a1aa;
+    white-space: pre-wrap;
+    max-height: 120px;
+    overflow-y: auto;
+    margin-top: 6px;
+    font-family: monospace;
+  }
+
+
+  /* V12: Multi-Select Delete Bar */
+  .select-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #1c0a0a;
+    border: 2px solid #dc2626;
+    border-radius: 2px;
+    padding: 8px;
+    margin-bottom: 10px;
+  }
+  .select-bar .btn { flex: 1; font-size: 13.5px; padding: 7px 6px; }
+  .ath-select-chk {
+    width: 22px;
+    height: 22px;
+    accent-color: #dc2626;
+    flex-shrink: 0;
+    cursor: pointer;
+    margin-right: 2px;
+  }
+  .athlete-item.selected-del {
+    border-color: #ef4444 #7f1d1d #7f1d1d #ef4444;
+    background: linear-gradient(180deg, rgba(127, 29, 29, 0.42) 0%, rgba(69, 10, 10, 0.5) 100%);
+  }
+
+  /* V12: Simple Export Buttons with Touch/Hover Info */
+  .exp-row {
+    display: flex;
+    gap: 6px;
+    align-items: stretch;
+  }
+  .exp-row .exp-main-btn { flex: 1; }
+  .exp-row .exp-info-btn {
+    width: 42px;
+    flex-shrink: 0;
+    padding: 0;
+    font-size: 16px;
+    color: #facc15;
+  }
+  .exp-hint-box {
+    background: #09090b;
+    border: 2px solid #facc15;
+    border-radius: 2px;
+    padding: 9px 11px;
+    font-size: 12.5px;
+    color: #fef08a;
+    margin-bottom: 10px;
+    line-height: 1.45;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  /* V12: Visual Step-by-Step Guided Tour in Info Modal */
+  .tour-progress {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+  .tour-dot {
+    flex: 1;
+    height: 6px;
+    background: #27272a;
+    border: 1px solid #3f3f46;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .tour-dot.active {
+    background: #facc15;
+    border-color: #fde047;
+  }
+  .tour-dot.done {
+    background: #dc2626;
+    border-color: #ef4444;
+  }
+  .tour-step-badge {
+    display: inline-block;
+    background: #7f1d1d;
+    color: #facc15;
+    border: 1px solid #ef4444;
+    padding: 2px 8px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    font-family: "Big Noodle Titling", "Impact", sans-serif;
+  }
+  .tour-visual-card {
+    background: #0d0d10;
+    border: 2px solid #3f3f46;
+    border-radius: 2px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .tour-btn-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #27272a;
+  }
+  .tour-btn-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .tour-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 96px;
+    max-width: 115px;
+    padding: 5px 7px;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1.15;
+    flex-shrink: 0;
+    border: 2px solid;
+    border-radius: 2px;
+    font-family: "Big Noodle Titling", "Impact", sans-serif;
+    letter-spacing: 0.6px;
+    text-shadow: 1px 1px 0 #000;
+  }
+  .tour-chip.red { background: #991b1b; border-color: #f87171 #450a0a #450a0a #f87171; color: #fff; }
+  .tour-chip.gray { background: #27272a; border-color: #71717a #09090b #09090b #71717a; color: #f4f4f5; }
+  .tour-chip.amber { background: #92400e; border-color: #fde047 #451a03 #451a03 #fde047; color: #fff; }
+  .tour-desc {
+    font-size: 12.5px;
+    color: #e4e4e7;
+    line-height: 1.45;
+  }
+  .tour-desc strong { color: #facc15; }
+  .tour-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
 </style>
 </head>
 <body>
@@ -789,8 +963,17 @@
         <button type="button" class="btn btn-secondary btn-sm" onclick="openRosterScanMode()">📷 Liste scannen</button>
       </div>
       <div class="row-between" style="margin-bottom:8px;">
-        <span class="muted" style="font-weight:700;">ATHLETEN</span>
-        <span id="athlete-count-badge" class="badge badge-num">0</span>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="muted" style="font-weight:700;">ATHLETEN</span>
+          <span id="athlete-count-badge" class="badge badge-num">0</span>
+        </div>
+        <button type="button" id="btn-toggle-select" class="btn btn-secondary btn-sm" style="padding:4px 9px; font-size:12.5px;" onclick="toggleAthleteSelectMode()">☑ Auswählen</button>
+      </div>
+      <!-- Multi-Select Action Bar -->
+      <div id="athlete-select-bar" class="select-bar hidden">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="toggleSelectAllAthletes()">Alle</button>
+        <button type="button" id="btn-delete-selected" class="btn btn-danger btn-sm" onclick="confirmDeleteSelectedAthletes()">🗑 Löschen (0)</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="toggleAthleteSelectMode(false)">Abbrechen</button>
       </div>
       <div id="athlete-list"></div>
       <div id="empty-athletes" class="card empty-state hidden">
@@ -835,18 +1018,40 @@
     <div id="results-list"></div>
 
     <div class="card mt-12 no-print">
-      <div class="card-title" style="margin-bottom:10px;">Export &amp; Merge</div>
+      <div class="card-title" style="margin-bottom:8px;">Daten &amp; Auswertung</div>
+      <div id="export-hint-box" class="exp-hint-box">
+        Tippe auf ⓘ oder berühre einen Button für eine kurze Erklärung.
+      </div>
       <div style="display:flex; flex-direction:column; gap:8px;">
-        <button class="btn btn-primary btn-block" onclick="shareOrExportJSON()">1. Teilen (.json)</button>
-        <button class="btn btn-secondary btn-block" onclick="document.getElementById('merge-file').click()">2. Zusammenführen (Merge)</button>
-        <button class="btn btn-secondary btn-block" onclick="exportCSV()">3. Excel-Export (.csv)</button>
+        <div class="exp-row">
+          <button type="button" class="btn btn-primary exp-main-btn"
+            onmouseenter="showExportHint('send')" ontouchstart="showExportHint('send')" onfocus="showExportHint('send')"
+            onclick="shareOrExportJSON()">1. Ergebnisse senden</button>
+          <button type="button" class="btn btn-secondary exp-info-btn" onclick="showExportHint('send')" aria-label="Info zu Ergebnisse senden">ⓘ</button>
+        </div>
+        <div class="exp-row">
+          <button type="button" class="btn btn-secondary exp-main-btn"
+            onmouseenter="showExportHint('combine')" ontouchstart="showExportHint('combine')" onfocus="showExportHint('combine')"
+            onclick="document.getElementById('merge-file').click()">2. Handys zusammenlegen</button>
+          <button type="button" class="btn btn-secondary exp-info-btn" onclick="showExportHint('combine')" aria-label="Info zu Handys zusammenlegen">ⓘ</button>
+        </div>
+        <div class="exp-row">
+          <button type="button" class="btn btn-secondary exp-main-btn"
+            onmouseenter="showExportHint('excel')" ontouchstart="showExportHint('excel')" onfocus="showExportHint('excel')"
+            onclick="exportCSV()">3. Für Excel speichern</button>
+          <button type="button" class="btn btn-secondary exp-info-btn" onclick="showExportHint('excel')" aria-label="Info zu Für Excel speichern">ⓘ</button>
+        </div>
       </div>
 
       <details class="mt-12">
-        <summary style="cursor:pointer; font-size:12px; color:#a1a1aa; font-weight:600;">Erweitert</summary>
+        <summary style="cursor:pointer; font-size:12px; color:#a1a1aa; font-weight:600;">Weitere Optionen</summary>
         <div class="form-grid mt-8">
-          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('import-file').click()">Liste ersetzen</button>
-          <button class="btn btn-danger btn-sm" onclick="clearAllData()">Alles löschen</button>
+          <button type="button" class="btn btn-secondary btn-sm"
+            onmouseenter="showExportHint('replace')" ontouchstart="showExportHint('replace')" onfocus="showExportHint('replace')"
+            onclick="document.getElementById('import-file').click()">Startliste laden</button>
+          <button type="button" class="btn btn-danger btn-sm"
+            onmouseenter="showExportHint('clear')" ontouchstart="showExportHint('clear')" onfocus="showExportHint('clear')"
+            onclick="clearAllData()">Alle Daten löschen</button>
         </div>
       </details>
 
@@ -895,6 +1100,9 @@
               🖼️ Galerie
             </button>
           </div>
+          <button type="button" class="btn btn-amber btn-sm btn-block mt-8" onclick="importRosterFromClipboard()">
+            📋 Aus Zwischenablage (Lens / Text)
+          </button>
           <input type="file" id="roster-cam-input" accept="image/*" capture="environment" class="hidden" onchange="handleRosterFile(event)">
           <input type="file" id="roster-gal-input" accept="image/*" class="hidden" onchange="handleRosterFile(event)">
         </div>
@@ -904,24 +1112,25 @@
           <div class="scan-preview-wrap">
             <img id="roster-preview-img" class="scan-preview-img" alt="Vorschau Teilnehmerliste" onclick="this.classList.toggle('zoomed')">
           </div>
-          <div class="muted" style="text-align:center; font-size:11.5px; margin-bottom:10px;">Tipp: Bild antippen zum Vergrößern / Verkleinern</div>
+          <div class="muted" style="text-align:center; font-size:11.5px; margin-bottom:10px;">Bild antippen zum Zoomen</div>
 
           <div id="roster-status-box" class="scan-status info hidden"></div>
 
           <div class="form-grid">
-            <button type="button" id="btn-run-roster-scan" class="btn btn-primary" onclick="runRosterAiScan()">✨ Auslesen</button>
-            <button type="button" class="btn btn-secondary" onclick="addEmptyRosterRow(true)">+ Manuell hinzufügen</button>
+            <button type="button" id="btn-run-roster-ocr" class="btn btn-primary" onclick="runRosterOfflineOcr()">🔍 Offline-OCR</button>
+            <button type="button" id="btn-run-roster-scan" class="btn btn-secondary" onclick="runRosterAiScan()">✨ KI-Scan (API)</button>
           </div>
+          <button type="button" class="btn btn-secondary btn-sm btn-block mt-8" onclick="addEmptyRosterRow(true)">+ Manuell hinzufügen</button>
         </div>
 
-        <!-- Offline Text Paste Fallback (e.g. from WhatsApp / Mail) -->
-        <details class="mt-12">
-          <summary style="cursor:pointer; font-size:12.5px; color:#a1a1aa; font-weight:600;">Text einfügen (Offline)</summary>
+        <!-- Offline Text Paste Fallback (e.g. from Google Lens / WhatsApp / Mail) -->
+        <details id="roster-paste-details" class="mt-12">
+          <summary style="cursor:pointer; font-size:12.5px; color:#a1a1aa; font-weight:600;">Text einfügen / OCR-Rohtext (Offline)</summary>
           <div class="muted mt-8" style="font-size:11.5px; margin-bottom:6px;">
             Eine Person pro Zeile, z. B.: <em>OFw Max Mustermann, 29, m</em> oder <em>Keller, Sarah, 27, w</em>
           </div>
           <textarea id="roster-paste-text" rows="4" placeholder="OFw Lukas Weber, 31, m&#10;HptFw Sarah Keller, 27, w&#10;HG Tom Schmidt, 24"></textarea>
-          <button type="button" class="btn btn-secondary btn-sm btn-block mt-8" onclick="parsePastedRoster()">Text-Liste einlesen (Offline)</button>
+          <button type="button" class="btn btn-secondary btn-sm btn-block mt-8" onclick="parsePastedRoster()">Text-Liste einlesen</button>
         </details>
       </div>
 
@@ -958,6 +1167,9 @@
             🖼️ Galerie
           </button>
         </div>
+        <button type="button" class="btn btn-amber btn-sm btn-block mt-8" onclick="importSheetFromClipboard()">
+          📋 Aus Zwischenablage (Lens / Text)
+        </button>
         <input type="file" id="scan-cam-input" accept="image/*" capture="environment" class="hidden" onchange="handleScanFile(event)">
         <input type="file" id="scan-gal-input" accept="image/*" class="hidden" onchange="handleScanFile(event)">
       </div>
@@ -967,15 +1179,23 @@
         <div class="scan-preview-wrap">
           <img id="scan-preview-img" class="scan-preview-img" alt="Vorschau Wertungsblatt" onclick="this.classList.toggle('zoomed')">
         </div>
-        <div class="muted" style="text-align:center; font-size:11.5px; margin-bottom:10px;">Tipp: Bild antippen zum Vergrößern / Verkleinern</div>
+        <div class="muted" style="text-align:center; font-size:11.5px; margin-bottom:10px;">Bild antippen zum Zoomen</div>
 
         <div id="scan-status-box" class="scan-status info hidden"></div>
 
         <div class="form-grid">
-          <button type="button" id="btn-run-ai-scan" class="btn btn-primary" onclick="runAiScan()">✨ Auslesen</button>
-          <button type="button" class="btn btn-secondary" onclick="openManualFromPhoto()">Manuell abtippen</button>
+          <button type="button" id="btn-run-sheet-ocr" class="btn btn-primary" onclick="runSheetOfflineOcr()">🔍 Offline-OCR</button>
+          <button type="button" id="btn-run-ai-scan" class="btn btn-secondary" onclick="runAiScan()">✨ KI-Scan (API)</button>
         </div>
+        <button type="button" class="btn btn-secondary btn-sm btn-block mt-8" onclick="openManualFromPhoto()">Manuell abtippen</button>
       </div>
+
+      <!-- Offline Text Paste Fallback for Wertungsblatt -->
+      <details id="sheet-paste-details" class="mt-12">
+        <summary style="cursor:pointer; font-size:12.5px; color:#a1a1aa; font-weight:600;">Text einfügen / OCR-Rohtext (Offline)</summary>
+        <textarea id="sheet-paste-text" rows="4" class="mt-8" placeholder="Text aus Google Lens hier einfügen..."></textarea>
+        <button type="button" class="btn btn-secondary btn-sm btn-block mt-8" onclick="parsePastedSheet()">Text auswerten</button>
+      </details>
     </div>
 
     <!-- Review & Confirm Form -->
@@ -1159,18 +1379,20 @@
       </div>
     </div>
     </div>
-    <!-- Compact API Key Setup at bottom -->
+    <!-- Compact API Key Setup + Test Button at bottom -->
     <div class="card" style="padding:10px 12px;">
       <details id="scan-api-details">
         <summary style="cursor:pointer; font-size:12.5px; font-weight:700; display:flex; align-items:center; justify-content:space-between;">
-          <span>KI-Scan API-Key</span>
-          <span id="api-key-status-badge" class="badge lvl-0" style="font-size:10.5px;">Fehlt</span>
+          <span>KI-Scan API-Key (Optional)</span>
+          <span id="api-key-status-badge" class="badge lvl-0" style="font-size:10.5px;">Optional</span>
         </summary>
         <div style="display:flex; gap:6px; margin-top:8px;">
           <input type="password" id="gemini-api-key" placeholder="AIzaSy..." autocomplete="off">
           <button type="button" class="btn btn-primary btn-sm" onclick="saveApiKey()">OK</button>
+          <button type="button" id="btn-test-api" class="btn btn-secondary btn-sm" onclick="testGeminiApiKey()">Testen</button>
         </div>
-        <div class="muted mt-8" style="font-size:11px;">Key: aistudio.google.com/apikey</div>
+        <div id="api-test-result" class="scan-status info hidden mt-8" style="margin-bottom:0; font-size:12px;"></div>
+        <div class="muted mt-8" style="font-size:11px;">Ohne Key läuft automatisch Offline-OCR (Tesseract.js). Key: aistudio.google.com/apikey</div>
       </details>
     </div>
   </section>
@@ -1320,42 +1542,21 @@
 </div>
 
 
-<!-- Step-by-Step Info Modal -->
+<!-- Visual Step-by-Step Guided Info Modal -->
 <div id="info-modal" class="modal-backdrop" onclick="if(event.target===this) closeInfoModal()">
   <div class="modal">
-    <div class="card-header">
-      <h3 class="card-title">Kurzanleitung – Eller Athletik Test</h3>
+    <div class="card-header" style="margin-bottom:8px;">
+      <h3 class="card-title">App-Führung (Schritt für Schritt)</h3>
       <button class="btn btn-secondary btn-sm" onclick="closeInfoModal()">✕</button>
     </div>
 
-    <div class="sub-box">
-      <div style="font-weight:700; color:#fca5a5; margin-bottom:6px;">A) Betrieb mit 1 Gerät (einfach)</div>
-      <ol style="margin:0; padding-left:18px; font-size:13px; color:#e2e8f0; line-height:1.55;">
-        <li>Oben rechts auf <strong>+ Athlet</strong> tippen und Teilnehmer anlegen.</li>
-        <li>Im Tab <strong>Athleten</strong> einen Namen antippen für alle 4 Tests – oder im Tab <strong>Event</strong> stationsweise arbeiten.</li>
-        <li>Im Tab <strong>Auswertung</strong> siehst du sofort Rangliste, Level und Excel-Export.</li>
-      </ol>
-    </div>
+    <div id="tour-progress" class="tour-progress"></div>
+    <div id="tour-step-content"></div>
 
-    <div class="sub-box">
-      <div style="font-weight:700; color:#93c5fd; margin-bottom:6px;">B) Mehrere Geräte / Stationen (Offline-Merge)</div>
-      <ol style="margin:0; padding-left:18px; font-size:13px; color:#e2e8f0; line-height:1.55;">
-        <li><strong>Vor dem Test (Hauptgerät):</strong> Alle Athleten anlegen. Unter <em>Auswertung</em> auf <strong>1. Startliste teilen</strong> tippen und per WhatsApp / Quick Share an alle Prüfer senden.</li>
-        <li><strong>Start (Stationsgeräte):</strong> Prüfer öffnen <em>Auswertung → Erweitert → Liste ersetzen</em> und laden die Startliste.</li>
-        <li><strong>Während des Tests:</strong> Jeder Prüfer wechselt in den Tab <strong>Event</strong>, wählt seine Station (z. B. Strength) und trägt nur seine Werte ein (100 % offline).</li>
-        <li><strong>Nach dem Test:</strong> Jeder Prüfer tippt unter <em>Auswertung</em> auf <strong>1. Ergebnisse teilen</strong> und schickt die Datei zurück ans Hauptgerät.</li>
-        <li><strong>Zusammenführen (Hauptgerät):</strong> Auf <strong>2. Ergebnisse zusammenführen (Merge)</strong> tippen und alle erhaltenen Dateien auswählen. Die App kombiniert alle Stationen automatisch, ohne etwas zu überschreiben.</li>
-      </ol>
+    <div class="tour-nav">
+      <button type="button" id="tour-prev-btn" class="btn btn-secondary btn-sm" onclick="stepInfoTour(-1)">← Zurück</button>
+      <button type="button" id="tour-next-btn" class="btn btn-primary btn-sm" onclick="stepInfoTour(1)">Weiter →</button>
     </div>
-
-    <div class="sub-box" style="margin-bottom:12px;">
-      <div style="font-weight:700; color:#86efac; margin-bottom:4px;">C) Aufnahme- &amp; Scan-Modus</div>
-      <div style="font-size:13px; color:#e2e8f0; line-height:1.5;">
-        Im Tab <strong>Scan</strong> kannst du unter <strong>1. Aufnahme (Liste)</strong> eine komplette schriftliche Teilnehmerliste abfotografieren (oder als Text einfügen), kurz bestätigen und alle Athleten mit einem Tipp anlegen. Unter <strong>2. Wertungsblatt</strong> liest du ausgefüllte Einzelbögen aus.
-      </div>
-    </div>
-
-    <button class="btn btn-primary btn-block" onclick="closeInfoModal()">Verstanden</button>
   </div>
 </div>
 
@@ -1399,11 +1600,12 @@
       <button type="button" id="timer-start-btn" class="btn btn-primary" onclick="toggleTimer()">▶ Start</button>
       <button type="button" class="btn btn-secondary" onclick="resetTimer()">↺ Reset</button>
     </div>
-    <div class="row-between mt-12" style="justify-content:center;">
+    <div class="row-between mt-12" style="justify-content:space-between; gap:8px;">
       <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-size:12.5px;">
         <input type="checkbox" id="timer-sound-toggle" checked style="width:auto;">
-        Akustische Signaltöne aktiv (3-2-1-Wechsel)
+        Lautes Signal (3-2-1 &amp; Horn)
       </label>
+      <button type="button" class="btn btn-amber btn-sm" style="padding:4px 10px;" onclick="playAggressiveSignal('switch')">🔊 Test</button>
     </div>
   </div>
 </div>
@@ -1769,27 +1971,104 @@ function fmtNum(n) {
   return "#" + String(n).padStart(2, "0");
 }
 
+let athleteSelectMode = false;
+let selectedAthleteIds = new Set();
+
+function toggleAthleteSelectMode(forceVal) {
+  if (state.athletes.length === 0) {
+    athleteSelectMode = false;
+    selectedAthleteIds.clear();
+    renderAthletesList();
+    return;
+  }
+  athleteSelectMode = (typeof forceVal === "boolean") ? forceVal : !athleteSelectMode;
+  if (!athleteSelectMode) selectedAthleteIds.clear();
+  renderAthletesList();
+}
+
+function toggleSelectAthlete(id, ev) {
+  if (ev) ev.stopPropagation();
+  if (selectedAthleteIds.has(id)) selectedAthleteIds.delete(id);
+  else selectedAthleteIds.add(id);
+  renderAthletesList();
+}
+
+function toggleSelectAllAthletes() {
+  if (selectedAthleteIds.size === state.athletes.length) {
+    selectedAthleteIds.clear();
+  } else {
+    state.athletes.forEach(a => selectedAthleteIds.add(a.id));
+  }
+  renderAthletesList();
+}
+
+function confirmDeleteSelectedAthletes() {
+  const count = selectedAthleteIds.size;
+  if (count === 0) {
+    showToast("Bitte erst Athleten antippen");
+    return;
+  }
+  const names = state.athletes
+    .filter(a => selectedAthleteIds.has(a.id))
+    .slice(0, 5)
+    .map(a => `${a.rank ? a.rank + " " : ""}${a.firstName} ${a.lastName}`)
+    .join(", ");
+  const extra = count > 5 ? ` und ${count - 5} weitere` : "";
+  const msg = count === 1
+    ? `Diesen Athleten wirklich löschen?
+
+${names}`
+    : `Wirklich ${count} ausgewählte Athleten dauerhaft löschen?
+
+${names}${extra}`;
+  if (!confirm(msg)) return;
+
+  state.athletes = state.athletes.filter(a => !selectedAthleteIds.has(a.id));
+  selectedAthleteIds.clear();
+  athleteSelectMode = false;
+  saveState();
+  showToast(`${count} Athlet${count === 1 ? "" : "en"} gelöscht`);
+  renderAthletesList();
+}
+
 function renderAthletesList() {
   document.getElementById("athletes-list-container").classList.remove("hidden");
   document.getElementById("athlete-detail-container").classList.add("hidden");
 
   const listEl = document.getElementById("athlete-list");
   const emptyEl = document.getElementById("empty-athletes");
-  document.getElementById("athlete-count-badge").textContent = `${state.athletes.length} Athlet${state.athletes.length === 1 ? '' : 'en'}`;
+  const selBar = document.getElementById("athlete-select-bar");
+  const selBtn = document.getElementById("btn-toggle-select");
+  const delBtn = document.getElementById("btn-delete-selected");
+
+  document.getElementById("athlete-count-badge").textContent = `${state.athletes.length}`;
 
   if (state.athletes.length === 0) {
+    athleteSelectMode = false;
+    selectedAthleteIds.clear();
+    if (selBar) selBar.classList.add("hidden");
+    if (selBtn) selBtn.classList.add("hidden");
     listEl.innerHTML = "";
     emptyEl.classList.remove("hidden");
     return;
   }
   emptyEl.classList.add("hidden");
+  if (selBtn) {
+    selBtn.classList.remove("hidden");
+    selBtn.textContent = athleteSelectMode ? "✕ Fertig" : "☑ Auswählen";
+  }
+  if (selBar) selBar.classList.toggle("hidden", !athleteSelectMode);
+  if (delBtn) delBtn.textContent = `🗑 Löschen (${selectedAthleteIds.size})`;
 
   listEl.innerHTML = state.athletes.map(a => {
     const s = computeAthleteScores(a);
     const fullName = `${a.rank ? a.rank + ' ' : ''}${a.firstName} ${a.lastName}`;
+    const isSel = selectedAthleteIds.has(a.id);
+    const clickAction = athleteSelectMode ? `toggleSelectAthlete('${a.id}')` : `openAthleteDetail('${a.id}')`;
     return `
-      <div class="athlete-item" onclick="openAthleteDetail('${a.id}')">
+      <div class="athlete-item ${athleteSelectMode && isSel ? 'selected-del' : ''}" onclick="${clickAction}">
         <div class="athlete-left">
+          ${athleteSelectMode ? `<input type="checkbox" class="ath-select-chk" ${isSel ? 'checked' : ''} onclick="toggleSelectAthlete('${a.id}', event)">` : ''}
           <div class="athlete-num">${fmtNum(a.num)}</div>
           <div style="min-width:0;">
             <div class="athlete-name">${escapeHtml(fullName)}</div>
@@ -2551,7 +2830,7 @@ function updateApiKeyBadge(key) {
     b.textContent = "Aktiv";
   } else {
     b.className = "badge lvl-0";
-    b.textContent = "Nicht hinterlegt";
+    b.textContent = "Optional";
   }
 }
 
@@ -2628,14 +2907,12 @@ function handleScanFile(e) {
       document.getElementById("scan-preview-area").classList.remove("hidden");
       setScanStatus(null, "");
 
-      // Auto-trigger AI scan if API key is present
+      // Auto-trigger: API if key present & online (with auto-fallback), else Offline-OCR
       const key = (localStorage.getItem(API_KEY_STORAGE) || "").trim();
       if (key.length > 10 && navigator.onLine) {
-        runAiScan();
-      } else if (!key) {
-        setScanStatus("info", "Kein Gemini API-Key hinterlegt. Tippe auf <strong>Manuell abtippen</strong> oder hinterlege oben deinen kostenlosen Key für automatisches Auslesen.");
+        runAiScan(true);
       } else {
-        setScanStatus("info", "Offline erkannt. Tippe auf <strong>Manuell abtippen</strong> oder scanne später mit Internetverbindung.");
+        runSheetOfflineOcr();
       }
     };
     img.src = ev.target.result;
@@ -2651,7 +2928,7 @@ function openManualFromPhoto() {
   document.getElementById("scan-review-card").scrollIntoView({ behavior: "smooth" });
 }
 
-async function runAiScan() {
+async function runAiScan(autoFallback = false) {
   const apiKey = (localStorage.getItem(API_KEY_STORAGE) || "").trim();
   if (!apiKey) {
     document.getElementById("scan-api-details").open = true;
@@ -2732,7 +3009,12 @@ Extrahiere alle lesbaren Werte und gib AUSSCHLIESSLICH ein gültiges JSON-Objekt
   btn.disabled = false;
 
   if (!resultJson) {
-    setScanStatus("err", `Scan fehlgeschlagen: ${escapeHtml(lastErr)}. Du kannst den Key prüfen oder „Manuell abtippen“ nutzen.`);
+    if (autoFallback) {
+      setScanStatus("info", `KI-API nicht erreichbar (${escapeHtml(lastErr)}). Starte automatisch Offline-OCR...`);
+      runSheetOfflineOcr();
+      return;
+    }
+    setScanStatus("err", `KI-API Fehler: ${escapeHtml(lastErr)}. Nutze <strong>Offline-OCR</strong> oder prüfe den Key unten über „Testen“.`);
     return;
   }
 
@@ -2877,13 +3159,7 @@ function commitScannedAthlete() {
 // =========================================================
 // 11. INFO-MODAL, TEILEN & SMART JSON-MERGE (OFFLINE)
 // =========================================================
-function openInfoModal() {
-  document.getElementById("info-modal").classList.add("open");
-}
 
-function closeInfoModal() {
-  document.getElementById("info-modal").classList.remove("open");
-}
 
 async function shareOrExportJSON() {
   const jsonStr = JSON.stringify(state, null, 2);
@@ -3438,23 +3714,84 @@ let timerInterval = null;
 let timerElapsedSec = 0;
 let audioCtx = null;
 
-function playBeep(freq = 880, dur = 0.15) {
+function makeDistortionCurve(amount = 40) {
+  const n = 256, curve = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const x = (i * 2) / n - 1;
+    curve[i] = ((3 + amount) * x * 20 * (Math.PI / 180)) / (Math.PI + amount * Math.abs(x));
+  }
+  return curve;
+}
+
+function playAggressiveSignal(kind = "tick") {
   const chk = document.getElementById("timer-sound-toggle");
   if (chk && !chk.checked) return;
   try {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === "suspended") audioCtx.resume();
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = "sine";
-    osc.frequency.value = freq;
-    gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start();
-    osc.stop(audioCtx.currentTime + dur);
+    const now = audioCtx.currentTime;
+
+    // Master chain: WaveShaper (aggression) -> Compressor (max loudness) -> Destination
+    const shaper = audioCtx.createWaveShaper();
+    shaper.curve = makeDistortionCurve(kind === "tick" ? 28 : 55);
+    const comp = audioCtx.createDynamicsCompressor();
+    comp.threshold.value = -12;
+    comp.knee.value = 6;
+    comp.ratio.value = 14;
+    comp.attack.value = 0.002;
+    comp.release.value = 0.08;
+    const master = audioCtx.createGain();
+    master.gain.value = 1.0;
+
+    shaper.connect(comp);
+    comp.connect(master);
+    master.connect(audioCtx.destination);
+
+    const fireTone = (freqs, type, startOffset, dur, vol) => {
+      freqs.forEach(f => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(f, now + startOffset);
+        g.gain.setValueAtTime(0.001, now + startOffset);
+        g.gain.linearRampToValueAtTime(vol, now + startOffset + 0.01);
+        g.gain.setValueAtTime(vol, now + startOffset + Math.max(0.02, dur - 0.03));
+        g.gain.exponentialRampToValueAtTime(0.001, now + startOffset + dur);
+        osc.connect(g);
+        g.connect(shaper);
+        osc.start(now + startOffset);
+        osc.stop(now + startOffset + dur + 0.02);
+      });
+    };
+
+    if (kind === "tick") {
+      // Sharp, aggressive high countdown beep (3-2-1)
+      fireTone([980, 1470], "square", 0, 0.16, 0.85);
+    } else if (kind === "start") {
+      // Punchy double-chirp GO signal
+      fireTone([520, 780], "sawtooth", 0, 0.14, 0.9);
+      fireTone([880, 1320], "sawtooth", 0.15, 0.28, 0.95);
+    } else if (kind === "switch") {
+      // Loud gym buzzer / airhorn for station change
+      fireTone([440, 466, 880], "sawtooth", 0, 0.55, 1.0);
+    } else if (kind === "finish") {
+      // Triple aggressive finish horn
+      fireTone([440, 466, 880], "sawtooth", 0.00, 0.32, 1.0);
+      fireTone([440, 466, 880], "sawtooth", 0.38, 0.32, 1.0);
+      fireTone([330, 440, 660], "sawtooth", 0.76, 0.65, 1.0);
+    }
+    if (navigator.vibrate) {
+      if (kind === "tick") navigator.vibrate(70);
+      else if (kind === "switch" || kind === "start") navigator.vibrate([180, 60, 180]);
+      else navigator.vibrate([250, 80, 250, 80, 400]);
+    }
   } catch (e) {}
+}
+
+function playBeep(freq = 880, dur = 0.15) {
+  if (dur >= 0.45) playAggressiveSignal("finish");
+  else if (dur >= 0.22) playAggressiveSignal("switch");
+  else playAggressiveSignal("tick");
 }
 
 function openTimerModal(station) {
@@ -3499,7 +3836,7 @@ function toggleTimer() {
     updateTimerUI();
     return;
   }
-  playBeep(660, 0.12);
+  playAggressiveSignal("start");
   timerRunning = true;
   document.getElementById("timer-start-btn").textContent = "⏸ Pause";
   timerInterval = setInterval(tickTimer, 1000);
@@ -3737,11 +4074,9 @@ function handleRosterFile(e) {
 
       const key = (localStorage.getItem(API_KEY_STORAGE) || "").trim();
       if (key.length > 10 && navigator.onLine) {
-        runRosterAiScan();
-      } else if (!key) {
-        setRosterStatus("info", "Kein Gemini API-Key hinterlegt. Hinterlege oben deinen kostenlosen Key für automatisches Auslesen oder nutze „+ Manuell hinzufügen“ / Text-Import.");
+        runRosterAiScan(true);
       } else {
-        setRosterStatus("info", "Offline erkannt. Nutze den Text-Import oder scanne das Foto später mit Internetverbindung.");
+        runRosterOfflineOcr();
       }
     };
     img.src = ev.target.result;
@@ -3750,7 +4085,7 @@ function handleRosterFile(e) {
   e.target.value = "";
 }
 
-async function runRosterAiScan() {
+async function runRosterAiScan(autoFallback = false) {
   const apiKey = (localStorage.getItem(API_KEY_STORAGE) || "").trim();
   if (!apiKey) {
     document.getElementById("scan-api-details").open = true;
@@ -3830,7 +4165,12 @@ Ignoriere Tabellenüberschriften, leere Zeilen und Unterschriften. Gib AUSSCHLIE
   btn.disabled = false;
 
   if (!resultJson || !Array.isArray(resultJson.participants)) {
-    setRosterStatus("err", `Listen-Scan fehlgeschlagen: ${escapeHtml(lastErr || "Keine Liste erkannt")}.`);
+    if (autoFallback) {
+      setRosterStatus("info", `KI-API nicht erreichbar (${escapeHtml(lastErr || "Fehler")}). Starte automatisch Offline-OCR...`);
+      runRosterOfflineOcr();
+      return;
+    }
+    setRosterStatus("err", `KI-API Fehler: ${escapeHtml(lastErr || "Keine Liste erkannt")}. Nutze <strong>Offline-OCR</strong> oder prüfe den Key unten über „Testen“.`);
     return;
   }
 
@@ -4063,6 +4403,522 @@ function commitRosterAthletes() {
   document.getElementById("roster-paste-text").value = "";
 
   switchView("athletes");
+}
+
+
+// =========================================================
+// 15. KOMBI-LÖSUNG: OFFLINE-OCR (TESSERACT.JS), ZWISCHENABLAGE & API-TEST
+// =========================================================
+let tesseractLoadPromise = null;
+
+function ensureTesseractLoaded() {
+  if (window.Tesseract) return Promise.resolve(window.Tesseract);
+  if (tesseractLoadPromise) return tesseractLoadPromise;
+  tesseractLoadPromise = new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+    s.async = true;
+    s.onload = () => window.Tesseract ? resolve(window.Tesseract) : reject(new Error("Tesseract nicht geladen"));
+    s.onerror = () => {
+      tesseractLoadPromise = null;
+      reject(new Error("Offline-OCR Engine konnte nicht geladen werden (für den allerersten Start wird einmalig Internet benötigt)."));
+    };
+    document.head.appendChild(s);
+  });
+  return tesseractLoadPromise;
+}
+
+// Preprocess image (grayscale + contrast boost) for better OCR accuracy
+function preprocessBase64ForOcr(base64Str, mime) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement("canvas");
+      c.width = img.width;
+      c.height = img.height;
+      const ctx = c.getContext("2d");
+      ctx.drawImage(img, 0, 0);
+      try {
+        const imgData = ctx.getImageData(0, 0, c.width, c.height);
+        const d = imgData.data;
+        const contrast = 1.35;
+        const intercept = 128 * (1 - contrast);
+        for (let i = 0; i < d.length; i += 4) {
+          let gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+          gray = Math.max(0, Math.min(255, gray * contrast + intercept));
+          d[i] = d[i + 1] = d[i + 2] = gray;
+        }
+        ctx.putImageData(imgData, 0, 0);
+      } catch (e) {}
+      resolve(c.toDataURL("image/jpeg", 0.92));
+    };
+    img.onerror = () => resolve(`data:${mime};base64,${base64Str}`);
+    img.src = `data:${mime};base64,${base64Str}`;
+  });
+}
+
+async function runTesseractOcr(base64Str, mime, onProgress) {
+  const Tesseract = await ensureTesseractLoaded();
+  const preppedUrl = await preprocessBase64ForOcr(base64Str, mime);
+  const res = await Tesseract.recognize(preppedUrl, "deu", {
+    logger: m => {
+      if (onProgress && m) {
+        const pct = Math.round((m.progress || 0) * 100);
+        let label = "Offline-OCR läuft...";
+        if (m.status === "loading tesseract core") label = "OCR-Engine wird geladen...";
+        else if (m.status === "loading language traineddata") label = "Sprachpaket Deutsch wird geladen (einmalig)...";
+        else if (m.status === "recognizing text") label = `Text wird erkannt (${pct}%)...`;
+        onProgress(label, pct);
+      }
+    }
+  });
+  return (res && res.data && res.data.text) ? res.data.text : "";
+}
+
+function renderOcrProgressHtml(label, pct) {
+  return `
+    <div><span class="spinner"></span>${escapeHtml(label)}</div>
+    <div class="ocr-prog-wrap"><div class="ocr-prog-bar" style="width:${Math.max(4, pct)}%;"></div></div>
+  `;
+}
+
+// --- A) OFFLINE-OCR FÜR TEILNEHMERLISTE ---
+async function runRosterOfflineOcr() {
+  if (!currentRosterBase64) {
+    setRosterStatus("err", "Bitte zuerst ein Foto der Teilnehmerliste aufnehmen.");
+    return;
+  }
+  const btn = document.getElementById("btn-run-roster-ocr");
+  if (btn) btn.disabled = true;
+  setRosterStatus("info", renderOcrProgressHtml("Offline-OCR startet...", 5));
+
+  try {
+    const rawText = await runTesseractOcr(currentRosterBase64, currentRosterMime, (lbl, pct) => {
+      setRosterStatus("info", renderOcrProgressHtml(lbl, pct));
+    });
+    const cleaned = rawText.split(/\r?\n/).map(l => l.trim()).filter(l => l.length >= 2).join("\n");
+    document.getElementById("roster-paste-text").value = cleaned;
+
+    if (!cleaned) {
+      setRosterStatus("err", "Kein Text erkannt. Tipp: Foto über Google Lens öffnen, Text kopieren und oben auf „📋 Aus Zwischenablage“ tippen.");
+      return;
+    }
+
+    parsePastedRoster();
+    if (rosterDrafts.length > 0) {
+      setRosterStatus("ok", `✓ Offline-OCR fertig: ${rosterDrafts.length} Einträge erkannt! Bitte unten prüfen &amp; bestätigen.`);
+    } else {
+      document.getElementById("roster-paste-details").open = true;
+      setRosterStatus("info", "Text wurde ausgelesen, aber keine eindeutigen Namen zugeordnet. Du kannst den Rohtext unten kurz anpassen.");
+    }
+  } catch (err) {
+    setRosterStatus("err", `Offline-OCR Fehler: ${escapeHtml(err.message || err)}. Alternativ: „📋 Aus Zwischenablage“ mit Google Lens nutzen.`);
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+// --- B) OFFLINE-OCR FÜR WERTUNGSBLATT ---
+async function runSheetOfflineOcr() {
+  if (!currentScanBase64) {
+    setScanStatus("err", "Bitte zuerst ein Foto vom Wertungsblatt aufnehmen.");
+    return;
+  }
+  const btn = document.getElementById("btn-run-sheet-ocr");
+  if (btn) btn.disabled = true;
+  setScanStatus("info", renderOcrProgressHtml("Offline-OCR startet...", 5));
+
+  try {
+    const rawText = await runTesseractOcr(currentScanBase64, currentScanMime, (lbl, pct) => {
+      setScanStatus("info", renderOcrProgressHtml(lbl, pct));
+    });
+    const ta = document.getElementById("sheet-paste-text");
+    if (ta) ta.value = rawText.trim();
+
+    if (!rawText.trim()) {
+      setScanStatus("err", "Kein Text erkannt. Tipp: Google Lens nutzen und oben auf „📋 Aus Zwischenablage“ tippen.");
+      return;
+    }
+
+    const parsed = parseScoreSheetText(rawText);
+    fillScanForm(parsed);
+    setScanStatus("ok", "✓ Offline-OCR fertig! Erkannte Werte unten kurz kontrollieren &amp; speichern.");
+    document.getElementById("scan-review-card").scrollIntoView({ behavior: "smooth" });
+  } catch (err) {
+    setScanStatus("err", `Offline-OCR Fehler: ${escapeHtml(err.message || err)}. Alternativ „📋 Aus Zwischenablage“ oder „Manuell abtippen“ nutzen.`);
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+// Smart parser for German EAT Protokollbogen text (from Tesseract or Google Lens)
+function parseScoreSheetText(rawText) {
+  const txt = String(rawText || "");
+  const res = {
+    rank: null, firstName: null, lastName: null, age: null, sex: "m",
+    press_max_kg: null, squat_max_kg: null, deadlift_max_kg: null,
+    speed_min: null, speed_sec: null, power_reps: null, endurance_worst_min: null
+  };
+
+  // 1. Dienstgrad detection
+  const rankTokens = txt.split(/[\s,;:|\n\/]+/);
+  for (const tok of rankTokens) {
+    const norm = normalizeBwRank(tok);
+    if (norm && tok.length >= 2) {
+      res.rank = norm;
+      break;
+    }
+  }
+
+  // 2. Name / Vorname / Nachname
+  const mLast = txt.match(/(?:nachname|name)\s*[:\-]?\s*([A-ZÄÖÜ][a-zäöüß\-]{1,25})/i);
+  if (mLast && !/vorname|dienstgrad|alter/i.test(mLast[1])) res.lastName = mLast[1].trim();
+  const mFirst = txt.match(/vorname\s*[:\-]?\s*([A-ZÄÖÜ][a-zäöüß\-]{1,25})/i);
+  if (mFirst && !/nachname|alter/i.test(mFirst[1])) res.firstName = mFirst[1].trim();
+
+  // 3. Alter & Geschlecht
+  const mAge = txt.match(/alter\s*[:\-]?\s*(\d{2})/i);
+  if (mAge) {
+    const a = parseInt(mAge[1], 10);
+    if (a >= 15 && a <= 85) res.age = a;
+  }
+  if (/\b(weiblich|frau|w)\b/i.test(txt)) res.sex = "f";
+
+  // 4. Strength lifts (look for highest number near keywords)
+  const extractMaxNear = (regex) => {
+    const m = txt.match(regex);
+    if (!m) return null;
+    const nums = (m[1] || "").match(/\d{2,3}(?:[.,]\d)?/g);
+    if (!nums) return null;
+    const vals = nums.map(n => parseFloat(n.replace(",", "."))).filter(v => v >= 15 && v <= 350);
+    return vals.length ? Math.max(...vals) : null;
+  };
+  res.press_max_kg = extractMaxNear(/(?:schulterdr[üu]cken|strict\s*press|press)([^\n]{0,60})/i);
+  res.squat_max_kg = extractMaxNear(/(?:kniebeuge|back\s*squat|squat)([^\n]{0,60})/i);
+  res.deadlift_max_kg = extractMaxNear(/(?:kreuzheben|deadlift)([^\n]{0,60})/i);
+
+  // 5. Speed 5.000 m (MM:SS)
+  const mSpeed = txt.match(/(?:5\.?000|speed|laufzeit|gesamtzeit)[^\n]{0,40}?(\d{2})\s*[:\.]\s*(\d{2})/i)
+               || txt.match(/\b([1-5]\d)\s*:\s*([0-5]\d)\b/);
+  if (mSpeed) {
+    const mn = parseInt(mSpeed[1], 10);
+    const sc = parseInt(mSpeed[2], 10);
+    if (mn >= 14 && mn <= 65 && sc < 60) {
+      res.speed_min = mn;
+      res.speed_sec = sc;
+    }
+  }
+
+  // 6. Power (AMRAP 3 Min Reps)
+  const mPwr = txt.match(/(?:power|amrap|gesamtwiederholungen|wiederholungen)[^\n]{0,45}?(\d{2,3})\s*(?:reps|wdh)?/i);
+  if (mPwr) {
+    const p = parseInt(mPwr[1], 10);
+    if (p >= 10 && p <= 200) res.power_reps = p;
+  }
+
+  // 7. Endurance (Schlechteste Minute Cal)
+  const mEnd = txt.match(/(?:schlechteste\s*minute|schl\.?\s*min|endurance)[^\n]{0,40}?(\d{1,2})\s*(?:cal|kal)?/i);
+  if (mEnd) {
+    const c = parseInt(mEnd[1], 10);
+    if (c >= 3 && c <= 35) res.endurance_worst_min = c;
+  }
+
+  return res;
+}
+
+// --- C) ZWISCHENABLAGE-BUTTONS (GOOGLE LENS / WHATSAPP / MAIL) ---
+async function importRosterFromClipboard() {
+  try {
+    if (!navigator.clipboard || !navigator.clipboard.readText) {
+      throw new Error("Direktzugriff vom Browser blockiert");
+    }
+    const text = await navigator.clipboard.readText();
+    if (!text || !text.trim()) {
+      showToast("Zwischenablage ist leer");
+      return;
+    }
+    document.getElementById("roster-paste-text").value = text.trim();
+    parsePastedRoster();
+    if (rosterDrafts.length > 0) {
+      showToast(`${rosterDrafts.length} aus Zwischenablage geladen!`);
+    } else {
+      document.getElementById("roster-paste-details").open = true;
+      showToast("Text eingefügt – bitte prüfen");
+    }
+  } catch (err) {
+    // Graceful fallback: open paste field directly
+    const det = document.getElementById("roster-paste-details");
+    if (det) det.open = true;
+    const ta = document.getElementById("roster-paste-text");
+    if (ta) { ta.focus(); ta.scrollIntoView({ behavior: "smooth" }); }
+    showToast("Bitte Text direkt ins Feld einfügen");
+  }
+}
+
+async function importSheetFromClipboard() {
+  try {
+    if (!navigator.clipboard || !navigator.clipboard.readText) {
+      throw new Error("Direktzugriff vom Browser blockiert");
+    }
+    const text = await navigator.clipboard.readText();
+    if (!text || !text.trim()) {
+      showToast("Zwischenablage ist leer");
+      return;
+    }
+    document.getElementById("sheet-paste-text").value = text.trim();
+    parsePastedSheet();
+  } catch (err) {
+    const det = document.getElementById("sheet-paste-details");
+    if (det) det.open = true;
+    const ta = document.getElementById("sheet-paste-text");
+    if (ta) { ta.focus(); ta.scrollIntoView({ behavior: "smooth" }); }
+    showToast("Bitte Text direkt ins Feld einfügen");
+  }
+}
+
+function parsePastedSheet() {
+  const raw = (document.getElementById("sheet-paste-text").value || "").trim();
+  if (!raw) return showToast("Bitte zuerst Text einfügen");
+  const parsed = parseScoreSheetText(raw);
+  fillScanForm(parsed);
+  document.getElementById("scan-review-card").scrollIntoView({ behavior: "smooth" });
+  showToast("Werte aus Text übernommen!");
+}
+
+// --- D) API-KEY TEST-BUTTON (EXAKTE FEHLERDIAGNOSE) ---
+async function testGeminiApiKey() {
+  const inp = document.getElementById("gemini-api-key");
+  const key = (inp ? inp.value : "").trim();
+  const out = document.getElementById("api-test-result");
+  const btn = document.getElementById("btn-test-api");
+
+  if (!key) {
+    out.className = "scan-status err mt-8";
+    out.textContent = "Bitte zuerst einen API-Key eingeben.";
+    out.classList.remove("hidden");
+    return;
+  }
+  if (!navigator.onLine) {
+    out.className = "scan-status err mt-8";
+    out.textContent = "Kein Internet – API-Test nicht möglich. Nutze Offline-OCR.";
+    out.classList.remove("hidden");
+    return;
+  }
+
+  // Save key first
+  localStorage.setItem(API_KEY_STORAGE, key);
+  updateApiKeyBadge(key);
+
+  btn.disabled = true;
+  out.className = "scan-status info mt-8";
+  out.innerHTML = '<span class="spinner"></span>Prüfe Gemini API-Key...';
+  out.classList.remove("hidden");
+
+  const models = ["gemini-2.5-flash", "gemini-2.0-flash"];
+  let successModel = null;
+  let lastCode = 0;
+  let lastMsg = "";
+
+  for (const model of models) {
+    try {
+      const resp = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts: [{ text: "OK" }] }] })
+        }
+      );
+      const data = await resp.json();
+      if (resp.ok) {
+        successModel = model;
+        break;
+      }
+      lastCode = resp.status;
+      lastMsg = (data.error && data.error.message) ? data.error.message : `HTTP ${resp.status}`;
+    } catch (err) {
+      lastMsg = err.message || "Netzwerkfehler";
+    }
+  }
+
+  btn.disabled = false;
+
+  if (successModel) {
+    out.className = "scan-status ok mt-8";
+    out.textContent = `✓ API-Key funktioniert! (Modell: ${successModel})`;
+  } else {
+    let hint = "";
+    if (lastCode === 400) hint = " → Key vermutlich ungültig oder Tippfehler.";
+    else if (lastCode === 403) hint = " → Zugriff verweigert (API im Google-Projekt ggf. nicht aktiviert oder gesperrt).";
+    else if (lastCode === 429) hint = " → Free-Tier-Kontingent erschöpft (oder in EU ohne Abrechnungskonto blockiert).";
+    out.className = "scan-status err mt-8";
+    out.textContent = `✗ Fehler${lastCode ? ' ' + lastCode : ''}: ${lastMsg}${hint}`;
+  }
+}
+
+
+// =========================================================
+// 16. EINFACHE EXPORT-HINWEISE & VISUELLE SCHRITT-FÜR-SCHRITT-FÜHRUNG
+// =========================================================
+const EXPORT_HINTS = {
+  send: "<strong>1. Ergebnisse senden:</strong> Erstellt eine Datei mit allen Athleten & Ergebnissen auf diesem Handy. Zum Verschicken per WhatsApp, Quick Share oder E-Mail an andere Prüfer oder das Hauptgerät.",
+  combine: "<strong>2. Handys zusammenlegen:</strong> Wähle die erhaltenen Dateien der anderen Stations-Handys aus. Die App fügt automatisch alle Stationen zusammen, ohne vorhandene Werte zu überschreiben.",
+  excel: "<strong>3. Für Excel speichern:</strong> Speichert eine fertige Tabelle (.csv) für den Computer. Diese kannst du direkt in Excel oder in die EAT Master-Auswertung übernehmen.",
+  replace: "<strong>Startliste laden:</strong> Lädt eine fertige Startliste vom Hauptgerät auf dieses Handy. Achtung: Vorherige Einträge auf diesem Handy werden dabei ersetzt.",
+  clear: "<strong>Alle Daten löschen:</strong> Leert die gesamte App komplett (alle Athleten & Ergebnisse) für einen frischen Testtag."
+};
+
+function showExportHint(key) {
+  const box = document.getElementById("export-hint-box");
+  if (!box || !EXPORT_HINTS[key]) return;
+  box.innerHTML = EXPORT_HINTS[key];
+}
+
+let infoTourStep = 0;
+
+const INFO_TOUR_STEPS = [
+  {
+    view: "athletes",
+    badge: "Schritt 1 / 7 · Überblick",
+    title: "Kopfzeile & Untere Menüleiste",
+    intro: "Oben findest du die Schnellfunktionen, unten wechselst du zwischen den 5 Bereichen der App:",
+    rows: [
+      { chip: "⏱ Timer", cls: "gray", text: "<strong>Schnell-Timer (oben):</strong> Öffnet direkt den Stations-Timer mit lautem Signalhorn." },
+      { chip: "? Info", cls: "gray", text: "<strong>App-Führung (oben):</strong> Öffnet jederzeit diese Schritt-für-Schritt-Anleitung." },
+      { chip: "Athleten", cls: "red", text: "<strong>Tab 1 (unten):</strong> Alle Teilnehmer verwalten, einzeln auswerten oder mehrere löschen." },
+      { chip: "Event", cls: "gray", text: "<strong>Tab 2 (unten):</strong> Stationsbetrieb – eine Disziplin wählen und alle Athleten nacheinander eintragen." },
+      { chip: "Scan", cls: "gray", text: "<strong>Tab 3 (unten):</strong> Schriftliche Teilnehmerlisten oder Wertungsblätter einscannen." },
+      { chip: "Score", cls: "gray", text: "<strong>Tab 4 (unten):</strong> Rangliste ansehen, Daten an andere Handys senden, zusammenlegen & für Excel speichern." },
+      { chip: "Tabellen", cls: "gray", text: "<strong>Tab 5 (unten):</strong> Alle Altersklassen-Wertungstabellen zum schnellen Nachschlagen." }
+    ]
+  },
+  {
+    view: "athletes",
+    badge: "Schritt 2 / 7 · Tab: Athleten",
+    title: "Teilnehmer anlegen, prüfen & löschen",
+    intro: "Hier startest du deinen Testtag. Tippe auf einen Namen, um alle 4 Stationen + Netzdiagramm für diesen Athleten zu sehen:",
+    rows: [
+      { chip: "+ Athlet", cls: "red", text: "<strong>Einzeln anlegen:</strong> Dienstgrad (BW-Dropdown), Name, Geschlecht & Alter eingeben. Die Altersklasse wird automatisch berechnet." },
+      { chip: "📷 Liste scannen", cls: "gray", text: "<strong>Ganze Meldeliste einlesen:</strong> Springt direkt in den Aufnahme-Modus, um eine schriftliche Liste abzufotografieren." },
+      { chip: "☑ Auswählen", cls: "gray", text: "<strong>Einzeln oder mehrere löschen:</strong> Aktiviert Checkboxen an jedem Athleten. Tippe die gewünschten Personen (oder <strong>Alle</strong>) an und bestätige über <strong>🗑 Löschen</strong>." },
+      { chip: "Athlet antippen", cls: "amber", text: "<strong>Einzel-Testmaske:</strong> Öffnet alle 4 Disziplinen (Strength, Speed, Power, Endurance), Bearbeiten/Löschen und das druckbare Netzdiagramm." }
+    ]
+  },
+  {
+    view: "event",
+    badge: "Schritt 3 / 7 · Tab: Event",
+    title: "Stationsbetrieb auf dem Sportplatz",
+    intro: "Ideal, wenn jeder Prüfer eine feste Station betreut (komplett offline nutzbar):",
+    rows: [
+      { chip: "Strength / Speed / Power / Endurance", cls: "red", text: "<strong>Station wählen:</strong> Oben die aktive Disziplin antippen – darunter erscheinen alle Athleten kompakt für genau diese Station." },
+      { chip: "+18 / +1", cls: "gray", text: "<strong>Schnellzähler (Power):</strong> Zählt komplette Runden (+18 Reps) oder Einzelwiederholungen direkt beim Zählen mit." },
+      { chip: "Live-Level", cls: "amber", text: "<strong>Sofortige Wertung:</strong> Sobald du einen Wert eintippst, zeigt das farbige Badge (L1–L6) sofort das erreichte Level." }
+    ]
+  },
+  {
+    view: "event",
+    badge: "Schritt 4 / 7 · Videos & Timer",
+    title: "Übungs-Videos & Aggressiver Timer",
+    intro: "Direkt im Event-Modus oder neben jeder Disziplin beim Athleten:",
+    rows: [
+      { chip: "▶ Video", cls: "gray", text: "<strong>Ausführung ansehen:</strong> Zeigt für jede Übung der Station das eingebettete Demo-Video (inkl. Concept2 SkiErg). Ohne Internet startet automatisch die Offline-Animation." },
+      { chip: "⏱ Timer", cls: "red", text: "<strong>Stations-Timer:</strong> Stellt automatisch die richtige Zeit ein: <strong>Strength</strong> (3×5 Min), <strong>Speed</strong> (Stoppuhr), <strong>Power</strong> (3 Min Countdown), <strong>Endurance</strong> (40 Min EMOM: Bike / Row / SkiErg / Pause)." },
+      { chip: "🔊 Test", cls: "amber", text: "<strong>Lautes Signalhorn:</strong> Prüft vorab die Lautstärke des aggressiven 3-2-1-Countdowns und Wechsel-Horns." }
+    ]
+  },
+  {
+    view: "scan",
+    badge: "Schritt 5 / 7 · Tab: Scan",
+    title: "Listen & Wertungsblätter einscannen",
+    intro: "Oben wählst du zwischen <strong>Teilnehmerliste</strong> (mehrere Personen) und <strong>Wertungsblatt</strong> (einzelner Bogen):",
+    rows: [
+      { chip: "📷 Kamera / Galerie", cls: "red", text: "<strong>Foto aufnehmen:</strong> Fotografiere das Blatt flach und hell. Danach startet automatisch die Texterkennung." },
+      { chip: "📋 Zwischenablage", cls: "amber", text: "<strong>Google Lens / WhatsApp:</strong> Einfach Text aus Google Lens oder einer Nachricht kopieren und hier antippen – sofort ohne API & 100 % zuverlässig." },
+      { chip: "🔍 Offline-OCR", cls: "red", text: "<strong>Texterkennung ohne API:</strong> Liest das Foto direkt auf dem Handy aus (funktioniert nach dem ersten Laden auch offline)." },
+      { chip: "✨ KI-Scan / Testen", cls: "gray", text: "<strong>Optionaler API-Key:</strong> Unten kannst du optional einen Gemini API-Key hinterlegen und mit <strong>Testen</strong> direkt prüfen." }
+    ]
+  },
+  {
+    view: "results",
+    badge: "Schritt 6 / 7 · Tab: Score",
+    title: "Rangliste & Einfacher Datenaustausch",
+    intro: "Hier siehst du die Rangliste und führst die Ergebnisse mehrerer Handys zusammen. Tipp: Berühre <strong>ⓘ</strong> neben jedem Button für eine Direkthilfe:",
+    rows: [
+      { chip: "1. Ergebnisse senden", cls: "red", text: "<strong>Datei verschicken:</strong> Sendet deine Startliste (vor dem Test) oder deine Stationsergebnisse (nach dem Test) per WhatsApp oder Quick Share." },
+      { chip: "2. Handys zusammenlegen", cls: "gray", text: "<strong>Auf dem Hauptgerät:</strong> Wähle alle erhaltenen Dateien der anderen Handys aus. Alle Stationen werden automatisch kombiniert, nichts wird überschrieben." },
+      { chip: "3. Für Excel speichern", cls: "gray", text: "<strong>PC-Auswertung:</strong> Speichert eine fertige Tabelle (.csv) für Excel bzw. die EAT Master-Datei." },
+      { chip: "Weitere Optionen", cls: "amber", text: "<strong>Startliste laden / Alles löschen:</strong> Lädt zu Beginn die leere Startliste aufs Stations-Handy oder leert die App für den nächsten Testtag." }
+    ]
+  },
+  {
+    view: "tables",
+    badge: "Schritt 7 / 7 · Tab: Tabellen",
+    title: "Wertungstabellen (Vers. 03)",
+    intro: "Alle lückenlosen Altersklassen-Tabellen (U25 bis 60+) jederzeit griffbereit:",
+    rows: [
+      { chip: "Männer / Frauen", cls: "red", text: "<strong>Geschlecht wählen:</strong> Schaltet sofort zwischen den Männer- und Frauen-Grenzwerten um." },
+      { chip: "4 Disziplinen", cls: "gray", text: "<strong>Direkt ablesen:</strong> Zeigt alle Level-Grenzen (L1–L6) inkl. Altersfaktor und Ski-Ergometer bei Endurance." }
+    ]
+  }
+];
+
+function openInfoModal() {
+  infoTourStep = 0;
+  renderInfoTourStep();
+  document.getElementById("info-modal").classList.add("open");
+}
+
+function closeInfoModal() {
+  document.getElementById("info-modal").classList.remove("open");
+}
+
+function jumpInfoTour(idx) {
+  infoTourStep = Math.max(0, Math.min(INFO_TOUR_STEPS.length - 1, idx));
+  renderInfoTourStep();
+}
+
+function stepInfoTour(delta) {
+  const next = infoTourStep + delta;
+  if (next >= INFO_TOUR_STEPS.length) {
+    closeInfoModal();
+    return;
+  }
+  if (next < 0) return;
+  infoTourStep = next;
+  renderInfoTourStep();
+}
+
+function renderInfoTourStep() {
+  const s = INFO_TOUR_STEPS[infoTourStep];
+  // Visually switch the app background to the explained tab
+  if (s.view && currentView !== s.view) {
+    switchView(s.view);
+  }
+
+  const progEl = document.getElementById("tour-progress");
+  progEl.innerHTML = INFO_TOUR_STEPS.map((_, i) => `
+    <div class="tour-dot ${i === infoTourStep ? 'active' : (i < infoTourStep ? 'done' : '')}" onclick="jumpInfoTour(${i})" title="Schritt ${i+1}"></div>
+  `).join("");
+
+  const rowsHtml = s.rows.map(r => `
+    <div class="tour-btn-row">
+      <div class="tour-chip ${r.cls}">${r.chip}</div>
+      <div class="tour-desc">${r.text}</div>
+    </div>
+  `).join("");
+
+  document.getElementById("tour-step-content").innerHTML = `
+    <div class="tour-step-badge">${s.badge}</div>
+    <div style="font-size:16px; font-weight:800; color:#fff; margin-bottom:4px;">${s.title}</div>
+    <div class="muted" style="margin-bottom:10px; line-height:1.4;">${s.intro}</div>
+    <div class="tour-visual-card">${rowsHtml}</div>
+  `;
+
+  const prevBtn = document.getElementById("tour-prev-btn");
+  const nextBtn = document.getElementById("tour-next-btn");
+  prevBtn.disabled = (infoTourStep === 0);
+  prevBtn.style.opacity = (infoTourStep === 0) ? "0.4" : "1";
+  nextBtn.textContent = (infoTourStep === INFO_TOUR_STEPS.length - 1) ? "✓ Fertig" : "Weiter →";
 }
 
 // Init
