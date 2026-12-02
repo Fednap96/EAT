@@ -5140,6 +5140,7 @@ function renderInfoTourStep() {
 // 17. LIVE-SYNC (FIREBASE), HEARTBEAT, SESSION/HEAT & PRÜFER
 // =========================================================
 const LIVE_CFG_KEY = "eat_live_config_v1";
+const DEFAULT_FIREBASE_URL = "https://eat-live-v01-default-rtdb.europe-west1.firebasedatabase.app";
 let liveConfig = {
   deviceId: "dev_" + Math.random().toString(36).slice(2, 10),
   judgeName: "",
@@ -5148,8 +5149,8 @@ let liveConfig = {
   heat: "Heat 1",
   sessionDate: new Date().toISOString().slice(0, 10),
   sessionTime: "09:00",
-  firebaseUrl: "",
-  enabled: false
+  firebaseUrl: DEFAULT_FIREBASE_URL,
+  enabled: true
 };
 let heartbeatTimer = null;
 let syncDebounceMap = {};
@@ -5169,6 +5170,10 @@ function loadLiveConfig() {
       liveConfig = Object.assign(liveConfig, parsed);
     }
   } catch (e) {}
+  if (!liveConfig.firebaseUrl || !liveConfig.firebaseUrl.trim()) {
+    liveConfig.firebaseUrl = DEFAULT_FIREBASE_URL;
+    liveConfig.enabled = true;
+  }
   updateJudgeBannerAndPill();
   if (liveConfig.enabled && liveConfig.firebaseUrl) {
     startHeartbeatLoop();
