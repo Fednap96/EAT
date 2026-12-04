@@ -991,6 +991,117 @@
     padding: 7px 9px !important;
   }
 
+
+  /* V15: Gruppierung (Session / Heat) & Gesamttimer */
+  .group-bar {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .group-bar select {
+    flex: 1;
+    min-width: 110px;
+    padding: 7px 8px;
+    font-size: 13px;
+  }
+  .group-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: linear-gradient(90deg, #1f1215 0%, #161922 100%);
+    border: 1px solid #3f3f46;
+    border-left: 4px solid #dc2626;
+    border-radius: 2px;
+    padding: 8px 10px;
+    margin: 12px 0 7px 0;
+  }
+  .group-header-title {
+    font-family: "Big Noodle Titling", "Impact", sans-serif;
+    font-size: 16px;
+    letter-spacing: 1px;
+    color: #facc15;
+    text-transform: uppercase;
+  }
+  .group-header-sub {
+    font-size: 11px;
+    color: #a1a1aa;
+    display: block;
+  }
+  .gt-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 2px;
+    font-size: 11.5px;
+    font-weight: 800;
+    border: 1px solid #3f3f46;
+    background: #18181b;
+    color: #a1a1aa;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .gt-pill.gt-ok {
+    background: #052e16;
+    border-color: #22c55e;
+    color: #86efac;
+  }
+  .gt-pill.gt-warn {
+    background: #422006;
+    border-color: #facc15;
+    color: #fef08a;
+  }
+  .gt-pill.gt-crit {
+    background: #450a0a;
+    border-color: #ef4444;
+    color: #fecaca;
+    animation: gtPulse 1.1s infinite;
+  }
+  .gt-pill.gt-wait {
+    background: #172554;
+    border-color: #38bdf8;
+    color: #bae6fd;
+  }
+  @keyframes gtPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.65; }
+  }
+  .det-gt-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #0d0d10;
+    border: 2px solid #3f3f46;
+    border-left: 4px solid #facc15;
+    padding: 9px 12px;
+    margin-bottom: 10px;
+    border-radius: 2px;
+  }
+
+
+  /* V16: 2-Button PC-Austausch Leiste */
+  .pc-sync-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .btn-pc-pull {
+    background: linear-gradient(180deg, #16a34a 0%, #166534 100%) !important;
+    border-color: #4ade80 #052e16 #052e16 #4ade80 !important;
+    color: #ffffff !important;
+  }
+  .btn-pc-push {
+    background: linear-gradient(180deg, #2563eb 0%, #1e3a8a 100%) !important;
+    border-color: #60a5fa #172554 #172554 #60a5fa !important;
+    color: #ffffff !important;
+  }
+
 </style>
 </head>
 <body>
@@ -1029,13 +1140,15 @@
 <div id="toast" class="toast">Gespeichert</div>
 
 <main class="main">
-  <div id="judge-warning-banner" class="judge-banner hidden">
-    <div><strong>Prüfer fehlt!</strong> Bitte Namen eintragen, bevor Werte abgenommen werden.</div>
-    <button type="button" class="btn btn-primary btn-sm" style="padding:5px 9px; font-size:12.5px;" onclick="openLiveModal()">Eintragen</button>
-  </div>
+
   <!-- ================= VIEW 1: ATHLETEN (EINZEL-MODUS) ================= -->
   <section id="view-athletes">
     <div id="athletes-list-container">
+      <!-- V16: 2-Button PC-Austausch -->
+      <div class="pc-sync-bar">
+        <button type="button" class="btn btn-pc-pull btn-sm" onclick="pullStartlistFromFirebase()">⬇ Vom PC laden</button>
+        <button type="button" class="btn btn-pc-push btn-sm" onclick="sendAllToPcButton()">⬆ An PC senden</button>
+      </div>
       <div class="station-tools">
         <button type="button" class="btn btn-primary btn-sm" onclick="openAddModal()">+ Athlet</button>
         <button type="button" class="btn btn-secondary btn-sm" onclick="openRosterScanMode()">📷 Liste scannen</button>
@@ -1052,6 +1165,20 @@
         <button type="button" class="btn btn-secondary btn-sm" onclick="toggleSelectAllAthletes()">Alle</button>
         <button type="button" id="btn-delete-selected" class="btn btn-danger btn-sm" onclick="confirmDeleteSelectedAthletes()">🗑 Löschen (0)</button>
         <button type="button" class="btn btn-secondary btn-sm" onclick="toggleAthleteSelectMode(false)">Abbrechen</button>
+      </div>
+            <!-- V15: Gruppierung & Filter -->
+      <div class="group-bar">
+        <select id="ath-group-mode" onchange="onGroupControlsChange()">
+          <option value="heat">Gruppiert: Nach Heat</option>
+          <option value="session">Gruppiert: Nach Session</option>
+          <option value="none">Alle (ohne Gruppen)</option>
+        </select>
+        <select id="ath-filter-session" onchange="onGroupControlsChange()">
+          <option value="ALLE">Alle Sessions</option>
+        </select>
+        <select id="ath-filter-heat" onchange="onGroupControlsChange()">
+          <option value="ALLE">Alle Heats</option>
+        </select>
       </div>
       <div id="athlete-list"></div>
       <div id="empty-athletes" class="card empty-state hidden">
@@ -1080,6 +1207,16 @@
       <button type="button" class="btn btn-primary btn-sm" onclick="openTimerModal(currentEventTab)">⏱ Timer</button>
     </div>
     <div id="event-station-info" class="hidden"></div>
+        <div class="group-bar">
+      <select id="ev-group-mode" onchange="onEventGroupChange()">
+        <option value="heat">Gruppiert: Nach Heat</option>
+        <option value="session">Gruppiert: Nach Session</option>
+        <option value="none">Alle (ohne Gruppen)</option>
+      </select>
+      <select id="ev-filter-heat" onchange="onEventGroupChange()">
+        <option value="ALLE">Alle Heats</option>
+      </select>
+    </div>
     <div id="event-list"></div>
   </section>
 
@@ -1611,6 +1748,18 @@
           <label>Altersklasse (auto)</label>
           <input type="text" id="f-ageclass-preview" value="25–29" readonly style="color:#fca5a5; font-weight:700;">
         </div>
+        <div class="form-group">
+          <label for="f-session">Session</label>
+          <input type="text" id="f-session" placeholder="z.B. EAT-Test">
+        </div>
+        <div class="form-group">
+          <label for="f-heat">Heat / Gruppe</label>
+          <input type="text" id="f-heat" placeholder="z.B. Heat 1">
+        </div>
+        <div class="form-group full">
+          <label for="f-unit">Einheit / Abteilung (optional)</label>
+          <input type="text" id="f-unit" placeholder="z.B. 2. Kompanie">
+        </div>
       </div>
       <div class="mt-12" style="display:flex; gap:8px;">
         <button type="submit" class="btn btn-primary btn-block">Speichern</button>
@@ -1689,23 +1838,23 @@
 </div>
 
 
-<!-- Live-Sync, Session & Prüfer Modal -->
+<!-- Live-Sync & Prüfer Modal (V16: Einfach gehalten) -->
 <div id="live-modal" class="modal-backdrop" onclick="if(event.target===this) closeLiveModal()">
   <div class="modal">
     <div class="card-header">
-      <h3 class="card-title">Prüfer &amp; Live-Verbindung (PC)</h3>
+      <h3 class="card-title">Prüfer / Judge</h3>
       <button class="btn btn-secondary btn-sm" onclick="closeLiveModal()">✕</button>
     </div>
 
     <div class="sub-box">
-      <div style="font-weight:700; color:#facc15; margin-bottom:6px;">1. Prüfer / Judge (Pflichtfeld)</div>
+      <div style="font-weight:700; color:#facc15; margin-bottom:6px;">Dein Prüfer-Name (Optional)</div>
       <div class="form-grid">
         <div class="form-group full">
-          <label for="cfg-judge-name">Dein Name (Vor- &amp; Nachname) *</label>
+          <label for="cfg-judge-name">Vor- &amp; Nachname (optional)</label>
           <input type="text" id="cfg-judge-name" placeholder="z.B. Max Weber" oninput="updateJudgeInitialsPreview()">
         </div>
         <div class="form-group">
-          <label>Kürzel in PC-App</label>
+          <label>Kürzel</label>
           <input type="text" id="cfg-judge-initials" readonly style="color:#facc15; font-weight:800; text-align:center;">
         </div>
         <div class="form-group">
@@ -1721,16 +1870,16 @@
       </div>
     </div>
 
-    <div class="sub-box">
-      <div style="font-weight:700; color:#fca5a5; margin-bottom:6px;">2. Session, Datum &amp; Gruppe / Heat</div>
-      <div class="form-grid">
+    <details class="sub-box">
+      <summary style="cursor:pointer; font-weight:700; font-size:12.5px; color:#a1a1aa;">Erweitert (wird automatisch vom PC übernommen)</summary>
+      <div class="form-grid mt-8">
         <div class="form-group">
           <label for="cfg-session-name">Session-Name</label>
-          <input type="text" id="cfg-session-name" placeholder="z.B. EAT-KompanieA">
+          <input type="text" id="cfg-session-name" placeholder="z.B. EAT-Test">
         </div>
         <div class="form-group">
-          <label for="cfg-heat">Heat / Gruppe</label>
-          <input type="text" id="cfg-heat" placeholder="z.B. Heat 1 / Gruppe A">
+          <label for="cfg-heat">Standard-Heat</label>
+          <input type="text" id="cfg-heat" placeholder="z.B. Heat 1">
         </div>
         <div class="form-group">
           <label for="cfg-session-date">Datum</label>
@@ -1740,29 +1889,86 @@
           <label for="cfg-session-time">Uhrzeit</label>
           <input type="time" id="cfg-session-time">
         </div>
+        <div class="form-group full">
+          <div class="row-between" style="margin-bottom:4px;">
+            <label for="cfg-fb-url">Firebase-URL</label>
+            <label style="display:flex; align-items:center; gap:5px; cursor:pointer; font-size:12px; color:#86efac;">
+              <input type="checkbox" id="cfg-live-enabled" style="width:16px; height:16px; accent-color:#16a34a;">
+              Live-Sync Aktiv
+            </label>
+          </div>
+          <input type="url" id="cfg-fb-url">
+        </div>
       </div>
-    </div>
-
-    <div class="sub-box">
-      <div class="row-between" style="margin-bottom:6px;">
-        <span style="font-weight:700; color:#86efac;">3. Live-Sync mit Win11-PC (Firebase)</span>
-        <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-size:12.5px; color:#f4f4f5;">
-          <input type="checkbox" id="cfg-live-enabled" style="width:18px; height:18px; accent-color:#16a34a;">
-          Aktiv
-        </label>
-      </div>
-      <div class="form-group">
-        <label for="cfg-fb-url">Firebase Datenbank-URL</label>
-        <input type="url" id="cfg-fb-url" placeholder="https://dein-projekt-default-rtdb.europe-west1.firebasedatabase.app">
-      </div>
-      <div id="live-sync-status-msg" class="muted mt-8" style="font-size:11.5px;">Noch nicht verbunden.</div>
-      <div class="form-grid mt-8">
-        <button type="button" class="btn btn-secondary btn-sm" onclick="syncAllToFirebase(true)">⬆ Jetzt senden</button>
-        <button type="button" class="btn btn-secondary btn-sm" onclick="pullStartlistFromFirebase()">⬇ Startliste laden</button>
-      </div>
-    </div>
+      <div id="live-sync-status-msg" class="muted mt-8" style="font-size:11.5px;">Verbunden.</div>
+    </details>
 
     <button type="button" class="btn btn-primary btn-block" onclick="saveLiveConfig()">✓ Speichern</button>
+  </div>
+</div>
+
+<!-- V15: Gesamttimer Modal (pro Athlet / Heat / Session) -->
+<div id="eat-timer-modal" class="modal-backdrop" onclick="if(event.target===this) closeEatTimerModal()">
+  <div class="modal">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title" id="etm-title">EAT Gesamttimer</h3>
+        <div class="muted" id="etm-subtitle" style="font-size:11.5px;">Zeitfenster für alle 4 Stationen</div>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="closeEatTimerModal()">✕</button>
+    </div>
+
+    <div class="seg-bar seg-2">
+      <button type="button" class="seg-btn active" id="etm-mode-window" onclick="setEatTimerMode('window')">Uhrzeit (Start – Ende)</button>
+      <button type="button" class="seg-btn" id="etm-mode-duration" onclick="setEatTimerMode('duration')">Dauer (Std : Min)</button>
+    </div>
+
+    <!-- Live Preview Box -->
+    <div id="etm-live-box" class="timer-display" style="font-size:40px; padding:12px 8px; margin-bottom:10px;">– – : – –</div>
+
+    <!-- Mode A: Clock Window -->
+    <div id="etm-panel-window" class="sub-box">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="etm-start-time">Startzeit (Uhrzeit)</label>
+          <input type="time" id="etm-start-time" value="09:00" oninput="previewEatTimerModal()">
+        </div>
+        <div class="form-group">
+          <label for="etm-end-time">Endzeit (Uhrzeit)</label>
+          <input type="time" id="etm-end-time" value="11:30" oninput="previewEatTimerModal()">
+        </div>
+      </div>
+      <div class="muted mt-8" style="font-size:11.5px;">Zeigt automatisch an, wie viel Zeit bis zur Endzeit für die restlichen Stationen bleibt.</div>
+      <button type="button" class="btn btn-primary btn-block mt-12" onclick="saveEatTimerWindow()">✓ Zeitfenster übernehmen</button>
+    </div>
+
+    <!-- Mode B: Duration Countdown -->
+    <div id="etm-panel-duration" class="sub-box hidden">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="etm-dur-h">Stunden</label>
+          <input type="number" inputmode="numeric" id="etm-dur-h" min="0" max="12" value="2" oninput="previewEatTimerModal()">
+        </div>
+        <div class="form-group">
+          <label for="etm-dur-m">Minuten</label>
+          <input type="number" inputmode="numeric" id="etm-dur-m" min="0" max="59" value="0" oninput="previewEatTimerModal()">
+        </div>
+      </div>
+      <div class="quick-btns" style="margin-bottom:10px;">
+        <button type="button" class="quick-btn" onclick="setEatDurPreset(1,30)">1h 30m</button>
+        <button type="button" class="quick-btn" onclick="setEatDurPreset(2,0)">2h 00m</button>
+        <button type="button" class="quick-btn" onclick="setEatDurPreset(2,30)">2h 30m</button>
+        <button type="button" class="quick-btn" onclick="setEatDurPreset(3,0)">3h 00m</button>
+      </div>
+      <div class="form-grid">
+        <button type="button" id="etm-dur-toggle-btn" class="btn btn-primary" onclick="toggleEatTimerDuration()">▶ Starten</button>
+        <button type="button" class="btn btn-secondary" onclick="resetEatTimerDuration()">↺ Reset</button>
+      </div>
+    </div>
+
+    <div class="mt-12" style="display:flex; gap:8px;">
+      <button type="button" class="btn btn-danger btn-sm btn-block" onclick="deleteCurrentEatTimer()">🗑 Diesen Timer entfernen</button>
+    </div>
   </div>
 </div>
 
@@ -2223,11 +2429,26 @@ function renderAthletesList() {
   if (selBar) selBar.classList.toggle("hidden", !athleteSelectMode);
   if (delBtn) delBtn.textContent = `🗑 Löschen (${selectedAthleteIds.size})`;
 
-  listEl.innerHTML = state.athletes.map(a => {
+  refreshGroupFilterDropdowns();
+  const gMode = (document.getElementById("ath-group-mode") || {}).value || "heat";
+  const fSess = (document.getElementById("ath-filter-session") || {}).value || "ALLE";
+  const fHeat = (document.getElementById("ath-filter-heat") || {}).value || "ALLE";
+
+  const filtered = state.athletes.filter(a => {
+    const aSess = getAthSession(a);
+    const aHeat = getAthHeat(a);
+    if (fSess !== "ALLE" && aSess !== fSess) return false;
+    if (fHeat !== "ALLE" && aHeat !== fHeat) return false;
+    return true;
+  });
+
+  const renderCard = (a) => {
     const s = computeAthleteScores(a);
     const fullName = `${a.rank ? a.rank + ' ' : ''}${a.firstName} ${a.lastName}`;
     const isSel = selectedAthleteIds.has(a.id);
     const clickAction = athleteSelectMode ? `toggleSelectAthlete('${a.id}')` : `openAthleteDetail('${a.id}')`;
+    const tInfo = resolveAthleteEatTimer(a);
+    const unitTag = a.unit ? ` · ${escapeHtml(a.unit)}` : "";
     return `
       <div class="athlete-item ${athleteSelectMode && isSel ? 'selected-del' : ''}" onclick="${clickAction}">
         <div class="athlete-left">
@@ -2235,12 +2456,13 @@ function renderAthletesList() {
           <div class="athlete-num">${fmtNum(a.num)}</div>
           <div style="min-width:0;">
             <div class="athlete-name">${escapeHtml(fullName)}</div>
-            <div class="athlete-meta">${a.sex === 'm' ? 'Männlich' : 'Weiblich'} · ${a.age} J. (${getAgeClass(a.age)})</div>
+            <div class="athlete-meta">${a.sex === 'm' ? 'M' : 'W'} · ${a.age} J. (${getAgeClass(a.age)}) · ${escapeHtml(getAthHeat(a))}${unitTag}</div>
             <div class="mini-levels">
               <span class="mini-pill ${s.strengthLvl ? 'done' : ''}">STR L${s.strengthLvl}</span>
               <span class="mini-pill ${s.speedLvl ? 'done' : ''}">SPD L${s.speedLvl}</span>
               <span class="mini-pill ${s.powerLvl ? 'done' : ''}">PWR L${s.powerLvl}</span>
               <span class="mini-pill ${s.enduranceLvl ? 'done' : ''}">END L${s.enduranceLvl}</span>
+              <span class="gt-pill ${tInfo.cls}" data-eat-ath-timer="${a.id}" onclick="event.stopPropagation(); openEatTimerModal('athlete','${a.id}','${escapeHtml(fullName).replace(/'/g, '')}')">${tInfo.label}</span>
             </div>
           </div>
         </div>
@@ -2250,7 +2472,26 @@ function renderAthletesList() {
         </div>
       </div>
     `;
-  }).join("");
+  };
+
+  if (gMode === "none") {
+    listEl.innerHTML = filtered.map(renderCard).join("");
+  } else {
+    const groups = buildGroupedAthletes(filtered, gMode);
+    listEl.innerHTML = groups.map(g => {
+      const gt = evaluateEatTimerKey(g.timerKey);
+      return `
+        <div class="group-header">
+          <div>
+            <span class="group-header-title">${escapeHtml(g.title)}</span>
+            <span class="group-header-sub">${g.items.length} Athlet${g.items.length === 1 ? '' : 'en'}${g.sub ? ' · ' + escapeHtml(g.sub) : ''}</span>
+          </div>
+          <button type="button" class="gt-pill ${gt.cls}" data-eat-timer-key="${escapeHtml(g.timerKey)}" onclick="openEatTimerModal('${g.scope}','${escapeHtml(g.scopeId)}','${escapeHtml(g.title)}')">${gt.label}</button>
+        </div>
+        ${g.items.map(renderCard).join("")}
+      `;
+    }).join("");
+  }
 }
 
 function openAthleteDetail(id) {
@@ -2294,13 +2535,23 @@ function renderAthleteDetail() {
         <div>
           <span class="badge badge-num">${fmtNum(a.num)}</span>
           <span style="font-weight:800; font-size:17px; margin-left:6px;">${escapeHtml(fullName)}</span>
-          <div class="muted mt-8">${a.sex === 'm' ? 'Männlich' : 'Weiblich'} · ${a.age} Jahre · Klasse <strong>${getAgeClass(a.age)}</strong></div>
+          <div class="muted mt-8">${a.sex === 'm' ? 'Männlich' : 'Weiblich'} · ${a.age} J. · Klasse <strong>${getAgeClass(a.age)}</strong></div>
+          <div class="muted" style="font-size:11.5px; margin-top:2px;">Session: <strong>${escapeHtml(getAthSession(a))}</strong> · ${escapeHtml(getAthHeat(a))}${a.unit ? ' · ' + escapeHtml(a.unit) : ''}</div>
         </div>
         <div class="score-box">
           <div class="score-val" id="det-total-score">${s.totalScore}</div>
           <div class="score-max">/ 24 Pkt</div>
         </div>
       </div>
+    </div>
+
+    <!-- V15: Gesamttimer-Leiste -->
+    <div class="det-gt-banner">
+      <div>
+        <div style="font-size:11px; color:#a1a1aa; font-weight:700; text-transform:uppercase;">EAT Gesamtzeit-Fenster</div>
+        <div id="det-eat-timer-txt" data-eat-ath-timer="${a.id}" class="gt-pill ${resolveAthleteEatTimer(a).cls}" style="margin-top:4px; font-size:14px;">${resolveAthleteEatTimer(a).label}</div>
+      </div>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="openEatTimerModal('athlete','${a.id}','${escapeHtml(fullName).replace(/'/g, '')}')">⏱ Einstellen</button>
     </div>
 
     <!-- 1. STRENGTH -->
@@ -2479,19 +2730,16 @@ function refreshDetailSummary(a) {
 }
 
 function ensureJudgeForInput() {
-  if (!liveConfig.judgeName || !liveConfig.judgeName.trim()) {
-    showToast("Bitte zuerst Prüfer-Namen eintragen!");
-    openLiveModal();
-    return false;
-  }
   return true;
 }
 
 function stampJudge(a, disc) {
+  const jName = (liveConfig.judgeName || "").trim();
+  if (!jName) return;
   if (!a.data.judges) a.data.judges = { strength: null, speed: null, power: null, endurance: null };
   a.data.judges[disc] = {
-    name: liveConfig.judgeName.trim(),
-    initials: getJudgeInitials(liveConfig.judgeName),
+    name: jName,
+    initials: getJudgeInitials(jName),
     ts: new Date().toISOString(),
     deviceId: liveConfig.deviceId
   };
@@ -2617,10 +2865,16 @@ function renderEventView() {
     return;
   }
 
-  listEl.innerHTML = state.athletes.map(a => {
+  refreshEventGroupDropdown();
+  const gMode = (document.getElementById("ev-group-mode") || {}).value || "heat";
+  const fHeat = (document.getElementById("ev-filter-heat") || {}).value || "ALLE";
+  const filtered = state.athletes.filter(a => fHeat === "ALLE" || getAthHeat(a) === fHeat);
+
+  const renderEvCard = (a) => {
     const s = computeAthleteScores(a);
     const d = a.data;
     const fullName = `${a.rank ? a.rank + ' ' : ''}${a.firstName} ${a.lastName}`;
+    const tInfo = resolveAthleteEatTimer(a);
     let lvl = 0, bodyHtml = "", rightMeta = "";
 
     if (currentEventTab === "strength") {
@@ -2675,7 +2929,8 @@ function renderEventView() {
             <strong style="margin-left:5px;">${escapeHtml(fullName)}</strong>
             <span class="muted" style="margin-left:4px;">(${a.sex.toUpperCase()} · ${getAgeClass(a.age)})</span>
           </div>
-          <div style="display:flex; align-items:center; gap:7px;">
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+            <span class="gt-pill ${tInfo.cls}" data-eat-ath-timer="${a.id}" onclick="openEatTimerModal('athlete','${a.id}','${escapeHtml(fullName).replace(/'/g, '')}')">${tInfo.label}</span>
             ${rightMeta}
             <span id="ev-badge-${a.id}" class="badge badge-lvl lvl-${lvl}">L${lvl}</span>
           </div>
@@ -2684,7 +2939,26 @@ function renderEventView() {
         <input type="text" class="comment-input" placeholder="Kommentar / Besonderheit..." value="${escapeHtml(d.comment || "")}" oninput="updateAthleteComment('${a.id}', this.value)">
       </div>
     `;
-  }).join("");
+  };
+
+  if (gMode === "none") {
+    listEl.innerHTML = filtered.map(renderEvCard).join("");
+  } else {
+    const groups = buildGroupedAthletes(filtered, gMode);
+    listEl.innerHTML = groups.map(g => {
+      const gt = evaluateEatTimerKey(g.timerKey);
+      return `
+        <div class="group-header">
+          <div>
+            <span class="group-header-title">${escapeHtml(g.title)}</span>
+            <span class="group-header-sub">${g.items.length} Athlet${g.items.length === 1 ? '' : 'en'}${g.sub ? ' · ' + escapeHtml(g.sub) : ''}</span>
+          </div>
+          <button type="button" class="gt-pill ${gt.cls}" data-eat-timer-key="${escapeHtml(g.timerKey)}" onclick="openEatTimerModal('${g.scope}','${escapeHtml(g.scopeId)}','${escapeHtml(g.title)}')">${gt.label}</button>
+        </div>
+        ${g.items.map(renderEvCard).join("")}
+      `;
+    }).join("");
+  }
 }
 
 function refreshEventCard(a) {
@@ -2853,6 +3127,9 @@ function openAddModal() {
   document.getElementById("f-last").value = "";
   document.getElementById("f-sex").value = "m";
   document.getElementById("f-age").value = "28";
+  document.getElementById("f-session").value = (liveConfig && liveConfig.sessionName) ? liveConfig.sessionName : "EAT-Test";
+  document.getElementById("f-heat").value = (liveConfig && liveConfig.heat) ? liveConfig.heat : "Heat 1";
+  document.getElementById("f-unit").value = "";
   updateAgeClassPreview();
   document.getElementById("athlete-modal").classList.add("open");
 }
@@ -2867,6 +3144,9 @@ function openEditModal(id) {
   document.getElementById("f-last").value = a.lastName;
   document.getElementById("f-sex").value = a.sex;
   document.getElementById("f-age").value = a.age;
+  document.getElementById("f-session").value = a.session || ((liveConfig && liveConfig.sessionName) ? liveConfig.sessionName : "EAT-Test");
+  document.getElementById("f-heat").value = a.heat || "Heat 1";
+  document.getElementById("f-unit").value = a.unit || "";
   updateAgeClassPreview();
   document.getElementById("athlete-modal").classList.add("open");
 }
@@ -2887,11 +3167,15 @@ function saveAthleteForm(e) {
   const lastName = document.getElementById("f-last").value.trim();
   const sex = document.getElementById("f-sex").value;
   const age = parseInt(document.getElementById("f-age").value, 10) || 28;
+  const session = document.getElementById("f-session").value.trim() || ((liveConfig && liveConfig.sessionName) ? liveConfig.sessionName : "EAT-Test");
+  const heat = document.getElementById("f-heat").value.trim() || "Heat 1";
+  const unit = document.getElementById("f-unit").value.trim();
 
   if (editId) {
     const a = state.athletes.find(x => x.id === editId);
     if (a) {
       a.rank = rank; a.firstName = firstName; a.lastName = lastName; a.sex = sex; a.age = age;
+      a.session = session; a.heat = heat; a.unit = unit;
     }
     saveState(true);
     closeModal();
@@ -2902,6 +3186,7 @@ function saveAthleteForm(e) {
       id: "ath_" + Date.now() + "_" + Math.floor(Math.random()*1000),
       num: state.nextNum++,
       rank, firstName, lastName, sex, age,
+      session, heat, unit,
       data: createEmptyTestData()
     };
     state.athletes.push(newA);
@@ -5175,7 +5460,7 @@ function loadLiveConfig() {
     liveConfig.enabled = true;
   }
   updateJudgeBannerAndPill();
-  if (liveConfig.enabled && liveConfig.firebaseUrl) {
+  if (liveConfig.enabled && liveConfig.firebaseUrl && liveConfig.judgeName && liveConfig.judgeName.trim()) {
     startHeartbeatLoop();
   }
 }
@@ -5237,10 +5522,6 @@ function closeLiveModal() {
 
 function saveLiveConfig() {
   const jName = document.getElementById("cfg-judge-name").value.trim();
-  if (!jName) {
-    alert("Bitte deinen Prüfer-Namen eingeben.");
-    return;
-  }
   liveConfig.judgeName = jName;
   liveConfig.station = document.getElementById("cfg-station").value;
   liveConfig.sessionName = document.getElementById("cfg-session-name").value.trim() || "EAT-Test";
@@ -5253,12 +5534,11 @@ function saveLiveConfig() {
   localStorage.setItem(LIVE_CFG_KEY, JSON.stringify(liveConfig));
   updateJudgeBannerAndPill();
   closeLiveModal();
-  showToast(`Prüfer: ${jName} (${getJudgeInitials(jName)})`);
+  showToast(jName ? `Prüfer: ${jName} (${getJudgeInitials(jName)})` : "Einstellungen gespeichert");
 
-  if (liveConfig.enabled && getFirebaseBase()) {
+  if (liveConfig.enabled && getFirebaseBase() && jName) {
     startHeartbeatLoop();
     sendHeartbeat();
-    syncAllToFirebase(false);
   } else {
     stopHeartbeatLoop();
   }
@@ -5280,7 +5560,8 @@ function stopHeartbeatLoop() {
 
 async function sendHeartbeat() {
   const base = getFirebaseBase();
-  if (!base || !liveConfig.enabled || !navigator.onLine) return;
+  const jName = (liveConfig.judgeName || "").trim();
+  if (!base || !liveConfig.enabled || !navigator.onLine || !jName) return;
   const sid = getSessionId();
   const payload = {
     deviceId: liveConfig.deviceId,
@@ -5354,10 +5635,11 @@ async function pushAthleteFieldToFirebase(a, changedField) {
     sex: a.sex,
     age: a.age,
     ageClass: getAgeClass(a.age),
-    heat: liveConfig.heat || "Heat 1",
+    heat: a.heat || liveConfig.heat || "Heat 1",
+    unit: a.unit || "",
     sessionDate: liveConfig.sessionDate,
     sessionTime: liveConfig.sessionTime,
-    sessionName: liveConfig.sessionName,
+    sessionName: a.session || liveConfig.sessionName,
     updatedAt: Date.now()
   };
 
@@ -5427,16 +5709,49 @@ async function syncAllToFirebase(showFeedback = true) {
   if (showFeedback) showToast(`${state.athletes.length} Athleten synchronisiert!`);
 }
 
+async function sendAllToPcButton() {
+  if (!ensureJudgeForInput()) return;
+  if (state.athletes.length === 0) {
+    showToast("Keine Athleten zum Senden vorhanden");
+    return;
+  }
+  await syncAllToFirebase(true);
+}
+
 async function pullStartlistFromFirebase() {
-  const base = getFirebaseBase();
-  if (!base) return showToast("Bitte Firebase-URL eintragen");
+  const base = getFirebaseBase() || DEFAULT_FIREBASE_URL;
   if (!navigator.onLine) return showToast("Kein Internet");
-  const sid = getSessionId();
   try {
+    showToast("Suche aktive Liste vom PC...");
+    // 1. Auto-discover the active session published by the PC!
+    let sid = getSessionId();
+    let activeLabel = liveConfig.sessionName || "EAT-Test";
+    try {
+      const actResp = await fetch(`${base}/active_session.json`);
+      const act = await actResp.json();
+      if (act && act.sessionId) {
+        sid = act.sessionId;
+        activeLabel = act.sessionName || sid;
+        liveConfig.sessionName = act.sessionName || liveConfig.sessionName;
+        liveConfig.sessionDate = act.sessionDate || liveConfig.sessionDate;
+        liveConfig.sessionTime = act.sessionTime || liveConfig.sessionTime;
+        liveConfig.firebaseUrl = base;
+        liveConfig.enabled = true;
+        localStorage.setItem(LIVE_CFG_KEY, JSON.stringify(liveConfig));
+        updateJudgeBannerAndPill();
+      }
+    } catch (e) {}
+
+    // 2. Load all athletes of that active session
     const resp = await fetch(`${base}/sessions/${encodeURIComponent(sid)}/athletes.json`);
     const data = await resp.json();
-    if (!data) return showToast("Keine Startliste in dieser Session gefunden");
+    if (!data) {
+      showToast("Noch keine Liste vom PC gesendet");
+      return;
+    }
+
     let added = 0;
+    let updated = 0;
     Object.values(data).forEach(inc => {
       if (!inc || (!inc.firstName && !inc.lastName)) return;
       const fn = String(inc.firstName || "").trim().toLowerCase();
@@ -5455,16 +5770,30 @@ async function pullStartlistFromFirebase() {
           lastName: inc.lastName || "–",
           sex: inc.sex === "f" ? "f" : "m",
           age: parseInt(inc.age, 10) || 28,
+          session: inc.sessionName || liveConfig.sessionName || "EAT-Test",
+          heat: inc.heat || liveConfig.heat || "Heat 1",
+          unit: inc.unit || "",
           data: d
         });
         added++;
+      } else {
+        // Update metadata (session/heat/unit) cleanly without overwriting scores
+        if (inc.sessionName) exists.session = inc.sessionName;
+        if (inc.heat) exists.heat = inc.heat;
+        if (inc.unit) exists.unit = inc.unit;
+        if (inc.rank && !exists.rank) exists.rank = inc.rank;
+        updated++;
       }
     });
     saveState();
     renderAthletesList();
-    showToast(`${added} neue Athleten geladen`);
+    if (added > 0) {
+      showToast(`✓ ${added} Athleten geladen (${activeLabel})`);
+    } else {
+      showToast(`✓ Liste aktuell (${updated} Athleten · ${activeLabel})`);
+    }
   } catch (e) {
-    showToast("Fehler beim Laden");
+    showToast("Fehler beim Laden vom PC");
   }
 }
 
@@ -5475,6 +5804,308 @@ window.addEventListener("online", () => {
   }
 });
 window.addEventListener("offline", () => updateJudgeBannerAndPill());
+
+
+// =========================================================
+// 18. GRUPPIERUNG (SESSION / HEAT) & EAT GESAMTTIMER
+// =========================================================
+let etmCurrentKey = null;
+let etmCurrentMode = "window";
+
+function ensureTimersStore() {
+  if (!state.timers || typeof state.timers !== "object") {
+    state.timers = {};
+  }
+  return state.timers;
+}
+
+function getAthSession(a) {
+  return (a && a.session && a.session.trim()) ? a.session.trim() : ((liveConfig && liveConfig.sessionName) ? liveConfig.sessionName : "EAT-Test");
+}
+
+function getAthHeat(a) {
+  return (a && a.heat && a.heat.trim()) ? a.heat.trim() : "Heat 1";
+}
+
+function makeTimerKey(scope, scopeId) {
+  return `${scope}:${scopeId}`;
+}
+
+function buildGroupedAthletes(athletes, mode) {
+  const map = new Map();
+  athletes.forEach(a => {
+    const sess = getAthSession(a);
+    const heat = getAthHeat(a);
+    const key = mode === "session" ? sess : `${sess}__${heat}`;
+    if (!map.has(key)) {
+      map.set(key, {
+        scope: mode === "session" ? "session" : "heat",
+        scopeId: key,
+        timerKey: makeTimerKey(mode === "session" ? "session" : "heat", key),
+        title: mode === "session" ? `Session: ${sess}` : `${heat}`,
+        sub: mode === "session" ? "" : `Session: ${sess}`,
+        items: []
+      });
+    }
+    map.get(key).items.push(a);
+  });
+  return Array.from(map.values());
+}
+
+function refreshGroupFilterDropdowns() {
+  const selS = document.getElementById("ath-filter-session");
+  const selH = document.getElementById("ath-filter-heat");
+  if (!selS || !selH) return;
+  const curS = selS.value || "ALLE";
+  const curH = selH.value || "ALLE";
+  const sessions = Array.from(new Set(state.athletes.map(getAthSession))).sort();
+  const heats = Array.from(new Set(state.athletes.map(getAthHeat))).sort();
+
+  selS.innerHTML = `<option value="ALLE">Alle Sessions</option>` + sessions.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+  selH.innerHTML = `<option value="ALLE">Alle Heats</option>` + heats.map(h => `<option value="${escapeHtml(h)}">${escapeHtml(h)}</option>`).join("");
+
+  selS.value = sessions.includes(curS) ? curS : "ALLE";
+  selH.value = heats.includes(curH) ? curH : "ALLE";
+}
+
+function refreshEventGroupDropdown() {
+  const selH = document.getElementById("ev-filter-heat");
+  if (!selH) return;
+  const curH = selH.value || "ALLE";
+  const heats = Array.from(new Set(state.athletes.map(getAthHeat))).sort();
+  selH.innerHTML = `<option value="ALLE">Alle Heats</option>` + heats.map(h => `<option value="${escapeHtml(h)}">${escapeHtml(h)}</option>`).join("");
+  selH.value = heats.includes(curH) ? curH : "ALLE";
+}
+
+function onGroupControlsChange() {
+  renderAthletesList();
+}
+
+function onEventGroupChange() {
+  renderEventView();
+}
+
+function formatHms(ms) {
+  const neg = ms < 0;
+  const totSec = Math.floor(Math.abs(ms) / 1000);
+  const h = Math.floor(totSec / 3600);
+  const m = Math.floor((totSec % 3600) / 60);
+  const s = totSec % 60;
+  const core = h > 0
+    ? `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`
+    : `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  return (neg ? "-" : "") + core;
+}
+
+function evaluateTimerObj(t, sourceTag = "") {
+  if (!t) return { cls: "", label: "⏱ Timer", active: false };
+  const now = Date.now();
+  const tag = sourceTag ? ` (${sourceTag})` : "";
+
+  if (t.mode === "window") {
+    const todayStr = new Date().toISOString().slice(0, 10);
+    const startMs = new Date(`${todayStr}T${t.startTime || "09:00"}:00`).getTime();
+    let endMs = new Date(`${todayStr}T${t.endTime || "11:00"}:00`).getTime();
+    if (endMs <= startMs) endMs += 24 * 3600 * 1000;
+
+    if (now < startMs) {
+      return { cls: "gt-wait", label: `⏱ Start ${t.startTime}${tag}`, active: true };
+    }
+    const rem = endMs - now;
+    if (rem <= 0) {
+      return { cls: "gt-crit", label: `⏱ ABGELAUFEN${tag}`, active: true };
+    }
+    const cls = rem < 10 * 60000 ? "gt-crit" : (rem < 30 * 60000 ? "gt-warn" : "gt-ok");
+    return { cls, label: `⏱ ${formatHms(rem)}${tag}`, active: true };
+  }
+
+  // Duration countdown mode
+  let rem = 0;
+  if (t.running && t.endTs) {
+    rem = t.endTs - now;
+  } else {
+    rem = (t.remainingMs != null) ? t.remainingMs : (((t.hours || 2) * 3600 + (t.minutes || 0) * 60) * 1000);
+  }
+  if (rem <= 0) {
+    return { cls: "gt-crit", label: `⏱ ABGELAUFEN${tag}`, active: true };
+  }
+  if (!t.running) {
+    return { cls: "gt-wait", label: `⏸ ${formatHms(rem)}${tag}`, active: true };
+  }
+  const cls = rem < 10 * 60000 ? "gt-crit" : (rem < 30 * 60000 ? "gt-warn" : "gt-ok");
+  return { cls, label: `⏱ ${formatHms(rem)}${tag}`, active: true };
+}
+
+function evaluateEatTimerKey(key) {
+  const timers = ensureTimersStore();
+  return evaluateTimerObj(timers[key], "");
+}
+
+function resolveAthleteEatTimer(a) {
+  const timers = ensureTimersStore();
+  const kAth = makeTimerKey("athlete", a.id);
+  if (timers[kAth]) return evaluateTimerObj(timers[kAth], "");
+  const sess = getAthSession(a);
+  const heat = getAthHeat(a);
+  const kHeat = makeTimerKey("heat", `${sess}__${heat}`);
+  if (timers[kHeat]) return evaluateTimerObj(timers[kHeat], heat);
+  const kSess = makeTimerKey("session", sess);
+  if (timers[kSess]) return evaluateTimerObj(timers[kSess], "Sess.");
+  return { cls: "", label: "⏱ Timer", active: false };
+}
+
+function openEatTimerModal(scope, scopeId, label) {
+  etmCurrentKey = makeTimerKey(scope, scopeId);
+  const timers = ensureTimersStore();
+  const existing = timers[etmCurrentKey];
+
+  const scopeNames = { athlete: "Einzel-Athlet", heat: "Heat / Gruppe", session: "Session" };
+  document.getElementById("etm-title").textContent = `Gesamttimer: ${label}`;
+  document.getElementById("etm-subtitle").textContent = `Ebene: ${scopeNames[scope] || scope} · Restzeit für alle 4 Stationen`;
+
+  if (existing && existing.mode === "duration") {
+    document.getElementById("etm-dur-h").value = existing.hours != null ? existing.hours : 2;
+    document.getElementById("etm-dur-m").value = existing.minutes != null ? existing.minutes : 0;
+    setEatTimerMode("duration");
+  } else {
+    document.getElementById("etm-start-time").value = (existing && existing.startTime) ? existing.startTime : (liveConfig.sessionTime || "09:00");
+    document.getElementById("etm-end-time").value = (existing && existing.endTime) ? existing.endTime : "11:30";
+    setEatTimerMode("window");
+  }
+  updateEatTimerModalLive();
+  document.getElementById("eat-timer-modal").classList.add("open");
+}
+
+function closeEatTimerModal() {
+  document.getElementById("eat-timer-modal").classList.remove("open");
+  etmCurrentKey = null;
+}
+
+function setEatTimerMode(mode) {
+  etmCurrentMode = mode;
+  document.getElementById("etm-mode-window").classList.toggle("active", mode === "window");
+  document.getElementById("etm-mode-duration").classList.toggle("active", mode === "duration");
+  document.getElementById("etm-panel-window").classList.toggle("hidden", mode !== "window");
+  document.getElementById("etm-panel-duration").classList.toggle("hidden", mode !== "duration");
+  previewEatTimerModal();
+}
+
+function setEatDurPreset(h, m) {
+  document.getElementById("etm-dur-h").value = h;
+  document.getElementById("etm-dur-m").value = m;
+  previewEatTimerModal();
+}
+
+function previewEatTimerModal() {
+  updateEatTimerModalLive();
+}
+
+function updateEatTimerModalLive() {
+  const box = document.getElementById("etm-live-box");
+  if (!box || !etmCurrentKey) return;
+  const timers = ensureTimersStore();
+  const existing = timers[etmCurrentKey];
+  const btn = document.getElementById("etm-dur-toggle-btn");
+
+  if (etmCurrentMode === "window") {
+    const st = document.getElementById("etm-start-time").value || "09:00";
+    const en = document.getElementById("etm-end-time").value || "11:30";
+    const res = evaluateTimerObj({ mode: "window", startTime: st, endTime: en });
+    box.textContent = res.label.replace("⏱ ", "");
+  } else {
+    if (existing && existing.mode === "duration") {
+      const res = evaluateTimerObj(existing);
+      box.textContent = res.label.replace("⏱ ", "").replace("⏸ ", "");
+      if (btn) btn.textContent = existing.running ? "⏸ Pause" : "▶ Fortsetzen";
+    } else {
+      const h = parseInt(document.getElementById("etm-dur-h").value, 10) || 0;
+      const m = parseInt(document.getElementById("etm-dur-m").value, 10) || 0;
+      box.textContent = formatHms((h * 3600 + m * 60) * 1000);
+      if (btn) btn.textContent = "▶ Starten";
+    }
+  }
+}
+
+function saveEatTimerWindow() {
+  if (!etmCurrentKey) return;
+  const st = document.getElementById("etm-start-time").value || "09:00";
+  const en = document.getElementById("etm-end-time").value || "11:30";
+  const timers = ensureTimersStore();
+  timers[etmCurrentKey] = { mode: "window", startTime: st, endTime: en };
+  saveState(true);
+  tickAllEatTimers();
+  closeEatTimerModal();
+}
+
+function toggleEatTimerDuration() {
+  if (!etmCurrentKey) return;
+  const timers = ensureTimersStore();
+  const h = parseInt(document.getElementById("etm-dur-h").value, 10) || 0;
+  const m = parseInt(document.getElementById("etm-dur-m").value, 10) || 0;
+  const fullMs = (h * 3600 + m * 60) * 1000;
+  if (fullMs <= 0) return showToast("Bitte Dauer > 0 wählen");
+
+  let cur = timers[etmCurrentKey];
+  if (!cur || cur.mode !== "duration") {
+    cur = { mode: "duration", hours: h, minutes: m, running: true, endTs: Date.now() + fullMs, remainingMs: fullMs };
+    timers[etmCurrentKey] = cur;
+  } else if (cur.running) {
+    cur.remainingMs = Math.max(0, (cur.endTs || Date.now()) - Date.now());
+    cur.running = false;
+    cur.endTs = null;
+  } else {
+    const rem = (cur.remainingMs != null && cur.remainingMs > 0) ? cur.remainingMs : fullMs;
+    cur.running = true;
+    cur.endTs = Date.now() + rem;
+  }
+  saveState(true);
+  updateEatTimerModalLive();
+  tickAllEatTimers();
+}
+
+function resetEatTimerDuration() {
+  if (!etmCurrentKey) return;
+  const timers = ensureTimersStore();
+  const h = parseInt(document.getElementById("etm-dur-h").value, 10) || 0;
+  const m = parseInt(document.getElementById("etm-dur-m").value, 10) || 0;
+  const fullMs = (h * 3600 + m * 60) * 1000;
+  timers[etmCurrentKey] = { mode: "duration", hours: h, minutes: m, running: false, endTs: null, remainingMs: fullMs };
+  saveState(true);
+  updateEatTimerModalLive();
+  tickAllEatTimers();
+}
+
+function deleteCurrentEatTimer() {
+  if (!etmCurrentKey) return;
+  const timers = ensureTimersStore();
+  delete timers[etmCurrentKey];
+  saveState(true);
+  tickAllEatTimers();
+  closeEatTimerModal();
+}
+
+function tickAllEatTimers() {
+  // Update group header timer badges
+  document.querySelectorAll("[data-eat-timer-key]").forEach(el => {
+    const key = el.getAttribute("data-eat-timer-key");
+    const res = evaluateEatTimerKey(key);
+    el.className = "gt-pill " + res.cls;
+    el.textContent = res.label;
+  });
+  // Update athlete timer badges (list, detail, event view)
+  document.querySelectorAll("[data-eat-ath-timer]").forEach(el => {
+    const aid = el.getAttribute("data-eat-ath-timer");
+    const a = state.athletes.find(x => x.id === aid);
+    if (!a) return;
+    const res = resolveAthleteEatTimer(a);
+    el.className = "gt-pill " + res.cls;
+    el.textContent = res.label;
+  });
+  // Update modal live box if open
+  if (etmCurrentKey) updateEatTimerModalLive();
+}
+
+setInterval(tickAllEatTimers, 1000);
 
 // Init
 loadState();
