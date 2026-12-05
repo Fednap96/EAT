@@ -1398,6 +1398,32 @@
     padding-bottom: 24px !important;
   }
 
+
+  /* V22: Gleich große PC-Sync Buttons (identische Breite & Höhe) */
+  .pc-sync-bar {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .pc-sync-bar .btn {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 44px !important;
+    min-width: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 8px 6px !important;
+    font-size: clamp(11.5px, 3.1vw, 13px) !important;
+    line-height: 1.2 !important;
+    white-space: normal !important;
+    box-sizing: border-box !important;
+  }
+
 </style>
 </head>
 <body>
@@ -1468,7 +1494,7 @@
     </button>
   </div>
   <button type="button" id="hub-close-btn" class="hub-close-btn hidden" onclick="closeMainMenu()">Zurück</button>
-  <div style="margin-top:16px; font-size:11px; color:#52525b; letter-spacing:1px;">EAT APP · v21</div>
+  <div style="margin-top:16px; font-size:11px; color:#52525b; letter-spacing:1px;">EAT APP · v22</div>
 </div>
 
 <!-- V18: Proportionale Top-Leiste (Logo links · Status-Lampe Mitte · große Stoppuhr + 3-Balken-Menü rechts) -->
@@ -1513,8 +1539,8 @@
     <div id="athletes-list-container">
       <!-- V16: 2-Button PC-Austausch -->
       <div class="pc-sync-bar">
-        <button type="button" class="btn btn-pc-pull btn-sm" onclick="pullStartlistFromFirebase()">⬇ Vom PC laden</button>
-        <button type="button" class="btn btn-pc-push btn-sm" onclick="sendAllToPcButton()">⬆ An PC senden</button>
+        <button type="button" class="btn btn-pc-pull btn-sm" onclick="pullStartlistFromFirebase()">⬇ Teilnehmerliste laden</button>
+        <button type="button" class="btn btn-pc-push btn-sm" onclick="sendAllToPcButton()">⬆ Teilnehmerdaten senden</button>
       </div>
       <div class="station-tools">
         <button type="button" class="btn btn-primary btn-sm" onclick="openAddModal()">+ Athlet</button>
@@ -6532,6 +6558,81 @@ function openFromMainMenu(target) {
 }
 
 setTimeout(finishSplashEarly, 2300);
+
+
+// =========================================================
+// 20. V22: HANDY ZURÜCK-BUTTON (IN-APP NAVIGATION STATT SCHLIESSEN)
+// =========================================================
+let _lastBackExitTs = 0;
+
+function _pushBackGuard() {
+  try {
+    window.history.pushState({ eatGuard: true, ts: Date.now() }, "");
+  } catch (e) {}
+}
+
+function handleHardwareBack() {
+  // 1. Offene Modals zuerst schließen (oberste Ebene zuerst)
+  const modalChecks = [
+    ["eat-timer-modal", closeEatTimerModal],
+    ["live-modal", closeLiveModal],
+    ["timer-modal", closeTimerModal],
+    ["anim-modal", closeAnimModal],
+    ["info-modal", closeInfoModal],
+    ["athlete-modal", closeModal]
+  ];
+  for (const [mid, closeFn] of modalChecks) {
+    const el = document.getElementById(mid);
+    if (el && el.classList.contains("open")) {
+      closeFn();
+      _pushBackGuard();
+      return;
+    }
+  }
+
+  // 2. Falls in der Athleten-Detailansicht -> zurück zur Athleten-Liste
+  if (currentView === "athletes" && selectedAthleteId) {
+    selectedAthleteId = null;
+    renderAthletesList();
+    window.scrollTo(0, 0);
+    _pushBackGuard();
+    return;
+  }
+
+  // 3. Falls im Auswahl-Modus zum Löschen -> Auswahl-Modus beenden
+  if (currentView === "athletes" && typeof athleteSelectMode !== "undefined" && athleteSelectMode) {
+    toggleAthleteSelectMode(false);
+    _pushBackGuard();
+    return;
+  }
+
+  // 4. Falls in einem Reiter (Athleten / Event / Infos / Warm Up) -> zurück ins Hauptmenü
+  const menuEl = document.getElementById("eat-main-menu");
+  if (menuEl && !menuEl.classList.contains("open")) {
+    openMainMenu();
+    _pushBackGuard();
+    return;
+  }
+
+  // 5. Bereits im Hauptmenü -> Sicherheitsabfrage per doppeltem Zurück
+  const now = Date.now();
+  if (now - _lastBackExitTs < 1800) {
+    window.history.back();
+    return;
+  }
+  _lastBackExitTs = now;
+  showToast("Nochmals Zurück zum Beenden");
+  _pushBackGuard();
+}
+
+window.addEventListener("popstate", () => {
+  handleHardwareBack();
+});
+
+// Initialen History-Eintrag setzen, damit der erste Zurück-Druck abgefangen wird
+if (!window.history.state || !window.history.state.eatGuard) {
+  _pushBackGuard();
+}
 
 // Init
 loadState();
