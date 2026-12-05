@@ -411,211 +411,6 @@
   }
 
 
-  /* =========================================================
-     DOOM HUD / INDUSTRIAL METAL UI THEME
-     ========================================================= */
-  :root {
-    --bg: #09090b;
-    --surface: #18181b;
-    --surface-2: #27272a;
-    --border: #3f3f46;
-    --text: #f4f4f5;
-    --text-muted: #a1a1aa;
-    --accent: #b91c1c;
-    --accent-dark: #7f1d1d;
-    --accent-soft: rgba(185, 28, 28, 0.28);
-    --amber: #f59e0b;
-    --radius: 2px;
-  }
-
-  body {
-    background-color: #09090b;
-    background-image:
-      repeating-linear-gradient(0deg, rgba(255,255,255,0.018) 0px, rgba(255,255,255,0.018) 1px, transparent 1px, transparent 3px),
-      radial-gradient(circle at 50% 0%, #1c1012 0%, #09090b 65%);
-    background-attachment: fixed;
-  }
-
-  .brand-title, .card-title, .anim-title, .btn, .seg-btn, .nav-btn span, .score-val, .timer-display, .timer-phase-box, .badge {
-    font-family: "Big Noodle Titling", "Impact", "Arial Narrow", "Roboto Condensed", sans-serif;
-    letter-spacing: 0.9px;
-    text-transform: uppercase;
-  }
-
-  .topbar {
-    background: linear-gradient(180deg, #27272a 0%, #111113 100%);
-    border-top: 2px solid #52525b;
-    border-bottom: 3px solid #dc2626;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.85);
-  }
-  .brand-badge {
-    background: linear-gradient(180deg, #ef4444 0%, #991b1b 100%);
-    border: 2px solid;
-    border-color: #fca5a5 #450a0a #450a0a #fca5a5;
-    border-radius: 2px;
-    font-size: 17px;
-    padding: 3px 10px;
-    text-shadow: 2px 2px 0 #000;
-  }
-  .brand-title {
-    font-size: 20px;
-    color: #f4f4f5;
-    text-shadow: 2px 2px 0 #000;
-  }
-
-  /* Heavy Beveled Metal Cards */
-  .card, .athlete-item {
-    background: linear-gradient(180deg, #202024 0%, #141417 100%);
-    border: 2px solid;
-    border-color: #3f3f46 #09090b #09090b #3f3f46;
-    border-radius: 2px;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 4px 10px rgba(0,0,0,0.65);
-  }
-  .sub-box {
-    background: #0d0d10;
-    border: 2px solid;
-    border-color: #050507 #3f3f46 #3f3f46 #050507;
-    border-radius: 2px;
-  }
-
-  /* Classic DOOM Chiseled 3D Buttons */
-  .btn, .quick-btn {
-    border-radius: 2px !important;
-    font-size: 16px;
-    font-weight: 700;
-    text-shadow: 1px 1px 0 #000;
-    border-style: solid !important;
-    border-width: 2px !important;
-    transition: transform 0.06s, filter 0.1s;
-    box-shadow: 0 3px 0 #000;
-  }
-  .btn-sm { font-size: 14px; padding: 6px 10px; }
-  .btn-primary {
-    background: linear-gradient(180deg, #dc2626 0%, #991b1b 60%, #7f1d1d 100%);
-    border-color: #f87171 #450a0a #450a0a #f87171 !important;
-    color: #ffffff;
-  }
-  .btn-secondary, .quick-btn {
-    background: linear-gradient(180deg, #3f3f46 0%, #27272a 60%, #18181b 100%);
-    border-color: #71717a #09090b #09090b #71717a !important;
-    color: #f4f4f5;
-  }
-  .btn-danger {
-    background: linear-gradient(180deg, #7f1d1d 0%, #450a0a 100%);
-    border-color: #ef4444 #1a0404 #1a0404 #ef4444 !important;
-    color: #fecaca;
-  }
-  .btn:active, .quick-btn:active {
-    transform: translateY(2px) scale(0.99);
-    box-shadow: 0 1px 0 #000;
-    filter: brightness(1.12);
-  }
-
-  /* DOOM HUD Segmented Tabs */
-  .seg-bar {
-    background: #09090b;
-    border: 2px solid;
-    border-color: #050507 #3f3f46 #3f3f46 #050507;
-    border-radius: 2px;
-    padding: 4px;
-  }
-  .seg-btn {
-    font-size: 14px;
-    border-radius: 2px;
-    border: 2px solid transparent;
-    background: #18181b;
-    color: #a1a1aa;
-  }
-  .seg-btn.active {
-    background: linear-gradient(180deg, #dc2626 0%, #881313 100%);
-    border-color: #f87171 #450a0a #450a0a #f87171;
-    color: #ffffff;
-    text-shadow: 1px 1px 0 #000;
-  }
-
-  /* DOOM HUD Bottom Status Bar */
-  .bottom-nav {
-    background: linear-gradient(180deg, #27272a 0%, #111113 100%);
-    border-top: 3px solid #52525b;
-    box-shadow: 0 -4px 16px rgba(0,0,0,0.85);
-    gap: 3px;
-  }
-  .nav-btn {
-    border-radius: 2px;
-    border: 2px solid;
-    border-color: #3f3f46 #09090b #09090b #3f3f46;
-    background: #18181b;
-    padding: 5px 2px;
-  }
-  .nav-btn span { font-size: 12px; letter-spacing: 0.6px; }
-  .nav-btn.active {
-    background: linear-gradient(180deg, #7f1d1d 0%, #450a0a 100%);
-    border-color: #ef4444 #1a0404 #1a0404 #ef4444;
-    color: #fef08a;
-  }
-  .nav-btn.active svg { stroke: #f59e0b; }
-
-  /* Inputs & Selects */
-  input, select {
-    background: #09090b;
-    border: 2px solid;
-    border-color: #050507 #3f3f46 #3f3f46 #050507;
-    border-radius: 2px;
-    color: #f4f4f5;
-  }
-  input:focus, select:focus {
-    border-color: #dc2626;
-    box-shadow: 0 0 0 1px rgba(220,38,38,0.5);
-  }
-
-  /* HUD Score Box & Badges */
-  .score-box {
-    background: #050507;
-    border: 2px solid;
-    border-color: #52525b #18181b #18181b #52525b;
-    border-radius: 2px;
-  }
-  .score-val {
-    font-size: 24px;
-    color: #f59e0b;
-    text-shadow: 0 0 8px rgba(245, 158, 11, 0.35);
-  }
-  .athlete-num {
-    border-radius: 2px;
-    border: 2px solid #dc2626;
-    background: #1c0a0a;
-    color: #f59e0b;
-    font-family: "Big Noodle Titling", "Impact", sans-serif;
-    font-size: 17px;
-  }
-  .badge { border-radius: 2px; font-size: 13px; padding: 2px 8px; }
-
-  /* DOOM LED Timer */
-  .timer-display {
-    background: #050507;
-    border: 3px solid #3f3f46;
-    border-radius: 2px;
-    color: #ef4444;
-    text-shadow: 0 0 12px rgba(239, 68, 68, 0.55);
-    font-size: 62px;
-  }
-  .timer-display.running {
-    border-color: #dc2626;
-    color: #f59e0b;
-    text-shadow: 0 0 14px rgba(245, 158, 11, 0.55);
-  }
-  .timer-display.pause-phase {
-    border-color: #16a34a;
-    color: #4ade80;
-    text-shadow: 0 0 14px rgba(74, 222, 128, 0.45);
-  }
-  .modal {
-    border-radius: 4px 4px 0 0;
-    border-top: 3px solid #dc2626;
-    background: #141417;
-  }
-
-
   /* Aufnahme-Modus (Teilnehmerliste scannen) */
   .roster-item {
     background: #0d0d10;
@@ -650,103 +445,7 @@
   textarea:focus { border-color: #dc2626; }
 
 
-  /* =========================================================
-     V10: HEADER 3-ZEILEN-DESIGN & GELBER FERNMELDE-BLITZ
-     ========================================================= */
-  .fm-bg-bolt {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-  }
-  .fm-bg-bolt svg {
-    width: min(82vw, 390px);
-    height: auto;
-    opacity: 0.11;
-    filter: drop-shadow(0 0 24px rgba(250, 204, 21, 0.35));
-    transform: rotate(-4deg);
-  }
-  .main {
-    position: relative;
-    z-index: 1;
-  }
-  /* Make cards slightly translucent so the yellow bolt subtly glows behind */
-  .card, .athlete-item {
-    background: linear-gradient(180deg, rgba(32, 32, 36, 0.92) 0%, rgba(20, 20, 23, 0.94) 100%);
-  }
-
-  /* Enhanced Tactical DOOM Header */
-  .topbar {
-    padding: 9px 14px;
-    background:
-      linear-gradient(90deg, rgba(250, 204, 21, 0.10) 0%, rgba(185, 28, 28, 0.16) 42%, rgba(17, 17, 19, 0.98) 100%),
-      linear-gradient(180deg, #27272a 0%, #111113 100%);
-    border-top: 2px solid #52525b;
-    border-bottom: 3px solid #dc2626;
-    box-shadow: 0 3px 0 #000, 0 6px 18px rgba(0, 0, 0, 0.85);
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-  }
-  .brand-badge {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    padding: 5px 10px 5px 8px;
-    font-size: 22px;
-    line-height: 1;
-    letter-spacing: 1.5px;
-    background: linear-gradient(180deg, #dc2626 0%, #7f1d1d 100%);
-    border: 2px solid;
-    border-color: #facc15 #450a0a #450a0a #facc15;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.2), 0 3px 0 #000;
-  }
-  .brand-bolt {
-    width: 13px;
-    height: 20px;
-    flex-shrink: 0;
-    filter: drop-shadow(0 0 4px rgba(250, 204, 21, 0.65));
-  }
-
-  /* 3-Line Stacked Typography (ELLER / ATHLETIK / TEST) */
-  .brand-stack {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    line-height: 0.92;
-    padding-left: 9px;
-    border-left: 2px solid #facc15;
-    font-family: "Big Noodle Titling", "Impact", "Arial Narrow", "Roboto Condensed", sans-serif;
-    text-transform: uppercase;
-    text-shadow: 2px 2px 0 #000;
-  }
-  .brand-stack .bs-1 {
-    font-size: 13px;
-    letter-spacing: 3.2px;
-    color: #facc15;
-    font-weight: 700;
-  }
-  .brand-stack .bs-2 {
-    font-size: 20px;
-    letter-spacing: 1.4px;
-    color: #ffffff;
-    font-weight: 800;
-    margin: 1px 0;
-  }
-  .brand-stack .bs-3 {
-    font-size: 12px;
-    letter-spacing: 4.2px;
-    color: #ef4444;
-    font-weight: 700;
-  }
-
-
+  
   /* V11: Offline-OCR Progress Bar & Clipboard UI */
   .ocr-prog-wrap {
     width: 100%;
@@ -819,7 +518,7 @@
     flex-shrink: 0;
     padding: 0;
     font-size: 16px;
-    color: #facc15;
+    color: #ef4444;
   }
   .exp-hint-box {
     background: #09090b;
@@ -860,7 +559,7 @@
   .tour-step-badge {
     display: inline-block;
     background: #7f1d1d;
-    color: #facc15;
+    color: #ef4444;
     border: 1px solid #ef4444;
     padding: 2px 8px;
     font-size: 11.5px;
@@ -912,7 +611,7 @@
     color: #e4e4e7;
     line-height: 1.45;
   }
-  .tour-desc strong { color: #facc15; }
+  .tour-desc strong { color: #ef4444; }
   .tour-nav {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -978,7 +677,7 @@
     display: inline-block;
     font-size: 10.5px;
     font-weight: 700;
-    color: #facc15;
+    color: #ef4444;
     background: #18181b;
     border: 1px solid #52525b;
     padding: 1px 5px;
@@ -1022,7 +721,7 @@
     font-family: "Big Noodle Titling", "Impact", sans-serif;
     font-size: 16px;
     letter-spacing: 1px;
-    color: #facc15;
+    color: #ef4444;
     text-transform: uppercase;
   }
   .group-header-sub {
@@ -1052,7 +751,7 @@
   }
   .gt-pill.gt-warn {
     background: #422006;
-    border-color: #facc15;
+    border-color: #ef4444;
     color: #fef08a;
   }
   .gt-pill.gt-crit {
@@ -1077,7 +776,7 @@
     gap: 10px;
     background: #0d0d10;
     border: 2px solid #3f3f46;
-    border-left: 4px solid #facc15;
+    border-left: 3px solid #dc2626;
     padding: 9px 12px;
     margin-bottom: 10px;
     border-radius: 2px;
@@ -1178,7 +877,7 @@
     font-family: "Big Noodle Titling", "Impact", sans-serif;
     font-size: 28px;
     letter-spacing: 2.5px;
-    color: #facc15;
+    color: #ef4444;
     text-transform: uppercase;
   }
   .hub-sub {
@@ -1213,12 +912,12 @@
   .hub-tile:active {
     transform: scale(0.97);
     background: #1f2433;
-    border-color: #facc15;
+    border-color: #ef4444;
   }
   .hub-tile svg {
     width: 34px;
     height: 34px;
-    stroke: #facc15;
+    stroke: #ef4444;
     fill: none;
     stroke-width: 2;
     stroke-linecap: round;
@@ -1322,7 +1021,7 @@
   }
   .topbar-icon-btn:active {
     background: #272e3d;
-    border-color: #facc15;
+    border-color: #ef4444;
   }
   .topbar-icon-btn svg {
     width: 25px;
@@ -1336,7 +1035,7 @@
   .topbar-icon-btn.timer-btn svg {
     width: 27px;
     height: 27px;
-    stroke: #facc15;
+    stroke: #ef4444;
   }
 
 
@@ -1380,7 +1079,7 @@
     text-align: center !important;
     font-size: 13px !important;
     letter-spacing: 2px !important;
-    color: #facc15 !important;
+    color: #94a3b8 !important;
     font-weight: 700 !important;
   }
   .hub-tile {
@@ -1424,17 +1123,276 @@
     box-sizing: border-box !important;
   }
 
+
+  /* =========================================================
+     V23: SCHLICHTES DESIGN — SCHWARZ · GRAU · ROT (WIE HAUPTMENÜ & LOGO)
+     ========================================================= */
+  :root {
+    --bg: #0b0c10;
+    --panel: #12151c;
+    --card: #161922;
+    --card-2: #1c202b;
+    --input: #0e1016;
+    --border: #272c38;
+    --border-hi: #3a4152;
+    --text: #f3f4f6;
+    --text-muted: #94a3b8;
+    --accent: #dc2626;
+    --accent-hover: #ef4444;
+    --accent-dark: #991b1b;
+  }
+
+  body {
+    background: var(--bg) !important;
+    color: var(--text) !important;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif !important;
+    background-image: none !important;
+  }
+
+  /* Splash & Hauptmenü: schlicht Schwarz / Grau / Rot */
+  #eat-splash {
+    background: #0b0c10 !important;
+  }
+  #eat-main-menu {
+    background: #0b0c10 !important;
+  }
+  .hub-sub {
+    color: #94a3b8 !important;
+    font-weight: 600 !important;
+    letter-spacing: 2px !important;
+  }
+  .hub-tile {
+    background: #141720 !important;
+    border: 1px solid #272c38 !important;
+    border-top: 2px solid #dc2626 !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+  }
+  .hub-tile:active {
+    background: #1c202b !important;
+    border-color: #dc2626 !important;
+  }
+  .hub-tile svg {
+    stroke: #ef4444 !important;
+  }
+  .hub-tile span {
+    font-family: "Segoe UI", system-ui, sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    letter-spacing: 1px !important;
+    color: #f3f4f6 !important;
+  }
+
+  /* Top-Leiste: schlicht & bündig */
+  header.topbar {
+    background: #12151c !important;
+    border-bottom: 2px solid #dc2626 !important;
+    box-shadow: none !important;
+  }
+  .topbar-status-center {
+    background: #0e1016 !important;
+    border: 1px solid #272c38 !important;
+  }
+  .topbar-icon-btn {
+    background: #161922 !important;
+    border: 1px solid #272c38 !important;
+    border-radius: 6px !important;
+    color: #f3f4f6 !important;
+  }
+  .topbar-icon-btn:active {
+    background: #1f2430 !important;
+    border-color: #dc2626 !important;
+  }
+  .topbar-icon-btn.timer-btn svg {
+    stroke: #f3f4f6 !important;
+  }
+
+  /* Karten, Sub-Boxen & Athleten-Einträge: einheitlich wie Hauptmenü-Kacheln */
+  .card, .athlete-item, .modal {
+    background: #141720 !important;
+    border: 1px solid #272c38 !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+  }
+  .card-title {
+    font-family: "Segoe UI", system-ui, sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.4px !important;
+    color: #f3f4f6 !important;
+    text-transform: none !important;
+  }
+  .sub-box, .det-gt-banner {
+    background: #0e1016 !important;
+    border: 1px solid #272c38 !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+  }
+  .det-gt-banner {
+    border-left: 3px solid #dc2626 !important;
+  }
+
+  /* Alle Buttons: flach, modern, ohne 3D-DOOM-Kanten */
+  .btn, .quick-btn {
+    font-family: "Segoe UI", system-ui, sans-serif !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.3px !important;
+    text-transform: none !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  .btn-primary {
+    background: #dc2626 !important;
+    border: 1px solid #dc2626 !important;
+    color: #ffffff !important;
+  }
+  .btn-primary:active {
+    background: #b91c1c !important;
+  }
+  .btn-secondary, .quick-btn {
+    background: #1c202b !important;
+    border: 1px solid #2d3342 !important;
+    color: #f3f4f6 !important;
+  }
+  .btn-secondary:active, .quick-btn:active {
+    background: #272c38 !important;
+    border-color: #dc2626 !important;
+  }
+  .btn-danger {
+    background: #2a1215 !important;
+    border: 1px solid #7f1d1d !important;
+    color: #fca5a5 !important;
+  }
+
+  /* PC-Sync Buttons im schlichten Schwarz / Grau / Rot Look */
+  .btn-pc-pull {
+    background: #1c202b !important;
+    border: 1px solid #3a4152 !important;
+    color: #f3f4f6 !important;
+  }
+  .btn-pc-pull:active {
+    background: #272c38 !important;
+    border-color: #dc2626 !important;
+  }
+  .btn-pc-push {
+    background: #dc2626 !important;
+    border: 1px solid #dc2626 !important;
+    color: #ffffff !important;
+  }
+  .btn-pc-push:active {
+    background: #b91c1c !important;
+  }
+
+  /* Segment-Leiste (STRENGTH / SPEED / POWER / ENDURANCE) — schlicht & flach */
+  .seg-bar {
+    background: #0e1016 !important;
+    border: 1px solid #272c38 !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+  }
+  .seg-btn {
+    font-family: "Segoe UI", system-ui, sans-serif !important;
+    font-weight: 700 !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: 4px !important;
+    color: #94a3b8 !important;
+    text-shadow: none !important;
+  }
+  .seg-btn.active {
+    background: #dc2626 !important;
+    border-color: #dc2626 !important;
+    color: #ffffff !important;
+    text-shadow: none !important;
+  }
+
+  /* Gruppen-Header (Session / Heat) */
+  .group-header {
+    background: #141720 !important;
+    border: 1px solid #272c38 !important;
+    border-left: 3px solid #dc2626 !important;
+    border-radius: 6px !important;
+  }
+  .group-header-title {
+    font-family: "Segoe UI", system-ui, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.4px !important;
+    color: #f3f4f6 !important;
+    text-transform: uppercase !important;
+  }
+
+  /* Inputs & Selects */
+  input, select, textarea {
+    background: #0e1016 !important;
+    border: 1px solid #272c38 !important;
+    border-radius: 6px !important;
+    color: #f3f4f6 !important;
+    box-shadow: none !important;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: #dc2626 !important;
+    outline: none !important;
+  }
+
+  /* Badges, Nummern & Score-Box */
+  .athlete-num, .badge-num {
+    background: #1c202b !important;
+    border: 1px solid #2d3342 !important;
+    color: #f3f4f6 !important;
+    border-radius: 5px !important;
+  }
+  .score-box {
+    background: #0e1016 !important;
+    border: 1px solid #272c38 !important;
+    border-radius: 6px !important;
+  }
+  .score-val {
+    font-family: "Segoe UI", system-ui, sans-serif !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+  }
+  .mini-pill {
+    background: #0e1016 !important;
+    border: 1px solid #272c38 !important;
+    color: #94a3b8 !important;
+    border-radius: 4px !important;
+  }
+  .mini-pill.done {
+    background: #2a1215 !important;
+    border-color: #dc2626 !important;
+    color: #fecaca !important;
+  }
+
+  /* Timer-Display schlicht & kontrastreich */
+  .timer-display {
+    font-family: "Segoe UI", system-ui, sans-serif !important;
+    font-weight: 800 !important;
+    background: #0b0c10 !important;
+    border: 1px solid #272c38 !important;
+    border-radius: 6px !important;
+    color: #f3f4f6 !important;
+    text-shadow: none !important;
+  }
+  .timer-phase-box {
+    font-family: "Segoe UI", system-ui, sans-serif !important;
+    border-radius: 6px !important;
+  }
+
+  /* Referenz-Tabellen in Infos */
+  table.ref-table th {
+    background: #1c202b !important;
+    color: #f3f4f6 !important;
+    border-color: #272c38 !important;
+  }
+  table.ref-table td {
+    border-color: #272c38 !important;
+  }
+
 </style>
 </head>
 <body>
-
-<!-- Hintergrund: Gelber Fernmelde-Blitz -->
-<div class="fm-bg-bolt" aria-hidden="true">
-  <svg viewBox="0 0 220 340" xmlns="http://www.w3.org/2000/svg">
-    <polygon points="145,10 55,155 112,155 62,285 45,274 52,330 102,302 84,292 165,130 108,130 175,10"
-             fill="#facc15" stroke="#eab308" stroke-width="3" stroke-linejoin="miter"/>
-  </svg>
-</div>
 
 <!-- V18: Splash-Screen (großes Logo, 3 Impulse + Ausfaden) -->
 <div id="eat-splash" onclick="finishSplashEarly()">
@@ -1494,7 +1452,7 @@
     </button>
   </div>
   <button type="button" id="hub-close-btn" class="hub-close-btn hidden" onclick="closeMainMenu()">Zurück</button>
-  <div style="margin-top:16px; font-size:11px; color:#52525b; letter-spacing:1px;">EAT APP · v22</div>
+  <div style="margin-top:16px; font-size:11px; color:#52525b; letter-spacing:1px;">EAT APP · v23</div>
 </div>
 
 <!-- V18: Proportionale Top-Leiste (Logo links · Status-Lampe Mitte · große Stoppuhr + 3-Balken-Menü rechts) -->
@@ -1676,9 +1634,9 @@
         <button type="button" class="btn btn-secondary btn-sm" onclick="openInfoModal()">📖 Vollständige Anleitung</button>
       </div>
       <div class="muted" style="font-size:12.5px; line-height:1.5;">
-        <p style="margin-bottom:6px;"><strong style="color:#facc15;">1. Startliste laden:</strong> Unter <em>Athleten</em> auf <strong>⬇ Vom PC laden</strong> tippen.</p>
-        <p style="margin-bottom:6px;"><strong style="color:#facc15;">2. Werte erfassen:</strong> Im Reiter <em>Event</em> oder direkt am Athleten Ergebnisse eintragen &amp; Gesamttimer nutzen.</p>
-        <p style="margin-bottom:0;"><strong style="color:#facc15;">3. Zurücksenden:</strong> Auf <strong>⬆ An PC senden</strong> tippen (grüne Lampe oben = Verbindung aktiv).</p>
+        <p style="margin-bottom:6px;"><strong style="color:#ef4444;">1. Startliste laden:</strong> Unter <em>Athleten</em> auf <strong>⬇ Teilnehmerliste laden</strong> tippen.</p>
+        <p style="margin-bottom:6px;"><strong style="color:#ef4444;">2. Werte erfassen:</strong> Im Reiter <em>Event</em> oder direkt am Athleten Ergebnisse eintragen &amp; Gesamttimer nutzen.</p>
+        <p style="margin-bottom:0;"><strong style="color:#ef4444;">3. Zurücksenden:</strong> Auf <strong>⬆ Teilnehmerdaten senden</strong> tippen (grüne Lampe oben = Verbindung aktiv).</p>
       </div>
     </div>
     <div class="seg-bar seg-2">
@@ -2029,7 +1987,7 @@
       </div>
 
       <div class="sub-box" style="margin-bottom:10px;">
-        <div style="font-weight:800; color:#facc15; margin-bottom:4px;">1. PULS HOCH (3–4 Min)</div>
+        <div style="font-weight:800; color:#ef4444; margin-bottom:4px;">1. PULS HOCH (3–4 Min)</div>
         <div class="muted" style="font-size:13px; line-height:1.5;">
           • 2 Min lockeres Einlaufen, Rudern oder SkiErg<br>
           • 30 Sek Hampelmänner (Jumping Jacks)<br>
@@ -2038,7 +1996,7 @@
       </div>
 
       <div class="sub-box" style="margin-bottom:10px;">
-        <div style="font-weight:800; color:#facc15; margin-bottom:4px;">2. MOBILISATION (3–4 Min)</div>
+        <div style="font-weight:800; color:#ef4444; margin-bottom:4px;">2. MOBILISATION (3–4 Min)</div>
         <div class="muted" style="font-size:13px; line-height:1.5;">
           • 10× Armkreisen vorwärts &amp; rückwärts (Schulter für Strict Press)<br>
           • 10× World's Greatest Stretch (5 pro Seite — Hüfte &amp; Brustwirbelsäule)<br>
@@ -2048,7 +2006,7 @@
       </div>
 
       <div class="sub-box">
-        <div style="font-weight:800; color:#facc15; margin-bottom:4px;">3. AKTIVIERUNG (3–4 Min)</div>
+        <div style="font-weight:800; color:#ef4444; margin-bottom:4px;">3. AKTIVIERUNG (3–4 Min)</div>
         <div class="muted" style="font-size:13px; line-height:1.5;">
           • 2 Runden: 6× Schulterdrücken (leere Stange), 6× Kniebeugen, 6× Kreuzheben<br>
           • 3–5× leichte Slam Ball Cleans zum Technik-Check<br>
@@ -2272,7 +2230,7 @@
     </div>
 
     <div class="sub-box">
-      <div style="font-weight:700; color:#facc15; margin-bottom:6px;">Dein Prüfer-Name (Optional)</div>
+      <div style="font-weight:700; color:#ef4444; margin-bottom:6px;">Dein Prüfer-Name (Optional)</div>
       <div class="form-grid">
         <div class="form-group full">
           <label for="cfg-judge-name">Vor- &amp; Nachname (optional)</label>
@@ -2280,7 +2238,7 @@
         </div>
         <div class="form-group">
           <label>Kürzel</label>
-          <input type="text" id="cfg-judge-initials" readonly style="color:#facc15; font-weight:800; text-align:center;">
+          <input type="text" id="cfg-judge-initials" readonly style="color:#ef4444; font-weight:800; text-align:center;">
         </div>
         <div class="form-group">
           <label for="cfg-station">Deine Station</label>
