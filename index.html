@@ -1119,10 +1119,12 @@
   #eat-splash.done {
     display: none !important;
   }
-  #eat-splash img {
-    width: 190px;
-    height: 190px;
-    filter: drop-shadow(0 0 28px rgba(220, 38, 38, 0.55));
+  #eat-splash .eat-svg-logo {
+    width: 210px;
+    height: 210px;
+    display: block;
+    overflow: visible;
+    filter: drop-shadow(0 0 24px rgba(220, 38, 38, 0.6));
     animation: eatLogo3Pulses 2.25s ease-in-out forwards;
   }
   @keyframes eatLogo3Pulses {
@@ -1164,11 +1166,13 @@
     align-items: center;
     margin-bottom: 26px;
   }
-  .hub-logo-wrap img {
-    width: 96px;
-    height: 96px;
+  .hub-logo-wrap .eat-svg-logo {
+    width: 112px;
+    height: 112px;
+    display: block;
     margin-bottom: 10px;
-    filter: drop-shadow(0 0 18px rgba(220, 38, 38, 0.45));
+    overflow: visible;
+    filter: drop-shadow(0 0 16px rgba(220, 38, 38, 0.45));
   }
   .hub-title {
     font-family: "Big Noodle Titling", "Impact", sans-serif;
@@ -1258,11 +1262,12 @@
     padding: 0;
     cursor: pointer;
   }
-  .topbar-logo-btn img {
-    width: 38px;
-    height: 38px;
-    border-radius: 3px;
+  .topbar-logo-btn .eat-svg-topbar {
+    width: 40px;
+    height: 40px;
     display: block;
+    overflow: visible;
+    filter: drop-shadow(0 0 6px rgba(220, 38, 38, 0.4));
   }
   .topbar-logo-txt {
     font-family: "Big Noodle Titling", "Impact", sans-serif;
@@ -1348,13 +1353,37 @@
 
 <!-- V18: Splash-Screen (großes Logo, 3 Impulse + Ausfaden) -->
 <div id="eat-splash" onclick="finishSplashEarly()">
-  <img src="icon-512.png" alt="EAT Logo">
+  <svg class="eat-svg-logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="EAT Logo">
+    <defs>
+      <linearGradient id="eatDiamBg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#1e293b"/>
+        <stop offset="100%" stop-color="#0f172a"/>
+      </linearGradient>
+    </defs>
+    <polygon points="100,8 192,100 100,192 8,100" fill="url(#eatDiamBg)" stroke="#dc2626" stroke-width="8" stroke-linejoin="miter"/>
+    <polygon points="100,24 176,100 100,176 24,100" fill="none" stroke="#334155" stroke-width="2.5"/>
+    <text x="100" y="101" text-anchor="middle" fill="#ffffff" font-family="'Big Noodle Titling','Impact','Arial Black',sans-serif" font-weight="900" font-size="52" letter-spacing="3">EAT</text>
+    <text x="100" y="123" text-anchor="middle" fill="#ef4444" font-family="'Segoe UI',Arial,sans-serif" font-weight="800" font-size="16" letter-spacing="2.5">ELLER</text>
+    <text x="100" y="139" text-anchor="middle" fill="#e2e8f0" font-family="'Segoe UI',Arial,sans-serif" font-weight="700" font-size="10.5" letter-spacing="1.2">ATHLETIK TEST</text>
+  </svg>
 </div>
 
 <!-- V18: Obermenü (Hub) -->
 <div id="eat-main-menu" class="open">
   <div class="hub-logo-wrap">
-    <img src="icon-512.png" alt="EAT Logo">
+    <svg class="eat-svg-logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="EAT Logo">
+    <defs>
+      <linearGradient id="eatDiamBgHub" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#1e293b"/>
+        <stop offset="100%" stop-color="#0f172a"/>
+      </linearGradient>
+    </defs>
+    <polygon points="100,8 192,100 100,192 8,100" fill="url(#eatDiamBgHub)" stroke="#dc2626" stroke-width="8" stroke-linejoin="miter"/>
+    <polygon points="100,24 176,100 100,176 24,100" fill="none" stroke="#334155" stroke-width="2.5"/>
+    <text x="100" y="101" text-anchor="middle" fill="#ffffff" font-family="'Big Noodle Titling','Impact','Arial Black',sans-serif" font-weight="900" font-size="52" letter-spacing="3">EAT</text>
+    <text x="100" y="123" text-anchor="middle" fill="#ef4444" font-family="'Segoe UI',Arial,sans-serif" font-weight="800" font-size="16" letter-spacing="2.5">ELLER</text>
+    <text x="100" y="139" text-anchor="middle" fill="#e2e8f0" font-family="'Segoe UI',Arial,sans-serif" font-weight="700" font-size="10.5" letter-spacing="1.2">ATHLETIK TEST</text>
+  </svg>
     <div class="hub-title">ELLER ATHLETIK TEST</div>
     <div class="hub-sub">Hauptmenü</div>
   </div>
@@ -1382,7 +1411,11 @@
 <!-- V18: Proportionale Top-Leiste (Logo links · Status-Lampe Mitte · große Stoppuhr + 3-Balken-Menü rechts) -->
 <header class="topbar">
   <button type="button" class="topbar-logo-btn" onclick="openMainMenu()" aria-label="Hauptmenü">
-    <img src="icon-192.png" alt="EAT">
+    <svg class="eat-svg-topbar" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="EAT">
+    <polygon points="100,10 190,100 100,190 10,100" fill="#161e2e" stroke="#dc2626" stroke-width="11"/>
+    <polygon points="100,28 172,100 100,172 28,100" fill="none" stroke="#334155" stroke-width="3"/>
+    <text x="100" y="117" text-anchor="middle" fill="#ffffff" font-family="'Big Noodle Titling','Impact','Arial Black',sans-serif" font-weight="900" font-size="60" letter-spacing="2">EAT</text>
+  </svg>
     <span class="topbar-logo-txt">EAT</span>
   </button>
 
