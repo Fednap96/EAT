@@ -1,4 +1,4 @@
-const CACHE_NAME = "eat-pwa-v20";
+const CACHE_NAME = "eat-pwa-v21";
 const OCR_CACHE = "eat-ocr-cache-v1";
 const ASSETS = [
   "./",
@@ -23,9 +23,8 @@ self.addEventListener("activate", (event) => {
           .filter((key) => key !== CACHE_NAME && key !== OCR_CACHE)
           .map((key) => caches.delete(key))
       )
-    )
+    ).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener("fetch", (event) => {
@@ -53,20 +52,19 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Never intercept other external API calls (e.g. Gemini API, YouTube)
+  // Never intercept external API calls (Firebase, etc.)
   if (!url.startsWith(self.location.origin)) return;
 
+  // Network-First for same-origin app files so updates load immediately when online
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((response) => {
-        if (!response || response.status !== 200 || response.type !== "basic") {
-          return response;
+    fetch(event.request, { cache: "no-store" })
+      .then((response) => {
+        if (response && response.status === 200 && response.type === "basic") {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         }
-        const clone = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         return response;
-      }).catch(() => caches.match("./index.html"));
-    })
+      })
+      .catch(() => caches.match(event.request).then((c) => c || caches.match("./index.html")))
   );
 });

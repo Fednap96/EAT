@@ -1468,18 +1468,18 @@
     </button>
   </div>
   <button type="button" id="hub-close-btn" class="hub-close-btn hidden" onclick="closeMainMenu()">Zurück</button>
+  <div style="margin-top:16px; font-size:11px; color:#52525b; letter-spacing:1px;">EAT APP · v21</div>
 </div>
 
 <!-- V18: Proportionale Top-Leiste (Logo links · Status-Lampe Mitte · große Stoppuhr + 3-Balken-Menü rechts) -->
 <header class="topbar">
-  <button type="button" class="topbar-logo-btn" onclick="openMainMenu()" aria-label="Hauptmenü">
+  <div class="topbar-logo-btn" style="cursor:default; pointer-events:none;">
     <svg class="eat-svg-topbar" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="EAT">
     <polygon points="100,10 190,100 100,190 10,100" fill="#161e2e" stroke="#dc2626" stroke-width="11"/>
     <polygon points="100,28 172,100 100,172 28,100" fill="none" stroke="#334155" stroke-width="3"/>
     <text x="100" y="117" text-anchor="middle" fill="#ffffff" font-family="'Big Noodle Titling','Impact','Arial Black',sans-serif" font-weight="900" font-size="60" letter-spacing="2">EAT</text>
   </svg>
-    <span class="topbar-logo-txt">EAT</span>
-  </button>
+  </div>
 
   <button type="button" id="live-status-pill" class="topbar-status-center" onclick="openLiveModal()" title="Verbindungsstatus (Grün = Aktiv, Rot = Offline)">
     <span id="status-lamp" class="status-lamp"></span>
@@ -6541,7 +6541,13 @@ renderAthletesList();
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(err => console.warn("SW registration failed:", err));
+    let _swRefreshing = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (_swRefreshing) return;
+    _swRefreshing = true;
+    window.location.reload();
+  });
+  navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).catch(err => console.warn("SW registration failed:", err));
   });
 }
 </script>
