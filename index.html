@@ -1339,6 +1339,65 @@
     stroke: #facc15;
   }
 
+
+  /* V20: Symmetrische, nicht überlaufende Segment-Buttons (STRENGTH/SPEED/POWER/ENDURANCE) */
+  .seg-bar {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    padding: 4px !important;
+  }
+  .seg-bar.seg-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .seg-btn {
+    min-width: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 9px 2px !important;
+    font-size: clamp(11px, 3.1vw, 13.5px) !important;
+    letter-spacing: 0.4px !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  /* V20: Hauptmenü — größeres Logo, kein ausgeschriebener EAT-Text, zentrierte Schrift */
+  .hub-logo-wrap {
+    text-align: center !important;
+    margin-bottom: 24px !important;
+  }
+  .hub-logo-wrap .eat-svg-logo {
+    width: 168px !important;
+    height: 168px !important;
+    margin: 0 auto 8px auto !important;
+  }
+  .hub-sub {
+    text-align: center !important;
+    font-size: 13px !important;
+    letter-spacing: 2px !important;
+    color: #facc15 !important;
+    font-weight: 700 !important;
+  }
+  .hub-tile {
+    text-align: center !important;
+  }
+  .hub-tile.hub-tile-wide {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    padding: 16px 14px;
+    gap: 12px;
+  }
+
+  /* V20: Untere Leiste entfernt -> kein unnötiger Leerraum unten */
+  main {
+    padding-bottom: 24px !important;
+  }
+
 </style>
 </head>
 <body>
@@ -1384,7 +1443,6 @@
     <text x="100" y="123" text-anchor="middle" fill="#ef4444" font-family="'Segoe UI',Arial,sans-serif" font-weight="800" font-size="16" letter-spacing="2.5">ELLER</text>
     <text x="100" y="139" text-anchor="middle" fill="#e2e8f0" font-family="'Segoe UI',Arial,sans-serif" font-weight="700" font-size="10.5" letter-spacing="1.2">ATHLETIK TEST</text>
   </svg>
-    <div class="hub-title">ELLER ATHLETIK TEST</div>
     <div class="hub-sub">Hauptmenü</div>
   </div>
   <div class="hub-grid">
@@ -1403,6 +1461,10 @@
     <button type="button" class="hub-tile" onclick="openFromMainMenu('tables')">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
       <span>Infos</span>
+    </button>
+    <button type="button" class="hub-tile hub-tile-wide" onclick="openFromMainMenu('warmup')">
+      <svg viewBox="0 0 24 24"><path d="M12 2c.5 3.5-2 5.5-2 8.5a4 4 0 0 0 8 0c0-2.5-1.5-4.5-2.5-6 0 2-1 3-2 3 0-2.5-.5-4-1.5-5.5z"/><path d="M8.5 14.5A4.5 4.5 0 0 0 12 22a4.5 4.5 0 0 0 3.5-7.5"/></svg>
+      <span>Warm Up</span>
     </button>
   </div>
   <button type="button" id="hub-close-btn" class="hub-close-btn hidden" onclick="closeMainMenu()">Zurück</button>
@@ -1928,23 +1990,52 @@
     </div>
   </section>
 
+
+  <!-- V20: Warm Up Ansicht -->
+  <section id="view-warmup" class="hidden">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">EAT Warm Up (ca. 10–12 Min)</h3>
+          <div class="muted" style="font-size:12px;">Optimale Vorbereitung für alle 4 Stationen</div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="openTimerModal('power')">⏱ Timer</button>
+      </div>
+
+      <div class="sub-box" style="margin-bottom:10px;">
+        <div style="font-weight:800; color:#facc15; margin-bottom:4px;">1. PULS HOCH (3–4 Min)</div>
+        <div class="muted" style="font-size:13px; line-height:1.5;">
+          • 2 Min lockeres Einlaufen, Rudern oder SkiErg<br>
+          • 30 Sek Hampelmänner (Jumping Jacks)<br>
+          • 30 Sek Kniehebelauf &amp; Anfersen im Wechsel
+        </div>
+      </div>
+
+      <div class="sub-box" style="margin-bottom:10px;">
+        <div style="font-weight:800; color:#facc15; margin-bottom:4px;">2. MOBILISATION (3–4 Min)</div>
+        <div class="muted" style="font-size:13px; line-height:1.5;">
+          • 10× Armkreisen vorwärts &amp; rückwärts (Schulter für Strict Press)<br>
+          • 10× World's Greatest Stretch (5 pro Seite — Hüfte &amp; Brustwirbelsäule)<br>
+          • 10× Tiefe Kniebeugen ohne Gewicht (Air Squats, unten kurz halten)<br>
+          • 10× Good Mornings / Hüftbeugen (Beinrückseite für Deadlift)
+        </div>
+      </div>
+
+      <div class="sub-box">
+        <div style="font-weight:800; color:#facc15; margin-bottom:4px;">3. AKTIVIERUNG (3–4 Min)</div>
+        <div class="muted" style="font-size:13px; line-height:1.5;">
+          • 2 Runden: 6× Schulterdrücken (leere Stange), 6× Kniebeugen, 6× Kreuzheben<br>
+          • 3–5× leichte Slam Ball Cleans zum Technik-Check<br>
+          • 20 Sek zügiges Tempo auf dem SkiErg
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <!-- Bottom Navigation -->
-<nav class="bottom-nav">
-  <button class="nav-btn active" id="nav-athletes" onclick="switchView('athletes')">
-    <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-    <span>Athleten</span>
-  </button>
-  <button class="nav-btn" id="nav-event" onclick="switchView('event')">
-    <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-    <span>Event</span>
-  </button>
-  <button class="nav-btn" id="nav-tables" onclick="switchView('tables')">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-    <span>Infos</span>
-  </button>
-</nav>
+
 
 <!-- Add / Edit Athlete Modal -->
 <div id="athlete-modal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
@@ -2625,7 +2716,7 @@ function buildRadarSVG(scores) {
 // =========================================================
 function switchView(view) {
   currentView = view;
-  ["athletes", "event", "scan", "results", "tables"].forEach(v => {
+  ["athletes", "event", "scan", "results", "tables", "warmup"].forEach(v => {
     const sec = document.getElementById("view-" + v);
     const nav = document.getElementById("nav-" + v);
     if (sec) sec.classList.toggle("hidden", v !== view);
