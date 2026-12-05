@@ -1102,6 +1102,238 @@
     color: #ffffff !important;
   }
 
+
+  /* V18: Splash-Screen (3 Impulse + Ausfaden) */
+  #eat-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: radial-gradient(circle at center, #181014 0%, #09090b 75%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+    animation: eatSplashFade 2.25s ease-in-out forwards;
+  }
+  #eat-splash.done {
+    display: none !important;
+  }
+  #eat-splash img {
+    width: 190px;
+    height: 190px;
+    filter: drop-shadow(0 0 28px rgba(220, 38, 38, 0.55));
+    animation: eatLogo3Pulses 2.25s ease-in-out forwards;
+  }
+  @keyframes eatLogo3Pulses {
+    0%   { transform: scale(0.92); opacity: 0.25; }
+    16%  { transform: scale(1.08); opacity: 1.00; }
+    32%  { transform: scale(0.94); opacity: 0.45; }
+    48%  { transform: scale(1.06); opacity: 0.92; }
+    64%  { transform: scale(0.95); opacity: 0.35; }
+    80%  { transform: scale(1.04); opacity: 0.65; }
+    100% { transform: scale(1.12); opacity: 0; }
+  }
+  @keyframes eatSplashFade {
+    0%, 78% { opacity: 1; }
+    100%    { opacity: 0; visibility: hidden; }
+  }
+
+  /* V18: Obermenü (Hub-Overlay) */
+  #eat-main-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    background: linear-gradient(180deg, #0b0c10 0%, #140d10 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+  }
+  #eat-main-menu.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .hub-logo-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 26px;
+  }
+  .hub-logo-wrap img {
+    width: 96px;
+    height: 96px;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 0 18px rgba(220, 38, 38, 0.45));
+  }
+  .hub-title {
+    font-family: "Big Noodle Titling", "Impact", sans-serif;
+    font-size: 28px;
+    letter-spacing: 2.5px;
+    color: #facc15;
+    text-transform: uppercase;
+  }
+  .hub-sub {
+    font-size: 11.5px;
+    color: #94a3b8;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .hub-grid {
+    width: 100%;
+    max-width: 360px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .hub-tile {
+    background: #141720;
+    border: 1px solid #2d3444;
+    border-top: 3px solid #dc2626;
+    border-radius: 4px;
+    padding: 22px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #f3f4f6;
+    cursor: pointer;
+    transition: transform 0.12s, border-color 0.12s, background 0.12s;
+  }
+  .hub-tile:active {
+    transform: scale(0.97);
+    background: #1f2433;
+    border-color: #facc15;
+  }
+  .hub-tile svg {
+    width: 34px;
+    height: 34px;
+    stroke: #facc15;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .hub-tile span {
+    font-family: "Big Noodle Titling", "Impact", sans-serif;
+    font-size: 20px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+  }
+  .hub-close-btn {
+    margin-top: 22px;
+    background: transparent;
+    border: 1px solid #3f3f46;
+    color: #94a3b8;
+    padding: 8px 18px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+  }
+
+  /* V18: Saubere, proportionale Top-Leiste */
+  header.topbar {
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 8px 12px !important;
+    min-height: 56px;
+  }
+  .topbar-logo-btn {
+    justify-self: start;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+  }
+  .topbar-logo-btn img {
+    width: 38px;
+    height: 38px;
+    border-radius: 3px;
+    display: block;
+  }
+  .topbar-logo-txt {
+    font-family: "Big Noodle Titling", "Impact", sans-serif;
+    font-size: 22px;
+    letter-spacing: 1.5px;
+    color: #ffffff;
+    line-height: 1;
+  }
+  .topbar-status-center {
+    justify-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #12151c;
+    border: 1px solid #272e3d;
+    border-radius: 999px;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    cursor: pointer;
+  }
+  .status-lamp {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #ef4444;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.85);
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+  .status-lamp.online {
+    background: #22c55e;
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.9);
+  }
+  .topbar-right-v18 {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .topbar-icon-btn {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #1a1f29;
+    border: 1px solid #2d3444;
+    border-radius: 4px;
+    color: #f3f4f6;
+    cursor: pointer;
+    padding: 0;
+  }
+  .topbar-icon-btn:active {
+    background: #272e3d;
+    border-color: #facc15;
+  }
+  .topbar-icon-btn svg {
+    width: 25px;
+    height: 25px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .topbar-icon-btn.timer-btn svg {
+    width: 27px;
+    height: 27px;
+    stroke: #facc15;
+  }
+
 </style>
 </head>
 <body>
@@ -1114,26 +1346,66 @@
   </svg>
 </div>
 
-<header class="topbar">
-  <div class="brand">
-    <div class="brand-badge">
-      <svg class="brand-bolt" viewBox="0 0 24 36" aria-hidden="true">
-        <polygon points="16,1 4,17 11,17 5,31 2,29 4,35 11,32 8,30 20,13 13,13 20,1" fill="#facc15"/>
-      </svg>
-      <span>EAT</span>
-    </div>
-    <div class="brand-stack">
-      <span class="bs-1">ELLER</span>
-      <span class="bs-2">ATHLETIK</span>
-      <span class="bs-3">TEST</span>
-    </div>
+<!-- V18: Splash-Screen (großes Logo, 3 Impulse + Ausfaden) -->
+<div id="eat-splash" onclick="finishSplashEarly()">
+  <img src="icon-512.png" alt="EAT Logo">
+</div>
+
+<!-- V18: Obermenü (Hub) -->
+<div id="eat-main-menu" class="open">
+  <div class="hub-logo-wrap">
+    <img src="icon-512.png" alt="EAT Logo">
+    <div class="hub-title">ELLER ATHLETIK TEST</div>
+    <div class="hub-sub">Hauptmenü</div>
   </div>
-  <div class="topbar-actions">
-    <button type="button" id="live-status-pill" class="live-pill" onclick="openLiveModal()" title="Prüfer & Live-Sync">
-      <span class="live-dot"></span><span id="live-pill-text">Sync</span>
+  <div class="hub-grid">
+    <button type="button" class="hub-tile" onclick="openFromMainMenu('profile')">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Profil</span>
     </button>
-    <button class="btn btn-secondary btn-sm" onclick="openTimerModal(currentView==='event'?currentEventTab:'power')" aria-label="Timer" style="padding:7px 10px;">⏱</button>
-    <button class="btn btn-secondary btn-sm" onclick="openInfoModal()" aria-label="Anleitung" style="padding:7px 10px;">?</button>
+    <button type="button" class="hub-tile" onclick="openFromMainMenu('athletes')">
+      <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>Athleten</span>
+    </button>
+    <button type="button" class="hub-tile" onclick="openFromMainMenu('event')">
+      <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      <span>Event</span>
+    </button>
+    <button type="button" class="hub-tile" onclick="openFromMainMenu('tables')">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      <span>Infos</span>
+    </button>
+  </div>
+  <button type="button" id="hub-close-btn" class="hub-close-btn hidden" onclick="closeMainMenu()">Zurück</button>
+</div>
+
+<!-- V18: Proportionale Top-Leiste (Logo links · Status-Lampe Mitte · große Stoppuhr + 3-Balken-Menü rechts) -->
+<header class="topbar">
+  <button type="button" class="topbar-logo-btn" onclick="openMainMenu()" aria-label="Hauptmenü">
+    <img src="icon-192.png" alt="EAT">
+    <span class="topbar-logo-txt">EAT</span>
+  </button>
+
+  <button type="button" id="live-status-pill" class="topbar-status-center" onclick="openLiveModal()" title="Verbindungsstatus (Grün = Aktiv, Rot = Offline)">
+    <span id="status-lamp" class="status-lamp"></span>
+  </button>
+
+  <div class="topbar-right-v18">
+    <button type="button" class="topbar-icon-btn timer-btn" onclick="openTimerModal(currentView==='event'?currentEventTab:'power')" aria-label="Stoppuhr / Timer" title="Stoppuhr / Timer">
+      <svg viewBox="0 0 24 24">
+        <line x1="10" y1="2" x2="14" y2="2"/>
+        <line x1="12" y1="14" x2="15.5" y2="10.5"/>
+        <circle cx="12" cy="14" r="8"/>
+        <line x1="19" y1="7" x2="21" y2="5"/>
+      </svg>
+    </button>
+    <button type="button" class="topbar-icon-btn" onclick="openMainMenu()" aria-label="Menü" title="Hauptmenü">
+      <svg viewBox="0 0 24 24">
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
   </div>
 </header>
 
@@ -1277,6 +1549,17 @@
 
   <!-- ================= VIEW 4: TABELLEN ================= -->
   <section id="view-tables" class="hidden">
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Infos &amp; Kurzanleitung</h3>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="openInfoModal()">📖 Vollständige Anleitung</button>
+      </div>
+      <div class="muted" style="font-size:12.5px; line-height:1.5;">
+        <p style="margin-bottom:6px;"><strong style="color:#facc15;">1. Startliste laden:</strong> Unter <em>Athleten</em> auf <strong>⬇ Vom PC laden</strong> tippen.</p>
+        <p style="margin-bottom:6px;"><strong style="color:#facc15;">2. Werte erfassen:</strong> Im Reiter <em>Event</em> oder direkt am Athleten Ergebnisse eintragen &amp; Gesamttimer nutzen.</p>
+        <p style="margin-bottom:0;"><strong style="color:#facc15;">3. Zurücksenden:</strong> Auf <strong>⬆ An PC senden</strong> tippen (grüne Lampe oben = Verbindung aktiv).</p>
+      </div>
+    </div>
     <div class="seg-bar seg-2">
       <button class="seg-btn active" id="tbl-sex-m" onclick="setTableSex('m')">Männer</button>
       <button class="seg-btn" id="tbl-sex-f" onclick="setTableSex('f')">Frauen</button>
@@ -1624,17 +1907,9 @@
     <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
     <span>Event</span>
   </button>
-  <button class="nav-btn" id="nav-scan" onclick="switchView('scan')">
-    <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-    <span>Scan</span>
-  </button>
-  <button class="nav-btn" id="nav-results" onclick="switchView('results')">
-    <svg viewBox="0 0 24 24"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
-    <span>Score</span>
-  </button>
   <button class="nav-btn" id="nav-tables" onclick="switchView('tables')">
-    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
-    <span>Tabellen</span>
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+    <span>Infos</span>
   </button>
 </nav>
 
@@ -2318,8 +2593,10 @@ function buildRadarSVG(scores) {
 function switchView(view) {
   currentView = view;
   ["athletes", "event", "scan", "results", "tables"].forEach(v => {
-    document.getElementById("view-" + v).classList.toggle("hidden", v !== view);
-    document.getElementById("nav-" + v).classList.toggle("active", v === view);
+    const sec = document.getElementById("view-" + v);
+    const nav = document.getElementById("nav-" + v);
+    if (sec) sec.classList.toggle("hidden", v !== view);
+    if (nav) nav.classList.toggle("active", v === view);
   });
   if (view === "athletes") {
     selectedAthleteId = null;
@@ -5481,20 +5758,10 @@ function getFirebaseBase() {
 }
 
 function updateJudgeBannerAndPill() {
-  const banner = document.getElementById("judge-warning-banner");
-  const pill = document.getElementById("live-status-pill");
-  const pillTxt = document.getElementById("live-pill-text");
-  const hasJudge = !!(liveConfig.judgeName && liveConfig.judgeName.trim().length >= 2);
-
-  if (banner) banner.classList.toggle("hidden", hasJudge);
-  if (pill && pillTxt) {
-    if (liveConfig.enabled && getFirebaseBase()) {
-      pill.className = "live-pill " + (navigator.onLine ? "online" : "error");
-      pillTxt.textContent = navigator.onLine ? `LIVE · ${getJudgeInitials(liveConfig.judgeName)}` : "OFFLINE";
-    } else {
-      pill.className = "live-pill";
-      pillTxt.textContent = hasJudge ? getJudgeInitials(liveConfig.judgeName) : "Prüfer";
-    }
+  const lamp = document.getElementById("status-lamp");
+  const isOnline = !!(navigator.onLine && liveConfig.enabled && getFirebaseBase());
+  if (lamp) {
+    lamp.className = "status-lamp" + (isOnline ? " online" : "");
   }
 }
 
@@ -6106,6 +6373,41 @@ function tickAllEatTimers() {
 }
 
 setInterval(tickAllEatTimers, 1000);
+
+
+// =========================================================
+// 19. V18: SPLASH-SCREEN (3 IMPULSE) & OBERMENÜ (HUB)
+// =========================================================
+let hasEnteredApp = false;
+
+function finishSplashEarly() {
+  const sp = document.getElementById("eat-splash");
+  if (sp) sp.classList.add("done");
+}
+
+function openMainMenu() {
+  const m = document.getElementById("eat-main-menu");
+  const cb = document.getElementById("hub-close-btn");
+  if (cb) cb.classList.toggle("hidden", !hasEnteredApp);
+  if (m) m.classList.add("open");
+}
+
+function closeMainMenu() {
+  const m = document.getElementById("eat-main-menu");
+  if (m) m.classList.remove("open");
+}
+
+function openFromMainMenu(target) {
+  hasEnteredApp = true;
+  closeMainMenu();
+  if (target === "profile") {
+    openLiveModal();
+  } else {
+    switchView(target);
+  }
+}
+
+setTimeout(finishSplashEarly, 2300);
 
 // Init
 loadState();
